@@ -1,12 +1,15 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import Subscribe from '../../components/Subscribe.astro'; import BotsCard from '../../components/BotsCard.astro'; import UpdateBanner from '../../components/UpdateBanner.astro';
-import { CATS, TYPE_LABEL, url, asset, coverSrc, coverSrcset, fmt, SITE, sortPosts, readMins, publishedOn } from '../../site';
+import { CATS, TYPE_LABEL, url, asset, coverSrc, coverSrcset, fmt, ago, SITE, sortPosts, readMins, publishedOn } from '../../site';
 export async function getStaticPaths() { return (await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1')).map(post => ({ params: { id: post.id }, props: { post } })); }
 const { post } = Astro.props; const d = post.data; const { Content } = await render(post);
 const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1')).filter(p => p.id !== post.id);
-const related = [...all.filter(p => p.data.category === d.category), ...all.filter(p => p.data.category !== d.category && p.data.tags.some(t => d.tags.includes(t)))].slice(0, 4);
-const more = all.filter(p => !related.includes(p)).slice(0, 3);
+const moreFromSection = all.filter(p => p.data.category === d.category).slice(0, 3);
+const latestFive = all.slice(0, 5);
+const firstBodyLine = (post.body ?? '').trimStart().split('\n').find((line) => line.trim().length > 0) ?? '';
+const dropCap = !/^\s*(<|!\[|#{1,6}\s)/.test(firstBodyLine);
+const fullDate = (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const canon = new URL(Astro.url.pathname, Astro.site).href; const enc = encodeURIComponent;
 const t = d.type !== 'news' ? d.type : '';
 const published = publishedOn(d);
@@ -34,32 +37,37 @@ const ld = {
   <div class="article-frame">
   <article class="post" data-pagefind-body>
     <nav class="crumbs" data-pagefind-ignore aria-label="Breadcrumb"><a href={url('')}>Home</a><span>›</span><a href={url(d.category)}>{CATS[d.category]}</a></nav>
-    <div class="meta kicker-row" data-pagefind-ignore><a class="pill" href={url(d.category)}>{CATS[d.category]}</a>{t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}{d.sample && <span class="pill sample">Sample</span>}</div>
+    <div class="meta kicker-row" data-pagefind-ignore><a class="kick" href={url(d.category)}>{CATS[d.category]}</a>{t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}{d.sample && <span class="pill sample">Sample</span>}</div>
     <h1>{d.title}</h1><p class="dek">{d.description}</p>
     {d.type === 'opinion' && <p class="opinion-note" data-pagefind-ignore>Opinion: this piece is the author's view, not straight news.</p>}
     <UpdateBanner data={d} />
     <div class="byline-card" data-pagefind-ignore>
       <img src={asset('art/profile-96.webp')} alt="" width="44" height="44" />
-      <div><b>By {d.author}</b><span><time datetime={d.pubDate.toISOString()}>{fmt(d.pubDate)}</time> · {readMins(post.body)} min read</span></div>
+      <div><b>By {/VetTV Studios/.test(d.author) ? d.author : `${d.author}, VetTV Studios`}</b><span><time datetime={published.toISOString()}>{fullDate(published)}</time> · {ago(published)} · {readMins(post.body)} min read</span></div>
       <div class="share" aria-label="Share">
-        <button type="button" onclick={`navigator.clipboard&&navigator.clipboard.writeText('${canon}');this.textContent='Copied'`}>Copy link</button>
         <a href={`https://x.com/intent/post?url=${enc(canon)}&text=${enc(d.title)}`}>X</a>
-        <a href={`https://bsky.app/intent/compose?text=${enc(d.title + ' ' + canon)}`}>Bluesky</a>
-        <a href={`https://www.reddit.com/submit?url=${enc(canon)}&title=${enc(d.title)}`}>Reddit</a>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${enc(canon)}`}>Facebook</a>
+        <button type="button" onclick={`navigator.clipboard&&navigator.clipboard.writeText('${canon}');this.textContent='Copied'`}>Copy link</button>
       </div>
     </div>
-    {d.cover && <img class="cover" src={coverSrc(d.cover, 1280)} srcset={coverSrcset(d.cover)} sizes="(max-width:860px) 100vw, 820px" alt="" width="1280" height="720" fetchpriority="high" />}
-    <div class="prose"><Content /></div>
+    {d.cover && <figure class="cover-fig"><img class="cover" src={coverSrc(d.cover, 1280)} srcset={coverSrcset(d.cover)} sizes="(max-width:1100px) 100vw, 1040px" alt="" width="1280" height="720" fetchpriority="high" /></figure>}
+    <div class={`prose${dropCap ? ' dropcap' : ''}`}><Content /></div>
     {d.sources.length > 0 && <section class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol>{d.sources.map(s => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span class="src-host">{new URL(s.url).hostname.replace(/^www\./, '')}</span></li>)}</ol></section>}
     <p class="tags">{d.tags.map(t => <a class="tag" href={url(`tags/${t}`)}>#{t}</a>)}</p>
     <div class="preferred-source"><div google-add-preferred-source-btn></div></div>
   </article>
-  <aside class="rail post-rail" data-pagefind-ignore>
-    {related.length > 0 && <div class="rail-block"><h2 class="rail-title">Related</h2>{related.map(p => <Card post={p} variant="compact" />)}</div>}
-    <div class="rail-block"><h2 class="rail-title">Latest</h2>{all.slice(0, 5).map((p, i) => <Card post={p} variant="rank" n={i + 1} />)}</div>
-  </aside>
   </div>
   <div class="post-sub"><BotsCard /></div>
   <div class="post-sub"><Subscribe id="post-sub" heading="Liked this? Get more every week" /></div>
-  {more.length > 0 && <><h2 class="sec"><span>More from VetTV</span></h2><section class="grid">{more.map(p => <Card post={p} />)}</section></>}
+  {moreFromSection.length > 0 && <><h2 class="sec"><span>More from {CATS[d.category]}</span><a class="sec-cta" href={url(d.category)}>More {CATS[d.category]} →</a></h2><section class="latest-grid">{moreFromSection.map(p => <Card post={p} excerpt />)}</section></>}
+  <section aria-label="The latest">
+    <h2 class="sec"><span>The Latest</span><a class="sec-cta" href={url('archive')}>Full archive →</a></h2>
+    <div class="blk-rows latest-rows">
+      {latestFive.map(p => (
+        <article class="blk-row">
+          <h3><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h3>
+          <time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time>
+        </article>))}
+    </div>
+  </section>
 </Base>

@@ -1,4 +1,21 @@
 ---
-import Base from '../layouts/Base.astro'; import { url } from '../site';
+import Base from '../layouts/Base.astro'; import { url, SECTION_NAV } from '../site';
 ---
-<Base title="Not found"><h1 class="page-h">404: Signal lost</h1><p><a href={url('')}>Back to the front page</a></p></Base>
+<Base title="Not found">
+  <div class="page-doc">
+    <p class="kicker">404</p>
+    <h1 class="page-h">Signal lost</h1>
+    <div class="prose">
+      <p>That page has moved or never existed. Try the latest stories, or pick a section:</p>
+    </div>
+    <p class="notfound-links">
+      <a class="rail-btn" href={url('news')}>The Latest</a>
+      {SECTION_NAV.filter(([k]) => k !== 'news').map(([k, v]) => <a href={url(k)}>{v}</a>)}
+    </p>
+    <p><a href={url('')}>Back to the front page</a></p>
+  </div>
+  <style>
+    .notfound-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:20px 0}
+    .notfound-links a{font-weight:700}
+  </style>
+</Base>
