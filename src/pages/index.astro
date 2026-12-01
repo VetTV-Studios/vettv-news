@@ -12,7 +12,7 @@ const popular = mostRead(posts, undefined, 6);
 const guides = posts.filter(p => p.data.type === 'guide').slice(0, 4);
 const reviews = posts.filter(p => p.data.type === 'review').slice(0, 4);
 const deals = posts.filter(p => p.data.category === 'deals' || p.data.type === 'deal').slice(0, 4);
-const rails = Object.keys(CATS).filter(k => k !== 'news' && k !== 'deals').map(k => [k, posts.filter(p => p.data.category === k).slice(0, 4)] as const).filter(([, ps]) => ps.length >= 2);
+const rails = Object.keys(CATS).filter(k => k !== 'news' && k !== 'deals').map(k => [k, posts.filter(p => p.data.category === k).slice(0, 5)] as const).filter(([, ps]) => ps.length >= 2);
 const trk = await Promise.all(Object.entries(TRACKERS).map(async ([k, T]) => [k, T, sortRows(await getCollection(T.coll as any))] as const));
 const tl = (p: any) => p.data.type !== 'news' ? p.data.type : '';
 const ticker = posts.slice(0, 6);
@@ -76,9 +76,17 @@ const ticker = posts.slice(0, 6);
   </div>
 
   {deals.length > 0 && (
-    <section class="sec-row deals-row"><h2 class="sec"><span>Deals worth your time</span><a class="sec-cta" href={url('deals')}>All deals →</a></h2>
+    <section class="sec-block deals-block"><h2 class="sec"><span>Deals worth your time</span><a class="sec-cta" href={url('deals')}>All deals →</a></h2>
       <p class="sec-desc">{CAT_DESC['deals']}</p>
-      <div class="row-scroller">{deals.map(p => <Card post={p} />)}</div></section>)}
+      <div class="deals-grid">{deals.map(p => (
+        <article class="deal-item">
+          <p class="deal-src">{(() => { try { return new URL(p.data.sources[0]?.url ?? '').hostname.replace(/^www\./, ''); } catch { return 'Deal'; } })()}</p>
+          <h3><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h3>
+          {(() => { const price = `${p.data.title} ${p.data.description}`.match(/\$\d[\d,.]*/)?.[0]; return price ? <p class="deal-price">From {price}</p> : null; })()}
+          <p class="deal-desc">{p.data.description}</p>
+          <p class="meta"><time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time></p>
+        </article>))}
+      </div></section>)}
 
   <section class="trackers"><h2 class="sec"><span>Trackers</span></h2>
     <p class="sec-desc">Release dates, soft launches and shutdowns we keep an eye on, each row checked against its source.</p>
@@ -87,8 +95,24 @@ const ticker = posts.slice(0, 6);
         <Tracker rows={rows} kind={k} limit={5} /><a class="trk-cta" href={url(T.path)}>View tracker ({rows.length}) →</a></div>))}</div>
   </section>
 
-  {rails.map(([k, ps]) => (
-    <section class="sec-row"><h2 class="sec"><span>{CATS[k]}</span><a class="sec-cta" href={url(k)}>More {CATS[k]} →</a></h2>
+  {rails.map(([k, ps]) => {
+    const [blockLead, ...blockRows] = ps;
+    return (
+    <section class="sec-block"><h2 class="sec"><span>{CATS[k]}</span><a class="sec-cta" href={url(k)}>More {CATS[k]} →</a></h2>
       <p class="sec-desc">{CAT_DESC[k]}</p>
-      <div class="row-scroller">{ps.map(p => <Card post={p} />)}</div></section>))}
+      <div class="blk-grid">
+        <article class="blk-lead">
+          <a class="blk-media" href={url(`posts/${blockLead.id}`)}><img src={coverSrc(blockLead.data.cover || 'art/banner_2560x1440.png', 960)} srcset={blockLead.data.cover ? coverSrcset(blockLead.data.cover) : undefined} sizes="(max-width:900px) 100vw, 640px" alt="" loading="lazy" width="960" height="640" /></a>
+          <h3><a href={url(`posts/${blockLead.id}`)}>{blockLead.data.title}</a></h3>
+          <p>{blockLead.data.description}</p>
+          <div class="meta"><time datetime={publishedOn(blockLead.data).toISOString()}>{ago(publishedOn(blockLead.data))}</time></div>
+        </article>
+        <div class="blk-rows">
+          {blockRows.map(p => (
+            <article class="blk-row">
+              <h3><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h3>
+              <time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time>
+            </article>))}
+        </div>
+      </div></section>); })}
 </Base>
