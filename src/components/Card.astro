@@ -25,8 +25,8 @@ const when = publishedOn(d);
   <article class={`card ${variant === 'big' ? 'big' : ''}`}>
     <a href={href} class="thumb">
       {d.cover ? <img src={coverSrc(d.cover, 640)} srcset={coverSrcset(d.cover, [320, 640, 960])} sizes="(max-width:700px) 92vw, 340px" alt="" loading="lazy" width="640" height="360" /> : <div class="ph"><img src={asset('art/watermark_150x150.png')} alt="" loading="lazy" /></div>}
-      <span class="badges"><span class="pill">{CATS[d.category]}</span>{t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}{d.sample && <span class="pill sample">Sample</span>}</span>
     </a>
+    <div class="meta"><a class="kick" href={url(d.category)}>{CATS[d.category]}</a>{t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}{d.sample && <span class="pill sample">Sample</span>}</div>
     <h3><a href={href}>{d.title}</a></h3>
     {(variant === 'big' || Astro.props.excerpt) && <p>{d.description}</p>}
     <div class="meta"><span class="by">{d.author}</span><time datetime={when.toISOString()}>{fmt(d.pubDate)}</time></div>
