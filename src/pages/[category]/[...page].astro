@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import Pagination from '../../components/Pagination.astro';
-import { CATS, CAT_DESC, TYPE_LABEL, sortPosts, mostRead, url, CATEGORY_PAGE_SIZE } from '../../site';
+import { CATS, CAT_DESC, TYPE_LABEL, sortPosts, url, CATEGORY_PAGE_SIZE } from '../../site';
 
 export async function getStaticPaths({ paginate }) {
   const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1'));
@@ -37,9 +37,7 @@ export async function getStaticPaths({ paginate }) {
 const { category } = Astro.params;
 const { page, all } = Astro.props;
 const posts = page.data;
-const [lead, ...rest] = posts;
 const types = [...new Set(posts.map((p) => p.data.type))].filter((t) => t !== 'news');
-const popular = mostRead(all, undefined, 5);
 const title = page.currentPage > 1 ? `${CATS[category]} · page ${page.currentPage}` : CATS[category];
 ---
 <Base title={title} description={CAT_DESC[category]} active={category}>
@@ -57,17 +55,12 @@ const title = page.currentPage > 1 ? `${CATS[category]} · page ${page.currentPa
       </div>)}
   </header>
   {posts.length ? (
-    <div class="cat-desk">
-      <div>
-        <div data-type={lead.data.type}><Card post={lead} big /></div>
-        {rest.length > 0 && <div class="river cat-river">{rest.map((p) => <div data-type={p.data.type}><Card post={p} variant="river" /></div>)}</div>}
-        <Pagination page={page} base={category} />
+    <>
+      <div class="latest-grid">
+        {posts.map((p) => <div data-type={p.data.type}><Card post={p} excerpt /></div>)}
       </div>
-      <aside class="rail">
-        <div class="rail-block"><h2 class="rail-title">Most read</h2>{popular.map((p, i) => <Card post={p} variant="rank" n={i + 1} />)}</div>
-        <div class="rail-block"><h2 class="rail-title">More sections</h2><ul class="rail-secs">{Object.entries(CATS).filter(([k]) => k !== category).map(([k, v]) => <li><a href={url(k)}>{v}</a></li>)}</ul></div>
-      </aside>
-    </div>
+      <Pagination page={page} base={category} />
+    </>
   ) : <div class="empty-state"><p class="empty-kick">Nothing here yet</p><h2>{CATS[category]} stories are on the way</h2><p>We haven't published in this section yet. In the meantime, catch up on the latest from across VetTV News.</p><a class="empty-btn" href={url('news')}>Browse all news</a></div>}
   <script is:inline>
     (function () {

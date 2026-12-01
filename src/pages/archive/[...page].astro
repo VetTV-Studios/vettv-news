@@ -20,6 +20,6 @@ const title = page.currentPage > 1 ? `Archive · page ${page.currentPage}` : 'Ar
     <p class="cat-desc">Every published story, newest first. These URLs stay put as newer stories land on earlier pages.</p>
     <p class="muted stat">{page.total} {page.total === 1 ? 'story' : 'stories'}{page.lastPage > 1 && <> · page {page.currentPage} of {page.lastPage}</>}</p>
   </header>
-  <div class="river">{page.data.map((p) => <Card post={p} variant="river" />)}</div>
+  <div class="latest-grid">{page.data.map((p) => <Card post={p} excerpt />)}</div>
   <Pagination page={page} base="archive" />
 </Base>
