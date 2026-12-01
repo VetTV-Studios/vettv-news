@@ -9,6 +9,9 @@ const posts = defineCollection({
     cover: z.string().optional(), featured: z.boolean().default(false), sample: z.boolean().default(false),
     source: z.string().optional(), summary: z.string().optional(), seoTitle: z.string().optional(), offTopic: z.boolean().default(false),
     type: z.enum(['news','opinion','guide','review','deal']).default('news'), trending: z.boolean().default(false), draft: z.boolean().default(false), platforms: z.array(z.string()).default([]),
+    // Deal posts (optional): structured prices in USD and an optional end time.
+    // Absent on all existing posts, which keep the text-only price treatment.
+    price: z.number().optional(), listPrice: z.number().optional(), dealEndsAt: z.coerce.date().optional(),
     sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
     // Homepage featured slot. If featuredUntil is omitted, eligibility expires 48 hours
     // after publishedAt/pubDate for news, or 5 days for guides, reviews and explainers.

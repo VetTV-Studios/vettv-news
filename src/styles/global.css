@@ -458,6 +458,9 @@ a.kick:hover{color:var(--ink)}
 .deal-item h3 a{color:var(--ink)}
 .deal-item h3 a:hover{color:var(--accent)}
 .deal-price{margin:0 0 4px;font-weight:800;font-size:18px;color:var(--ink)}
+.deal-was{margin-left:8px;font-weight:400;font-size:15px;color:var(--muted)}
+.deal-off{margin-left:8px;font-weight:700;font-size:13px;color:var(--accent)}
+.deal-ended .deal-price,.deal-ended .deal-was,.deal-ended .deal-off,.deal-price.deal-ended,.deal-price.deal-ended .deal-was,.deal-price.deal-ended .deal-off{color:var(--muted)}
 .deal-desc{margin:0 0 8px;font-family:var(--font-serif);font-size:15px;line-height:1.55;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 
 /* tracker tables: editorial data tables, plain-text status */
