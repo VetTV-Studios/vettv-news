@@ -2,7 +2,9 @@
 // Variants: 'std' (grid tile), 'big' (lead tile with excerpt), 'river' (dense thumb-left news row),
 // 'compact' (small thumb + headline), 'rank' (numbered, text only).
 import { CATS, TYPE_LABEL, url, asset, coverSrc, coverSrcset, fmt, ago, publishedOn } from '../site';
+import { dealPriceView } from '../deals';
 const { post, big = false, variant = big ? 'big' : 'std', n } = Astro.props; const d = post.data;
+const dealView = dealPriceView(d);
 const href = url(`posts/${post.id}`); const t = d.type && d.type !== 'news' ? d.type : '';
 const when = publishedOn(d);
 ---
@@ -28,6 +30,7 @@ const when = publishedOn(d);
     </a>
     <div class="meta"><a class="kick" href={url(d.category)}>{CATS[d.category]}</a>{t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}{d.sample && <span class="pill sample">Sample</span>}</div>
     <h3><a href={href}>{d.title}</a></h3>
+    {dealView && <p class={`deal-price${dealView.ended ? " deal-ended" : ""}`}>{dealView.priceLabel}{dealView.listLabel && <s class="deal-was">{dealView.listLabel}</s>}{dealView.pctOff !== null && <span class="deal-off">{dealView.pctOff}% off</span>}{dealView.ended && <> · Ended</>}</p>}
     {(variant === 'big' || Astro.props.excerpt) && <p>{d.description}</p>}
     <div class="meta"><span class="by">{d.author}</span><time datetime={when.toISOString()}>{fmt(d.pubDate)}</time></div>
   </article>
