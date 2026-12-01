@@ -482,6 +482,34 @@ a.kick:hover{color:var(--ink)}
 .page-h{font-size:34px;font-weight:900;letter-spacing:-0.02em}
 .cat-desc{font-family:var(--font-serif);font-size:17px;line-height:1.6;color:var(--ink-soft)}
 
+/* ===== Redesign 3: article, search, static prose ===== */
+.article-frame{display:block;max-width:700px;margin:0 auto}
+.post h1{font-size:clamp(30px,4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-0.02em}
+.cover-fig{position:relative;left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 40px));margin:22px 0}
+.cover-fig .cover{margin:0;width:100%}
+.prose.dropcap>p:first-of-type::first-letter{font-family:var(--font-ui);font-weight:800;font-size:56px;line-height:.85;float:left;padding:6px 10px 0 0;color:var(--accent)}
+.prose h2{font-size:24px;font-weight:700;border-top:1px solid var(--rule);border-bottom:0;padding-top:18px}
+.prose h3{font-size:19px;font-weight:700}
+.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.prose blockquote{font-style:italic;font-size:22px;line-height:1.5;background:transparent;border-left:2px solid var(--accent);border-radius:0}
+.prose img{width:100%;height:auto}
+.prose figcaption{font-family:var(--font-ui);font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.sources{background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;padding:18px 0 0}
+.sources h2{font-family:var(--font-ui);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.sources li{font-size:14px}
+.post .tags{gap:0}
+.post .tags .tag{border:0;border-left:1px solid var(--rule);border-radius:0;background:transparent;padding:2px 12px;color:var(--ink)}
+.post .tags .tag:first-child{border-left:0;padding-left:0}
+.post .tags .tag:hover{color:var(--accent)}
+.latest-rows{max-width:700px}
+.page-doc{max-width:700px;margin:0 auto}
+.policy{max-width:700px}
+.policy p,.policy li{font-family:var(--font-serif);font-size:18px;line-height:1.65;color:var(--ink)}
+.policy h1{font-family:var(--font-ui)}
+.policy h2,.policy h3{font-family:var(--font-ui);color:var(--ink)}
+#search .pagefind-ui__result-title,#search .pagefind-ui__search-input{font-family:var(--font-ui)}
+#search .pagefind-ui__search-input{border-radius:0}
+
 /* responsive */
 .m-only{display:none}
 @media (max-width:1100px){
