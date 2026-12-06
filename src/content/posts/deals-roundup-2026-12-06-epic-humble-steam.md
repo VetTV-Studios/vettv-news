@@ -9,6 +9,7 @@ author: "Vet, VetTV Studios"
 category: deals
 type: deal
 tags: ["steam-deals", "epic-games-store", "humble-bundle", "pc-gaming", "deals"]
+cover: "covers/deals-roundup-2026-12-06-epic-humble-steam.png"
 sources:
   - title: "Neowin, Dec 5, 2026: Weekend PC Game Deals: Silent Hill, Dragon's Dogma 2, Pragmata, and more"
     url: "https://www.neowin.net/news/weekend-pc-game-deals-silent-hill-dragons-dogma-2-pragmata-and-more/"

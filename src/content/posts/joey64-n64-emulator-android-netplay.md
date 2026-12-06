@@ -8,6 +8,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["joey64", "n64", "emulation", "android", "handhelds", "netplay"]
+cover: "covers/joey64-n64-emulator-android-netplay.png"
 offTopic: true
 trending: false
 draft: false

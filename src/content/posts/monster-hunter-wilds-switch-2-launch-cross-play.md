@@ -8,6 +8,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["monster-hunter-wilds", "switch-2", "capcom", "nintendo"]
+cover: "covers/monster-hunter-wilds-switch-2-launch-cross-play.png"
 offTopic: true
 trending: false
 draft: false

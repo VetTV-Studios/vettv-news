@@ -8,6 +8,7 @@ author: "Vet, VetTV Studios"
 category: handhelds
 type: news
 tags: ["rocknix", "ayn-thor", "retroid-pocket", "handhelds", "linux", "emulation"]
+cover: "covers/rocknix-20261202-sleep-fix-ayn-thor-retroid-pocket-nova.png"
 offTopic: true
 trending: false
 draft: false

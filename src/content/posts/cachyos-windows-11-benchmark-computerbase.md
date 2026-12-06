@@ -8,6 +8,7 @@ author: "Vet, VetTV Studios"
 category: linux-steamos
 type: news
 tags: ["cachyos", "linux-gaming", "windows-11", "benchmarks", "nvidia", "amd"]
+cover: "covers/cachyos-windows-11-benchmark-computerbase.png"
 offTopic: true
 trending: false
 draft: false

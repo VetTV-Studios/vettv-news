@@ -8,6 +8,7 @@ author: "Vet, VetTV Studios"
 category: windows
 type: news
 tags: ["nvidia", "rust", "drivers", "windows", "open-source"]
+cover: "covers/nvdriver-windows-rust-nvidia-driver-no-installer.png"
 offTopic: true
 trending: false
 draft: false

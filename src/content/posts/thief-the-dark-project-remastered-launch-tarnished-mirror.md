@@ -8,6 +8,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["thief", "nightdive", "retro", "atari", "remaster"]
+cover: "covers/thief-the-dark-project-remastered-launch-tarnished-mirror.png"
 offTopic: true
 trending: false
 draft: false
