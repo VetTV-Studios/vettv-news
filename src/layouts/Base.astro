@@ -8,7 +8,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
 const FOOT: [string, [string, string][]][] = [
   ['Sections', [...SECTION_NAV.map(([k, v]) => [v, k] as [string, string]), ['Videos', 'videos'], ['Archive', 'archive'], ['Guides', 'guides'], ['Reviews', 'reviews'], ['Tags', 'tags'], ['Search', 'search']]],
-  ['About', [['About VetTV News', 'about'], ['Contact', 'contact'], ['Privacy Policy', 'privacy'], ['Terms of Use', 'terms'], ['Official links', 'official-links'], ['Affiliate disclosure', 'affiliate-disclosure'], ['Content disclosure', 'content-disclosure'], ['Subscribe', 'subscribe']]],
+  ['About', [['About VetTV News', 'about'], ['Contact', 'contact'], ['Press & Media', 'press'], ['Privacy Policy', 'privacy'], ['Terms of Use', 'terms'], ['Official links', 'official-links'], ['Affiliate disclosure', 'affiliate-disclosure'], ['Content disclosure', 'content-disclosure'], ['Subscribe', 'subscribe']]],
   ['VetTV Studios', [['VetTV Channel Guide', 'https://vettvretro.com'], ['VetTV Studios', 'https://www.vettvstudios.com'], ['VetTV Hub', 'https://hub.vettvstudios.com'], ['GitHub', 'https://github.com/VetTV-Studios'], ['RSS', 'https://news.vettvstudios.com/rss.xml']]],
 ];
 const og = new URL(asset(image || 'brand/og-default-1200x630.png'), Astro.site);
