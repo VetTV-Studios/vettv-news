@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro'; import { SITE, url, asset } from '../site';
+---
+<Base title="Press & Media" description="Press and media information for VetTV News: masthead, coverage areas, brand reach, and media accreditation and credential verification contacts.">
+  <article class="post page-doc">
+    <p class="kicker">Press</p><h1>Press &amp; Media</h1>
+    <div class="prose">
+      <p>VetTV News is the news outlet of <b>VetTV Studios</b>, a veteran-owned, online-only studio based in Tama, Iowa. This page is for event organizers, publicists and partners: who we are, what we cover, and how to verify our credentials.</p>
+
+      <h2>Masthead</h2>
+      <p><b>Publisher:</b> VetTV Studios (veteran-owned, online-only), Tama, Iowa</p>
+      <p><b>Founder &amp; Editor:</b> Aaron Bernstein</p>
+      <p><b>Press contact:</b> <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a></p>
+      <p><b>Website:</b> <a href="https://news.vettvstudios.com">news.vettvstudios.com</a></p>
+
+      <h2>About the outlet</h2>
+      <p>VetTV News was founded as the news desk of VetTV Studios and publishes daily. As of December 2026 the site has published <b>334 stories</b>. Every story links its sources, and opinion pieces are labelled as opinion. Coverage started in gaming and technology and is expanding into events, local and national news, and sports.</p>
+
+      <h2>What we cover</h2>
+      <ul>
+        <li><b>Gaming &amp; Technology</b> — industry news and releases across Xbox, PlayStation, Nintendo and PC, plus retro gaming, emulation, handhelds, Windows, Linux &amp; SteamOS and macOS.</li>
+        <li><b>Events</b> — conventions, expos, product launches and community events, covered on site and on the VetTV channels.</li>
+        <li><b>Local News</b> — Tama and Iowa: the community VetTV Studios is based in.</li>
+        <li><b>National News</b> — US news, including the stories that reach gaming, tech and the people who play.</li>
+        <li><b>Sports</b> — our newest desk, currently expanding.</li>
+      </ul>
+
+      <h2>Brand reach</h2>
+      <p>VetTV News is part of the wider VetTV Studios brand. Brand reach across the studio's channels, as of December 2026:</p>
+      <ul>
+        <li><b>YouTube</b> (<a href="https://www.youtube.com/@The_VetX">@The_VetX</a>) — 47,947 subscribers, and 2.3 million views in the last 28 days.</li>
+        <li><b>Threads</b> (@the_vetx) — about 9,500 followers.</li>
+        <li><b>X</b> (<a href="https://x.com/The_VetX">@The_VetX</a>) and <b>Facebook</b> (VetGamingTV) — active daily.</li>
+      </ul>
+
+      <h2>Media accreditation</h2>
+      <p>VetTV News seeks media accreditation for the conventions, expos, launches and events it covers, and our coverage runs on this site and across the VetTV Studios channels above. Event organizers can reach the desk any time at <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a> — accreditation requests, press releases, review materials and interview requests are all welcome there.</p>
+      <p><b>Credential verification:</b> to verify a VetTV News press credential or confirm that someone is on assignment for us, email <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a>. Verification requests are answered via that email.</p>
+
+      <h2>Corrections &amp; contact</h2>
+      <p>Corrections are noted at the bottom of the story they fix. Tips, corrections and questions are welcome at <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a>, or see our <a href={url('contact')}>contact page</a> and <a href={url('official-links')}>official links</a>.</p>
+    </div>
+  </article>
+</Base>
