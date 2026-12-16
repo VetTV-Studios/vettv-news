@@ -36,6 +36,7 @@ const DESK_META = {
   gaming: { label: 'GAMING', color: '#be185d' },
   sports: { label: 'SPORTS', color: '#15803d' },
   entertainment: { label: 'ENTERTAINMENT', color: '#a21caf' },
+  food: { label: 'FOOD & RECIPES', color: '#c2410c' },
   handhelds: { label: 'HANDHELDS', color: '#0284c7' },
   windows: { label: 'WINDOWS', color: '#0369a1' },
   'linux-steamos': { label: 'LINUX & STEAMOS', color: '#0e7490' },
@@ -53,6 +54,7 @@ const BADGE_COLORS = {
   OPINION: '#4338ca',
   REVIEW: '#be185d',
   GUIDE: '#0284c7',
+  RECIPE: '#c2410c',
 };
 
 function escXml(s = '') {

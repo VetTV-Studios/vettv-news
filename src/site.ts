@@ -37,6 +37,7 @@ export const CATS: Record<string, string> = {
   gaming: 'Gaming',
   sports: 'Sports',
   entertainment: 'Entertainment',
+  food: 'Food & Recipes',
   handhelds: 'Handhelds',
   windows: 'Windows',
   'linux-steamos': 'Linux & SteamOS',
@@ -57,6 +58,7 @@ export const CAT_COLOR: Record<string, string> = {
   gaming: '#be185d',
   sports: '#15803d',
   entertainment: '#a21caf',
+  food: '#c2410c',
   handhelds: '#0284c7',
   windows: '#0369a1',
   'linux-steamos': '#0e7490',
@@ -72,9 +74,10 @@ export const TYPE_LABEL: Record<string, string> = {
   guide: 'Guide',
   review: 'Review',
   deal: 'Deal',
+  recipe: 'Recipe',
 };
 
-// Top-level desktop desk bar: 10 desks that fit cleanly inside 1280px with zero overflow.
+// Top-level desktop desk bar: fits cleanly inside 1280px with zero overflow.
 export const SECTION_NAV: [string, string][] = [
   ['news', 'Latest'],
   ['national', 'National'],
@@ -84,6 +87,7 @@ export const SECTION_NAV: [string, string][] = [
   ['sports', 'Sports'],
   ['business', 'Business'],
   ['entertainment', 'Entertainment'],
+  ['food', 'Food'],
   ['handhelds', 'Handhelds'],
   ['deals', 'Deals'],
 ];
@@ -194,6 +198,7 @@ export const CAT_DESC: Record<string, string> = {
   gaming: 'PC, console, cloud, retro, and emulation news — major releases, platform shifts, studio updates, and industry reporting.',
   sports: 'Live leagues, motorsport, combat sports, wrestling, sports media rights, and major athletic events.',
   entertainment: 'Film, television, streaming platforms, music, and the creator economy.',
+  food: 'Hearty comfort food, weeknight dinners, grilling favorites, and step-by-step recipes from the VetTV News kitchen.',
   handhelds: 'Steam Deck, ROG Ally, Legion Go, Xbox Ally, Steam Frame, and portable gaming PCs: hardware, firmware, and tuning.',
   windows: 'Windows 11 builds, security patches, PC gaming updates, and Xbox on PC.',
   'linux-steamos': 'SteamOS, Bazzite, CachyOS, Proton, and Decky: releases, kernel updates, and Linux gaming compatibility.',

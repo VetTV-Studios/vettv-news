@@ -27,7 +27,7 @@ Node >= 22.12. `npm run dev` serves http://localhost:4321/. A frontmatter mistak
 One story per file: `src/content/posts/<slug>.md`. Before writing, search `src/content/posts` for the source URL and topic so the same story isn't published twice. For a follow-up, update the existing post.
 
 Available `category` values (schema: `src/content.config.ts`):
-`news | national | politics | world | business | tech | gaming | sports | entertainment | handhelds | windows | linux-steamos | macos | open-nt | deals | projects`
+`news | national | politics | world | business | tech | gaming | sports | entertainment | food | handhelds | windows | linux-steamos | macos | open-nt | deals | projects`
 
 Frontmatter template:
 
@@ -40,7 +40,7 @@ pubDate: 2026-12-15
 publishedAt: 2026-12-15T14:30:00-06:00   # CT: -06:00 Nov-Mar (CST), -05:00 Mar-Nov (CDT)
 author: "Vet, VetTV Studios"
 category: politics
-type: news              # news | opinion | guide | review | deal
+type: news              # news | opinion | guide | review | deal | recipe
 tags: ["congress", "policy", "us-house"]   # up to 3
 offTopic: true
 trending: false         # homepage Most Read picks; only Vet turns this on

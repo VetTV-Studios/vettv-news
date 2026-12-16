@@ -24,6 +24,7 @@ export const SECTION_NAMES = {
   'Gaming': 'gaming',
   'Sports': 'sports',
   'Entertainment': 'entertainment',
+  'Food & Recipes': 'food',
   'Handhelds': 'handhelds',
   'Windows': 'windows',
   'Linux & SteamOS': 'linux-steamos',

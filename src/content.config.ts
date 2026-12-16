@@ -10,6 +10,7 @@ export const CATEGORIES = [
   'gaming',
   'sports',
   'entertainment',
+  'food',
   'handhelds',
   'windows',
   'linux-steamos',
@@ -25,7 +26,7 @@ const posts = defineCollection({
     author: z.string().default('Vet'), category: z.enum(CATEGORIES), tags: z.array(z.string()).default([]),
     cover: z.string().optional(), featured: z.boolean().default(false), sample: z.boolean().default(false),
     source: z.string().optional(), summary: z.string().optional(), seoTitle: z.string().optional(), offTopic: z.boolean().default(false),
-    type: z.enum(['news','opinion','guide','review','deal']).default('news'), trending: z.boolean().default(false), draft: z.boolean().default(false), platforms: z.array(z.string()).default([]),
+    type: z.enum(['news','opinion','guide','review','deal','recipe']).default('news'), trending: z.boolean().default(false), draft: z.boolean().default(false), platforms: z.array(z.string()).default([]),
     // Deal posts (optional): structured prices in USD and an optional end time.
     // Absent on all existing posts, which keep the text-only price treatment.
     price: z.number().optional(), listPrice: z.number().optional(), dealEndsAt: z.coerce.date().optional(),
@@ -42,7 +43,7 @@ const posts = defineCollection({
     supersededByTitle: z.string().optional(),
   }),
 });
-export const TYPES = ['news','opinion','guide','review','deal'] as const;
+export const TYPES = ['news','opinion','guide','review','deal','recipe'] as const;
 // Trackers: src/data/*.json (seed data from Article Desk, kept verbatim; snake_case). No id field, so the parser derives one from the title.
 // A date is only shown when status is 'confirmed'; otherwise `window` text if present, else TBA.
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

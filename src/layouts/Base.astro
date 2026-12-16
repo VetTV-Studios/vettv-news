@@ -46,6 +46,7 @@ const FOOT: [string, [string, string][]][] = [
       ['Business', 'business'],
       ['Sports', 'sports'],
       ['Entertainment', 'entertainment'],
+      ['Food & Recipes', 'food'],
       ['Full Archive', 'archive'],
     ],
   ],
@@ -244,7 +245,7 @@ const orgLd = isHome
 
 <div class="m-only m-drawer" id="m-drawer" aria-label="All sections">
   <p class="m-drawer-h">News Desks</p>
-  {['news', 'national', 'politics', 'world', 'business', 'sports', 'entertainment'].map((k) => (
+  {['news', 'national', 'politics', 'world', 'business', 'sports', 'entertainment', 'food'].map((k) => (
     <a class={`m-sec ${active === k ? 'on' : ''}`} href={url(k)}><b>{CATS[k]}</b><small>{CAT_DESC[k]}</small></a>
   ))}
   <p class="m-drawer-h">Tech, Gaming &amp; Platforms</p>

@@ -421,10 +421,12 @@ a.kick:hover { opacity: 0.8; color: var(--desk, var(--accent)); }
 .type-deal { background: #dcfce7; color: #166534; border-color: #86efac; }
 .type-review { background: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
 .type-guide { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+.type-recipe { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
 [data-theme="dark"] .type-opinion { background: #451a03; color: #fde68a; border-color: #78350f; }
 [data-theme="dark"] .type-deal { background: #052e16; color: #86efac; border-color: #166534; }
 [data-theme="dark"] .type-review { background: #500724; color: #f9a8d4; border-color: #9d174d; }
 [data-theme="dark"] .type-guide { background: #082f49; color: #7dd3fc; border-color: #075985; }
+[data-theme="dark"] .type-recipe { background: #431407; color: #fdba74; border-color: #9a3412; }
 
 .pill {
   display: inline-flex;
