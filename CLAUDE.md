@@ -96,6 +96,13 @@ Thumbnails (`public/covers/thumbs/*.webp`) are generated automatically at build 
 - Changes: `Update: <what changed>`.
 - When opening a PR, include a ready-to-paste X post (<= 256 characters including hashtags and `https://news.vettvstudios.com/posts/<slug>/`).
 
+## Dual-Remote & Azure DevOps CI/CD
+
+- **Azure DevOps Repo (`azure` remote):** `https://dev.azure.com/vet0298/VetTV-Studios/_git/vettv-news`
+- **GitHub Mirror (`origin` remote):** `https://github.com/VetTV-Studios/vettv-news.git`
+- Always push `main` to both remotes (`git push azure main && git push origin main`) so VetTV News is never dependent on a single Git host.
+- `azure-pipelines.yml` builds, tests, verifies routes/sitemaps/UTF-8, archives `dist`, runs the daily 5 AM CT rebuild, and deploys directly to Vercel (`prj_etz1Dskwi1F25ownh9CqaQ95V8NV`) whenever `VERCEL_TOKEN` is set in Azure Pipelines variables.
+
 ## Never
 
 - Add placeholder tracker rows in `src/data/*.json` or pages containing `PUBLISH_BLOCKER:DRAFT`.

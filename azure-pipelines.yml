@@ -1,0 +1,181 @@
+# VetTV News (news.vettvstudios.com) — Azure Pipelines CI/CD
+#
+# Independent build, verification, scheduled refresh, and optional direct-to-Vercel
+# deployment from Azure Repos (https://dev.azure.com/vet0298/VetTV-Studios/_git/vettv-news)
+# so VetTV News never has to rely solely on GitHub.
+#
+# Optional pipeline secret variables (Pipelines -> Edit -> Variables):
+#   VERCEL_TOKEN        - Vercel Personal/Team Access Token. When set, Azure Pipelines
+#                         deploys directly to Vercel (production on `main`, preview on PRs)
+#                         with zero GitHub dependency.
+#   VERCEL_DEPLOY_HOOK  - Optional fallback Vercel Deploy Hook URL for daily scheduled
+#                         rebuilds if VERCEL_TOKEN is not yet configured.
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+schedules:
+  # Daily 11:00 UTC = 5:00 AM CT (CST) — refreshes homepage/trending/featured expiration
+  - cron: '0 11 * * *'
+    displayName: 'Daily VetTV News rebuild (5 AM CT)'
+    branches:
+      include:
+        - main
+    always: true
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  npm_config_cache: $(Pipeline.Workspace)/.npm
+  VERCEL_ORG_ID: 'team_jmNsmk8zB7ZhFrvOBx42MQzd'
+  VERCEL_PROJECT_ID: 'prj_etz1Dskwi1F25ownh9CqaQ95V8NV'
+  isMain: $[eq(variables['Build.SourceBranch'], 'refs/heads/main')]
+  isPR: $[eq(variables['Build.Reason'], 'PullRequest')]
+  isSchedule: $[eq(variables['Build.Reason'], 'Schedule')]
+
+stages:
+  - stage: CI
+    displayName: 'Build & Verify VetTV News'
+    condition: ne(variables['Build.Reason'], 'Schedule')
+    jobs:
+      - job: BuildAndVerify
+        displayName: 'Astro Build, Tests & Output Checks'
+        steps:
+          - task: NodeTool@0
+            displayName: 'Use Node.js 24.x'
+            inputs:
+              versionSpec: '24.x'
+
+          - task: Cache@2
+            displayName: 'Cache npm packages'
+            inputs:
+              key: 'npm | "$(Agent.OS)" | package-lock.json'
+              restoreKeys: |
+                npm | "$(Agent.OS)"
+              path: $(npm_config_cache)
+
+          - script: npm ci
+            displayName: 'Install dependencies'
+
+          - script: npm test
+            displayName: 'Run unit tests'
+
+          - script: npm run build
+            displayName: 'Build static site, thumbnails, OG cards & Pagefind index'
+
+          - script: |
+              node -e "
+                const fs = require('fs');
+                const required = [
+                  'dist/index.html',
+                  'dist/sitemap-index.xml',
+                  'dist/news-sitemap.xml',
+                  'dist/rss.xml',
+                  'dist/ads.txt',
+                  'dist/robots.txt',
+                  'dist/pagefind/pagefind.js',
+                  'dist/upcoming/index.html',
+                  'dist/food/index.html'
+                ];
+                for (const p of required) {
+                  if (!fs.existsSync(p)) {
+                    console.error('Missing required build output:', p);
+                    process.exit(1);
+                  }
+                }
+                const postDirs = fs.readdirSync('dist/posts');
+                let mojibakeHits = 0;
+                for (const dir of postDirs) {
+                  const f = 'dist/posts/' + dir + '/index.html';
+                  if (!fs.existsSync(f)) continue;
+                  const html = fs.readFileSync(f, 'utf8');
+                  if (/â€|Ã[©¨ª«¬­®¯±²³´µ¶·¸¹º»¼½¾¿]/.test(html)) {
+                    console.error('Mojibake detected in:', f);
+                    mojibakeHits++;
+                  }
+                }
+                if (mojibakeHits > 0) process.exit(1);
+                console.log('Verified', required.length, 'core endpoints and', postDirs.length, 'posts cleanly.');
+              "
+            displayName: 'Verify routes, sitemaps, ads.txt & UTF-8 integrity'
+
+          - publish: dist
+            artifact: vettv-news-dist
+            condition: and(succeeded(), eq(variables.isMain, true))
+            displayName: 'Archive built static site artifact'
+
+  - stage: DeployVercel
+    displayName: 'Deploy to Vercel (Direct from Azure DevOps)'
+    dependsOn: CI
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'Schedule'), or(eq(variables.isMain, true), eq(variables.isPR, true)))
+    jobs:
+      - job: VercelDeploy
+        displayName: 'Vercel Prebuilt Deploy'
+        steps:
+          - task: NodeTool@0
+            displayName: 'Use Node.js 24.x'
+            inputs:
+              versionSpec: '24.x'
+
+          - script: |
+              if [ -z "$VERCEL_TOKEN_VALUE" ] || [ "$VERCEL_TOKEN_VALUE" = '$(VERCEL_TOKEN)' ]; then
+                echo "##[warning]VERCEL_TOKEN secret variable is not configured in Azure Pipelines yet — skipping direct Vercel deploy."
+                echo "Add secret variable VERCEL_TOKEN in Azure Pipelines to deploy news.vettvstudios.com directly from Azure DevOps without GitHub."
+                exit 0
+              fi
+
+              npm ci
+              if [ "$IS_MAIN" = "true" ]; then
+                npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN_VALUE"
+                npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN_VALUE"
+                npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN_VALUE"
+              else
+                npx --yes vercel@latest pull --yes --environment=preview --token="$VERCEL_TOKEN_VALUE"
+                npx --yes vercel@latest build --token="$VERCEL_TOKEN_VALUE"
+                npx --yes vercel@latest deploy --prebuilt --token="$VERCEL_TOKEN_VALUE"
+              fi
+            displayName: 'Deploy to Vercel via CLI (if VERCEL_TOKEN is set)'
+            env:
+              VERCEL_TOKEN_VALUE: $(VERCEL_TOKEN)
+              VERCEL_ORG_ID: $(VERCEL_ORG_ID)
+              VERCEL_PROJECT_ID: $(VERCEL_PROJECT_ID)
+              IS_MAIN: $(isMain)
+
+  - stage: ScheduledMaintenance
+    displayName: 'Daily Scheduled Rebuild'
+    condition: eq(variables['Build.Reason'], 'Schedule')
+    jobs:
+      - job: DailyRebuild
+        displayName: 'Refresh VetTV News Production Site'
+        steps:
+          - task: NodeTool@0
+            displayName: 'Use Node.js 24.x'
+            inputs:
+              versionSpec: '24.x'
+
+          - script: |
+              if [ -n "$VERCEL_TOKEN_VALUE" ] && [ "$VERCEL_TOKEN_VALUE" != '$(VERCEL_TOKEN)' ]; then
+                npm ci
+                npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN_VALUE"
+                npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN_VALUE"
+                npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN_VALUE"
+              elif [ -n "$DEPLOY_HOOK_VALUE" ] && [ "$DEPLOY_HOOK_VALUE" != '$(VERCEL_DEPLOY_HOOK)' ]; then
+                curl -fsS -o /dev/null -X POST "$DEPLOY_HOOK_VALUE"
+                echo "Triggered Vercel deploy hook."
+              else
+                echo "##[warning]Neither VERCEL_TOKEN nor VERCEL_DEPLOY_HOOK is set — skipping scheduled rebuild."
+              fi
+            displayName: 'Trigger production rebuild on Vercel'
+            env:
+              VERCEL_TOKEN_VALUE: $(VERCEL_TOKEN)
+              DEPLOY_HOOK_VALUE: $(VERCEL_DEPLOY_HOOK)
+              VERCEL_ORG_ID: $(VERCEL_ORG_ID)
+              VERCEL_PROJECT_ID: $(VERCEL_PROJECT_ID)
