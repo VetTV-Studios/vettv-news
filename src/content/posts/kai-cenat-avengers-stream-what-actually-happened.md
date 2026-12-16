@@ -5,7 +5,7 @@ summary: "Follow-up to yesterday's preview: Kai Cenat's Avengers: Doomsday strea
 pubDate: 2026-12-13
 publishedAt: 2026-12-13T09:30:00-06:00
 author: "Vet, VetTV Studios"
-category: gaming
+category: entertainment
 type: news
 tags: ["kai-cenat", "streaming", "marvel", "avengers-doomsday", "twitch"]
 cover: "covers/kai-cenat-avengers-stream-what-actually-happened.png"

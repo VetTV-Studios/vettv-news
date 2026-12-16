@@ -1,13 +1,32 @@
 ---
-import Base from '../layouts/Base.astro'; import { SITE, url, asset } from '../site';
+import Base from '../layouts/Base.astro';
+import { SITE, url, asset } from '../site';
 ---
-<Base title="About" description="About VetTV News, from VetTV Studios." >
+<Base
+  title="About VetTV News"
+  description="About VetTV News — an independent, veteran-owned news network covering national, politics, tech, gaming, sports, business, and entertainment."
+  ads={false}
+>
   <article class="post page-doc">
-    <p class="kicker">About</p><h1>About VetTV News</h1>
+    <p class="kicker">Masthead</p>
+    <h1>About VetTV News</h1>
+    <p class="dek">Veteran-owned independent journalism covering national news, politics, technology, gaming, sports, business, and entertainment — reported and sourced.</p>
     <div class="prose">
-      <p>VetTV News is VetTV Studios' news site for gaming, tech and news: handheld PCs like Steam Deck, ROG Ally, Legion Go and Steam Frame, plus PC gaming, Windows, Linux &amp; SteamOS, macOS and the open NT projects that keep old software running.</p>
-      <p>Every story links its sources. Opinion pieces are labelled. Stories are written by Vet with help from VetTV's editorial tools, and every one is reviewed by Vet before it goes live.</p>
-      <p>Follow along on <a href={SITE.youtube}>YouTube</a> or the <a href={asset('rss.xml')}>RSS feed</a>, or see <a href={url('official-links')}>our official links</a>.</p>
+      <p><strong>VetTV News</strong> (<a href="https://news.vettvstudios.com/">news.vettvstudios.com</a>) is the independent digital news network of <strong>VetTV Studios</strong>, based in {SITE.location}. Founded by Vet, the newsroom started with deep technical coverage of handheld PCs, PC gaming, Windows, Linux &amp; SteamOS, and open-source operating systems, and has grown into a full multi-desk news network covering U.S. national news, politics, world events, business, sports, and entertainment alongside our flagship tech and gaming beats.</p>
+
+      <h2>What Sets Our Newsroom Apart</h2>
+      <ul>
+        <li><strong>Primary sourcing on every report:</strong> We link directly to court filings, congressional votes, SEC filings, official press releases, and developer release notes so readers can check the record themselves.</li>
+        <li><strong>Real photography:</strong> We source real editorial photographs, public-domain imagery, and official press/product assets — never AI-generated news photos — with full credit on every story.</li>
+        <li><strong>Clear separation of news and opinion:</strong> Straight news sticks to verified facts; commentary and reviews are clearly labeled.</li>
+        <li><strong>Transparent corrections:</strong> Mistakes are fixed openly with timestamped update banners.</li>
+      </ul>
+
+      <h2>Newsroom &amp; Leadership</h2>
+      <p><strong>Editor &amp; Publisher:</strong> Vet, VetTV Studios ({SITE.location}). Every story published on VetTV News is reviewed and approved by Vet prior to publication. Read our full <a href={url('editorial-standards')}>Editorial Standards &amp; Corrections Policy</a> and <a href={url('content-disclosure')}>Content Disclosure</a>.</p>
+
+      <h2>Follow &amp; Contact</h2>
+      <p>Follow our reporting on <a href={SITE.youtube} target="_blank" rel="noopener">YouTube</a>, subscribe via our <a href={asset('rss.xml')}>RSS feed</a>, see all verified accounts on <a href={url('official-links')}>Official Links</a>, or send news tips and corrections through our <a href={url('contact')}>Contact page</a>.</p>
     </div>
   </article>
 </Base>

@@ -5,7 +5,7 @@ summary: "A three-judge 2nd Circuit panel ordered a federal judge in Manhattan t
 pubDate: 2026-11-24
 publishedAt: 2026-11-24T09:25:22-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["donald-trump", "courts", "hush-money-case"]
 offTopic: true

@@ -5,7 +5,7 @@ summary: "Democrat Mary Peltola cleared 50% of first-choice votes in Alaska's un
 pubDate: 2026-11-18
 publishedAt: 2026-11-18T09:26:27-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["alaska", "us-senate", "election-2026"]
 offTopic: true

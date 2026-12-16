@@ -1,79 +1,193 @@
-export const SITE = { name: 'VetTV News', tagline: 'Gaming, tech and news: handheld PCs, Windows, Linux & SteamOS, macOS, retro and more', youtube: 'https://www.youtube.com/@VetTVHandheld', email: 'vet@vettvstudios.com' };
-// Official accounts (given by Vet, Oct 27 2026). Icons are simple generic glyphs.
+export const SITE = {
+  name: 'VetTV News',
+  network: 'VetTV News Network',
+  tagline: 'Independent news network covering national, politics, tech, gaming, sports, business, and entertainment — reported and sourced.',
+  youtube: 'https://www.youtube.com/@VetTVHandheld',
+  email: 'vet@vettvstudios.com',
+  location: 'Tama, Iowa',
+};
+
+export const ADSENSE = {
+  client: 'ca-pub-4379783347692696',
+  slots: {
+    leaderboard: import.meta.env.PUBLIC_ADSENSE_SLOT_LEADERBOARD || '',
+    sidebar: import.meta.env.PUBLIC_ADSENSE_SLOT_SIDEBAR || '',
+    inArticle: import.meta.env.PUBLIC_ADSENSE_SLOT_IN_ARTICLE || '',
+    multiplex: import.meta.env.PUBLIC_ADSENSE_SLOT_MULTIPLEX || '',
+  },
+};
+
+// Official accounts (given by Vet). Icons are clean inline glyphs.
 export const SOCIALS = [
-  { k: 'youtube', name: 'YouTube', handle: '@VetTVHandheld', href: 'https://www.youtube.com/@VetTVHandheld', d: '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#0c0414"/>' },
+  { k: 'youtube', name: 'YouTube', handle: '@VetTVHandheld', href: 'https://www.youtube.com/@VetTVHandheld', d: '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#0f051a"/>' },
   { k: 'x', name: 'X', handle: '@The_VetX', href: 'https://x.com/The_VetX', d: '<path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' },
   { k: 'threads', name: 'Threads', handle: '@vettvstudios', href: 'https://www.threads.com/@vettvstudios', d: '<circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' },
   { k: 'instagram', name: 'Instagram', handle: '@vettvstudios', href: 'https://www.instagram.com/vettvstudios/', d: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/>' },
   { k: 'facebook', name: 'Facebook', handle: 'VetGamingTV', href: 'https://www.facebook.com/VetGamingTV/', d: '<path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21z" fill="currentColor"/>' },
 ];
-// Primary sections (nav order). Videos is a nav-only link to /videos/.
+
+// All news network desks & beats (every URL slug preserved; new desks added).
 export const CATS: Record<string, string> = {
-  'news': 'News', 'national': 'National', 'handhelds': 'Handhelds', 'gaming': 'Gaming', 'tech': 'Tech', 'windows': 'Windows', 'linux-steamos': 'Linux & SteamOS',
-  'macos': 'macOS', 'open-nt': 'Open NT', 'deals': 'Deals', 'projects': 'Projects',
+  news: 'Latest',
+  national: 'National',
+  politics: 'Politics',
+  world: 'World',
+  business: 'Business',
+  tech: 'Tech',
+  gaming: 'Gaming',
+  sports: 'Sports',
+  entertainment: 'Entertainment',
+  handhelds: 'Handhelds',
+  windows: 'Windows',
+  'linux-steamos': 'Linux & SteamOS',
+  macos: 'macOS',
+  'open-nt': 'Open NT',
+  deals: 'Deals',
+  projects: 'Projects',
 };
-export const TYPE_LABEL: Record<string, string> = { news: 'News', opinion: 'Opinion', guide: 'Guide', review: 'Review', deal: 'Deal' };
-// Header nav: six primary desks on the bar; the rest live under "More". Section URLs are unchanged.
-export const NAV_PRIMARY: [string, string][] = [
-  ['news', 'News'], ['national', 'National'], ['gaming', 'Gaming'], ['tech', 'Tech'], ['handhelds', 'Handhelds'], ['deals', 'Deals'],
-];
-export const NAV_MORE: [string, string][] = [
-  ['windows', 'Windows'], ['linux-steamos', 'Linux & SteamOS'], ['macos', 'macOS'], ['open-nt', 'Open NT'],
-  ['projects', 'Projects'], ['videos', 'Videos'], ['upcoming', 'Upcoming'], ['soft-launches', 'Soft Launches'],
-  ['delistings', 'Delistings'], ['guides', 'Guides'], ['reviews', 'Reviews'], ['tags', 'Tags'],
-  ['archive', 'Archive'],
-];
-// Sticky section nav (redesign 1): one flat row, in this order. Latest is the
-// everything-newest-first desk; Trackers lands on the first tracker page.
+
+// Desk-specific accent colors for crisp editorial hierarchy.
+export const CAT_COLOR: Record<string, string> = {
+  news: '#7c1d9e',
+  national: '#b91c1c',
+  politics: '#1d4ed8',
+  world: '#0f766e',
+  business: '#b45309',
+  tech: '#6d28d9',
+  gaming: '#be185d',
+  sports: '#15803d',
+  entertainment: '#a21caf',
+  handhelds: '#0284c7',
+  windows: '#0369a1',
+  'linux-steamos': '#0e7490',
+  macos: '#475569',
+  'open-nt': '#4f46e5',
+  deals: '#047857',
+  projects: '#7e22ce',
+};
+
+export const TYPE_LABEL: Record<string, string> = {
+  news: 'News',
+  opinion: 'Opinion',
+  guide: 'Guide',
+  review: 'Review',
+  deal: 'Deal',
+};
+
+// Top-level desktop desk bar: 10 desks that fit cleanly inside 1280px with zero overflow.
 export const SECTION_NAV: [string, string][] = [
-  ['news', 'Latest'], ['national', 'National'], ['handhelds', 'Handhelds'], ['gaming', 'Gaming'], ['tech', 'Tech'],
-  ['windows', 'Windows'], ['linux-steamos', 'Linux & SteamOS'], ['macos', 'macOS'], ['open-nt', 'Open NT'],
-  ['projects', 'Projects'], ['deals', 'Deals'], ['upcoming', 'Trackers'],
+  ['news', 'Latest'],
+  ['national', 'National'],
+  ['politics', 'Politics'],
+  ['tech', 'Tech'],
+  ['gaming', 'Gaming'],
+  ['sports', 'Sports'],
+  ['business', 'Business'],
+  ['entertainment', 'Entertainment'],
+  ['handhelds', 'Handhelds'],
+  ['deals', 'Deals'],
 ];
-export const url = (p = '') => { const b = import.meta.env.BASE_URL.replace(/\/$/, ''); p = p.replace(/^\/|\/$/g, ''); return p ? `${b}/${p}/` : `${b}/`; };
-export const asset = (p: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
-// Responsive cover thumbnails, generated by scripts/make-thumbs.mjs at build time.
-// coverSrc('covers/x.png', 640) -> '/covers/thumbs/x-640.webp'. Non-cover paths pass through unchanged.
+
+// Secondary desks & specialty beats in the "More" dropdown and mobile drawer.
+export const NAV_MORE: [string, string][] = [
+  ['world', 'World'],
+  ['windows', 'Windows'],
+  ['linux-steamos', 'Linux & SteamOS'],
+  ['macos', 'macOS'],
+  ['open-nt', 'Open NT'],
+  ['projects', 'Projects'],
+  ['guides', 'Guides'],
+  ['reviews', 'Reviews'],
+  ['upcoming', 'Release Trackers'],
+  ['videos', 'Videos'],
+  ['tags', 'Topics'],
+  ['archive', 'Full Archive'],
+];
+
+export const NAV_PRIMARY = SECTION_NAV;
+
+export const url = (p = '') => {
+  const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+  p = p.replace(/^\/|\/$/g, '');
+  return p ? `${b}/${p}/` : `${b}/`;
+};
+
+export const asset = (p: string) =>
+  import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+
+// Responsive cover thumbnails generated by scripts/make-thumbs.mjs at build time.
 export const COVER_WIDTHS = [320, 640, 960, 1280];
-export const coverSrc = (cover: string, w: number) => cover.startsWith('covers/')
-  ? asset(`covers/thumbs/${cover.slice(7).replace(/\.(png|jpe?g)$/i, '')}-${w}.webp`) : asset(cover);
-export const coverSrcset = (cover: string, widths: number[] = COVER_WIDTHS) => cover.startsWith('covers/')
-  ? widths.map((w) => `${coverSrc(cover, w)} ${w}w`).join(', ') : undefined;
-export const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
-// Newest day first; same day: explicit `order` (higher first), then publishedAt (draft mtime), then id. Deterministic.
+export const coverSrc = (cover: string, w: number) =>
+  cover.startsWith('covers/')
+    ? asset(`covers/thumbs/${cover.slice(7).replace(/\.(png|jpe?g|webp)$/i, '')}-${w}.webp`)
+    : asset(cover);
+export const coverSrcset = (cover: string, widths: number[] = COVER_WIDTHS) =>
+  cover.startsWith('covers/')
+    ? widths.map((w) => `${coverSrc(cover, w)} ${w}w`).join(', ')
+    : undefined;
+
+export const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+export const formatByline = (author = 'Vet') =>
+  /VetTV\s+(Studios|News)/i.test(author) ? author : `${author}, VetTV Studios`;
+
+export const showTypeBadge = (category: string, type?: string) => {
+  if (!type || type === 'news') return '';
+  if (category === 'deals' && type === 'deal') return '';
+  return type;
+};
+
+// Newest day first; same day: explicit `order` (higher first), then publishedAt, then id.
 type P = { id: string; data: { pubDate: Date; publishedAt?: Date; order?: number } };
-export const sortPosts = <T extends P>(p: T[]) => p.sort((a, b) =>
-  (+b.data.pubDate - +a.data.pubDate) || ((b.data.order ?? 0) - (a.data.order ?? 0)) ||
-  ((+(b.data.publishedAt ?? 0)) - (+(a.data.publishedAt ?? 0))) || a.id.localeCompare(b.id));
+export const sortPosts = <T extends P>(p: T[]) =>
+  p.sort(
+    (a, b) =>
+      (+b.data.pubDate - +a.data.pubDate) ||
+      ((b.data.order ?? 0) - (a.data.order ?? 0)) ||
+      ((+(b.data.publishedAt ?? 0)) - (+(a.data.publishedAt ?? 0))) ||
+      a.id.localeCompare(b.id)
+  );
+
 export const publishedOn = (d: { publishedAt?: Date; pubDate: Date }) => d.publishedAt ?? d.pubDate;
 export const readMins = (body = '') => Math.max(1, Math.round(body.split(/\s+/).length / 230));
-// "2 hours ago" style label for fresh stories; falls back to the calendar date after two days.
+
 export const ago = (d: Date) => {
   const mins = Math.max(0, Math.round((Date.now() - +d) / 60000));
-  if (mins < 60) return mins <= 1 ? 'Just now' : `${mins} minutes ago`;
+  if (mins < 60) return mins <= 1 ? 'Just now' : `${mins}m ago`;
   const hrs = Math.round(mins / 60);
-  if (hrs < 48) return hrs === 1 ? '1 hour ago' : `${hrs} hours ago`;
+  if (hrs < 48) return hrs === 1 ? '1h ago' : `${hrs}h ago`;
   return fmt(d);
 };
-// No analytics behind this site: "most read" leads with editor-flagged trending picks, then the newest stories.
-export const mostRead = <T extends { id: string; data: { trending?: boolean; sample?: boolean } }>(posts: T[], exclude?: string, limit = 6) => {
+
+export const mostRead = <T extends { id: string; data: { trending?: boolean; sample?: boolean } }>(
+  posts: T[],
+  exclude?: string,
+  limit = 6
+) => {
   const pool = posts.filter((p) => p.id !== exclude && !p.data.sample);
   const picks = pool.filter((p) => p.data.trending).slice(0, 3);
   const picked = new Set(picks.map((p) => p.id));
   return [...picks, ...pool.filter((p) => !picked.has(p.id))].slice(0, limit);
 };
+
 export const CAT_DESC: Record<string, string> = {
-  'news': 'Everything we publish, newest first: gaming, handhelds, Windows, Linux & SteamOS, macOS and more.',
-  'national': 'US national news: politics, policy, courts and the economy, plus the stories that hit games and tech.',
-  'handhelds': 'Steam Deck, ROG Ally, Legion Go, Xbox Ally, Steam Frame and Steam Machine: hardware, drivers, tools and tweaks.',
-  'gaming': 'Game Pass, Steam and Epic releases, cloud gaming, retro and emulation.',
-  'tech': 'Platforms, creator tools, AI, apps and the tech business behind what we watch and play.',
-  'windows': 'Windows 11, PC gaming and Xbox on PC.',
-  'linux-steamos': 'SteamOS, Bazzite, Proton and Decky: updates, betas, compatibility and the plugins worth installing.',
-  'macos': 'Gaming and tinkering on the Mac: macOS updates, ports, OpenCore Legacy Patcher and Hackintosh.',
-  'open-nt': 'Free, open Windows-compatible systems: ReactOS, its forks, and the people pushing them.',
-  'deals': 'Game and hardware deals checked against Steam Deck ratings, with prices and end times called out.',
-  'projects': "Dev logs and progress reports from VetTV's own builds and experiments.",
+  news: 'Every breaking story and report across VetTV News, newest first — national, politics, tech, gaming, sports, business, and more.',
+  national: 'U.S. national reporting: major weather emergencies, public health, aviation, courts, and breaking stories across the country.',
+  politics: 'Congress, the White House, the Supreme Court, elections, and federal policy — sourced from official filings and primary records.',
+  world: 'International developments, global security, trade, and cross-border technology regulation.',
+  business: 'Markets, IPOs, corporate earnings, mergers, leadership changes, and the economics behind major industries.',
+  tech: 'AI, platforms, hardware, semiconductors, cybersecurity, and the companies shaping modern computing.',
+  gaming: 'PC, console, cloud, retro, and emulation news — major releases, platform shifts, studio updates, and industry reporting.',
+  sports: 'Live leagues, motorsport, combat sports, wrestling, sports media rights, and major athletic events.',
+  entertainment: 'Film, television, streaming platforms, music, and the creator economy.',
+  handhelds: 'Steam Deck, ROG Ally, Legion Go, Xbox Ally, Steam Frame, and portable gaming PCs: hardware, firmware, and tuning.',
+  windows: 'Windows 11 builds, security patches, PC gaming updates, and Xbox on PC.',
+  'linux-steamos': 'SteamOS, Bazzite, CachyOS, Proton, and Decky: releases, kernel updates, and Linux gaming compatibility.',
+  macos: 'macOS releases, Apple Silicon gaming, ports, OpenCore Legacy Patcher, and Mac tinkering.',
+  'open-nt': 'Open-source Windows-compatible operating systems: ReactOS, NT forks, and compatibility projects.',
+  deals: 'Verified game, hardware, and freebie deals with real prices, discounts, and expiration deadlines.',
+  projects: "Dev logs, builds, and progress reports from VetTV Studios' own software and engineering experiments.",
 };
 
 export const HOME_FEED_SIZE = 18;
@@ -102,7 +216,6 @@ export const isFeaturedEligible = <T extends {
   return now <= until;
 };
 
-// Newest eligible featured:true post wins; if none are still active, fall back to the latest published post.
 export const pickFeaturedPost = <T extends {
   id: string;
   data: { featured?: boolean; featuredUntil?: Date; publishedAt?: Date; pubDate: Date; order?: number; type?: string; tags?: string[]; category?: string };
@@ -121,8 +234,9 @@ export const normalizeSupersededBy = (data: {
   const hrefIn = typeof raw === 'string' ? raw : raw.url;
   const title = (typeof raw === 'string' ? undefined : raw.title) || data.supersededByTitle;
   if (!hrefIn) return;
-  const href = /^(https?:)?\/\//i.test(hrefIn) || hrefIn.startsWith('mailto:')
-    ? hrefIn
-    : url(hrefIn.replace(/^\//, ''));
+  const href =
+    /^(https?:)?\/\//i.test(hrefIn) || hrefIn.startsWith('mailto:')
+      ? hrefIn
+      : url(hrefIn.replace(/^\//, ''));
   return { href, title };
 };

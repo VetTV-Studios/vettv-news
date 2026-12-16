@@ -1,13 +1,22 @@
 ---
-import Base from '../layouts/Base.astro'; import { SITE, url, asset } from '../site';
+import Base from '../layouts/Base.astro';
+import { SITE, url } from '../site';
 ---
-<Base title="Write to us" description="Contact VetTV News.">
+<Base title="Contact the Newsroom" description="Send news tips, corrections, press releases, or advertising inquiries to VetTV News." ads={false}>
   <article class="post page-doc">
-    <p class="kicker">Channels</p><h1>Write to us</h1>
+    <p class="kicker">Newsroom Desk</p>
+    <h1>Contact VetTV News</h1>
+    <p class="dek">News tips, factual corrections, press releases, and media inquiries are welcome.</p>
     <div class="prose">
-      <p>Tips, corrections and questions are welcome. Corrections are noted at the bottom of the story they fix.</p>
-      <p>Email: <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a></p>
-      <p>You can also reach us on the channels listed on <a href={url('official-links')}>Official links</a>.</p>
+      <h2>Newsroom Email</h2>
+      <p>Direct email: <a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a></p>
+      <ul>
+        <li><strong>News tips &amp; press releases:</strong> Include primary documents, links, or official contact details when possible.</li>
+        <li><strong>Corrections:</strong> Include the article URL and the specific fact or source to review. Confirmed corrections are updated promptly with an editorial notice.</li>
+        <li><strong>Press &amp; syndication:</strong> See our <a href={url('press')}>Press &amp; Media</a> page.</li>
+      </ul>
+      <h2>Verified Social Channels</h2>
+      <p>You can also reach us on the official accounts listed on <a href={url('official-links')}>Official Links</a>. VetTV Studios operates out of {SITE.location}.</p>
     </div>
   </article>
 </Base>

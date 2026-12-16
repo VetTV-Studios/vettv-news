@@ -5,7 +5,7 @@ summary: "The filing is on SEC EDGAR. Share count and price range aren't set yet
 pubDate: 2026-10-27
 publishedAt: 2026-10-27T14:20:46.056Z
 author: "Vet, VetTV Studios"
-category: news
+category: business
 type: news
 tags: ["anthropic","claude","ipo"]
 cover: "covers/anthropic-s1-ipo-filing.jpg"

@@ -5,7 +5,7 @@ summary: "The Claude maker sold 980 million Class A shares, 956.4 million of the
 pubDate: 2026-11-19
 publishedAt: 2026-11-19T08:20:50-06:00
 author: "Vet, VetTV Studios"
-category: tech
+category: business
 type: news
 tags: ["anthropic", "ipo", "ai"]
 offTopic: true

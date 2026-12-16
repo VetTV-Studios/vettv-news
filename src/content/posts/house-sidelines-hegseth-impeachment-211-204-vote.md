@@ -5,7 +5,7 @@ summary: "The Republican-led House sent Rep. Thomas Massie's eight articles to c
 pubDate: 2026-11-11
 publishedAt: 2026-11-11T09:25:07-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["congress", "impeachment", "pentagon"]
 offTopic: true

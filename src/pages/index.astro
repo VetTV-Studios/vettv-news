@@ -1,126 +1,300 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro'; import Card from '../components/Card.astro'; import Tracker from '../components/Tracker.astro';
-import { CATS, CAT_DESC, TYPE_LABEL, url, asset, coverSrc, coverSrcset, ago, sortPosts, mostRead, publishedOn, pickFeaturedPost, HOME_FEED_SIZE } from '../site'; import { TRACKERS, sortRows } from '../tracker'; import { dealPriceView } from '../deals';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Tracker from '../components/Tracker.astro';
+import AdSlot from '../components/AdSlot.astro';
+import {
+  CATS,
+  CAT_DESC,
+  CAT_COLOR,
+  TYPE_LABEL,
+  url,
+  asset,
+  coverSrc,
+  coverSrcset,
+  ago,
+  sortPosts,
+  mostRead,
+  publishedOn,
+  pickFeaturedPost,
+  formatByline,
+  showTypeBadge,
+  HOME_FEED_SIZE,
+} from '../site';
+import { TRACKERS, activeRows, sortRows } from '../tracker';
+import { dealPriceView } from '../deals';
+
 const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1'));
-// Featured slot: newest still-eligible featured:true post, else the latest published story so the slot never goes stale.
 const lead = pickFeaturedPost(posts) ?? posts[0];
-const feed = posts.filter(p => p.id !== lead.id).slice(0, HOME_FEED_SIZE);
+const feed = posts.filter((p) => p.id !== lead.id).slice(0, HOME_FEED_SIZE);
 const secondary = feed.slice(0, 4);
-const latest = feed.slice(4);
+const latest = feed.slice(4, 14);
 const popular = mostRead(posts, undefined, 6);
-const guides = posts.filter(p => p.data.type === 'guide').slice(0, 4);
-const reviews = posts.filter(p => p.data.type === 'review').slice(0, 4);
-const deals = posts.filter(p => p.data.category === 'deals' || p.data.type === 'deal').slice(0, 4);
-const rails = Object.keys(CATS).filter(k => k !== 'news' && k !== 'deals').map(k => [k, posts.filter(p => p.data.category === k).slice(0, 5)] as const).filter(([, ps]) => ps.length >= 2);
-const trk = await Promise.all(Object.entries(TRACKERS).map(async ([k, T]) => [k, T, sortRows(await getCollection(T.coll as any))] as const));
-const tl = (p: any) => p.data.type !== 'news' ? p.data.type : '';
-const ticker = posts.slice(0, 6);
+const guides = posts.filter((p) => p.data.type === 'guide').slice(0, 4);
+const reviews = posts.filter((p) => p.data.type === 'review').slice(0, 4);
+const deals = posts.filter((p) => p.data.category === 'deals' || p.data.type === 'deal').slice(0, 4);
+
+// Curated News Network section spotlights in editorial priority order.
+const SPOTLIGHT_ORDER = [
+  'politics',
+  'national',
+  'tech',
+  'gaming',
+  'business',
+  'entertainment',
+  'sports',
+  'handhelds',
+  'windows',
+  'linux-steamos',
+  'world',
+  'macos',
+  'open-nt',
+  'projects',
+];
+const rails = SPOTLIGHT_ORDER
+  .map((k) => [k, posts.filter((p) => p.data.category === k).slice(0, 5)] as const)
+  .filter(([, ps]) => ps.length >= 2);
+
+const trk = await Promise.all(
+  Object.entries(TRACKERS).map(async ([k, T]) => {
+    const allRows = sortRows(await getCollection(T.coll as any));
+    const currentRows = activeRows(allRows);
+    return [k, T, currentRows, allRows.length] as const;
+  })
+);
+
+const ticker = posts.slice(0, 8);
+const leadType = showTypeBadge(lead.data.category, lead.data.type);
+const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
 ---
-<Base>
-  {lead.data.cover && <link slot="head" rel="preload" as="image" imagesrcset={coverSrcset(lead.data.cover)} imagesizes="(max-width:900px) 100vw, 800px" fetchpriority="high" />}
-  <div class="ticker" aria-label="Latest headlines">
-    <span class="ticker-tag">Latest</span>
-    <div class="ticker-scroll">{ticker.map(p => <a href={url(`posts/${p.id}`)}><span class="kick">{CATS[p.data.category]}</span> {p.data.title}</a>)}</div>
+<Base isHome>
+  {lead.data.cover && (
+    <link
+      slot="head"
+      rel="preload"
+      as="image"
+      imagesrcset={coverSrcset(lead.data.cover)}
+      imagesizes="(max-width:900px) 100vw, 820px"
+      fetchpriority="high"
+    />
+  )}
+
+  <div class="ticker" aria-label="Latest wire headlines">
+    <span class="ticker-tag"><span class="ticker-dot" aria-hidden="true"></span>Wire</span>
+    <div class="ticker-scroll">
+      {ticker.map((p) => (
+        <a href={url(`posts/${p.id}`)}>
+          <span class="kick" style={`--desk:${CAT_COLOR[p.data.category] || '#7c1d9e'}`}>{CATS[p.data.category]}</span>
+          <span>{p.data.title}</span>
+        </a>
+      ))}
+    </div>
   </div>
 
   <section class="top-stories" aria-label="Top stories">
     <article class="lead-story">
-      <a class="lead-media" href={url(`posts/${lead.id}`)}>
-        <img src={coverSrc(lead.data.cover || 'art/banner_2560x1440.png', 960)} srcset={lead.data.cover ? coverSrcset(lead.data.cover) : undefined} sizes="(max-width:900px) 100vw, 800px" alt="" width="1200" height="675" fetchpriority="high" />
+      <a class="lead-media" href={url(`posts/${lead.id}`)} aria-label={lead.data.title}>
+        <img
+          src={coverSrc(lead.data.cover || 'art/banner_2560x1440.png', 960)}
+          srcset={lead.data.cover ? coverSrcset(lead.data.cover) : undefined}
+          sizes="(max-width:900px) 100vw, 820px"
+          alt=""
+          width="1280"
+          height="720"
+          fetchpriority="high"
+        />
       </a>
       <div class="lead-copy">
-        <p class="kicker-row"><a class="kick" href={url(lead.data.category)}>{CATS[lead.data.category]}</a>{tl(lead) && <span class={`type type-${tl(lead)}`}>{TYPE_LABEL[tl(lead)]}</span>}</p>
+        <p class="kicker-row">
+          <a class="kick kick-pill" style={`--desk:${leadColor}`} href={url(lead.data.category)}>{CATS[lead.data.category]}</a>
+          {leadType && <span class={`type type-${leadType}`}>{TYPE_LABEL[leadType]}</span>}
+        </p>
         <h1><a href={url(`posts/${lead.id}`)}>{lead.data.title}</a></h1>
-        <p>{lead.data.description}</p>
-        <div class="meta"><span class="by">By {lead.data.author}, VetTV Studios</span><time datetime={publishedOn(lead.data).toISOString()}>{ago(publishedOn(lead.data))}</time></div>
+        <p class="lead-dek">{lead.data.description}</p>
+        <div class="meta">
+          <span class="by">By {formatByline(lead.data.author)}</span>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <time datetime={publishedOn(lead.data).toISOString()}>{ago(publishedOn(lead.data))}</time>
+        </div>
       </div>
     </article>
-    <div class="top-side">
-      {secondary.map(p => (
-        <article class="top-sec">
-          <a class="thumb" href={url(`posts/${p.id}`)} aria-label={p.data.title}><img src={coverSrc(p.data.cover || 'art/banner_2560x1440.png', 640)} srcset={p.data.cover ? coverSrcset(p.data.cover, [320, 640]) : undefined} sizes="(max-width:700px) 120px, 210px" alt="" loading="lazy" width="480" height="270" /></a>
-          <div>
-            <div class="meta"><a class="kick" href={url(p.data.category)}>{CATS[p.data.category]}</a>{tl(p) && <span class={`type type-${tl(p)}`}>{TYPE_LABEL[tl(p)]}</span>}</div>
-            <h2><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h2>
-            <div class="meta"><time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time></div>
-          </div>
-        </article>))}
+
+    <div class="top-side" aria-label="More top headlines">
+      <p class="side-heading">Top Stories</p>
+      {secondary.map((p) => {
+        const pt = showTypeBadge(p.data.category, p.data.type);
+        const pc = CAT_COLOR[p.data.category] || '#7c1d9e';
+        return (
+          <article class="top-sec">
+            <a class="thumb" href={url(`posts/${p.id}`)} aria-label={p.data.title}>
+              <img
+                src={coverSrc(p.data.cover || 'art/banner_2560x1440.png', 640)}
+                srcset={p.data.cover ? coverSrcset(p.data.cover, [320, 640]) : undefined}
+                sizes="(max-width:700px) 128px, 144px"
+                alt=""
+                loading="lazy"
+                width="640"
+                height="360"
+              />
+            </a>
+            <div class="top-sec-copy">
+              <div class="meta">
+                <a class="kick" style={`--desk:${pc}`} href={url(p.data.category)}>{CATS[p.data.category]}</a>
+                {pt && <span class={`type type-${pt}`}>{TYPE_LABEL[pt]}</span>}
+              </div>
+              <h2><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h2>
+              <div class="meta"><time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time></div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </section>
 
-  <section aria-label="Latest stories">
-    <h2 class="sec"><span>Latest stories</span><a class="sec-cta" href={url('archive')}>Full archive →</a></h2>
-    <div class="latest-grid">{latest.slice(0, 12).map(p => <Card post={p} excerpt />)}</div>
-  </section>
+  <AdSlot placement="leaderboard" />
 
   <div class="home-desk">
     <div class="home-main">
+      <section aria-label="Latest stories">
+        <h2 class="sec"><span>Latest Reporting</span><a class="sec-cta" href={url('archive')}>Full archive →</a></h2>
+        <div class="latest-grid latest-grid--2">{latest.map((p) => <Card post={p} excerpt />)}</div>
+      </section>
 
       {(guides.length > 0 || reviews.length > 0) && (
         <section class="duo" aria-label="Guides and reviews">
-          {guides.length > 0 && <div><h2 class="sec"><span>Guides</span><a class="sec-cta" href={url('guides')}>All guides →</a></h2>{guides.map(p => <Card post={p} variant="compact" />)}</div>}
-          {reviews.length > 0 && <div><h2 class="sec"><span>Reviews</span><a class="sec-cta" href={url('reviews')}>All reviews →</a></h2>{reviews.map(p => <Card post={p} variant="compact" />)}</div>}
-        </section>)}
+          {guides.length > 0 && (
+            <div>
+              <h2 class="sec"><span>Guides &amp; Explainers</span><a class="sec-cta" href={url('guides')}>All guides →</a></h2>
+              {guides.map((p) => <Card post={p} variant="compact" />)}
+            </div>
+          )}
+          {reviews.length > 0 && (
+            <div>
+              <h2 class="sec"><span>Reviews</span><a class="sec-cta" href={url('reviews')}>All reviews →</a></h2>
+              {reviews.map((p) => <Card post={p} variant="compact" />)}
+            </div>
+          )}
+        </section>
+      )}
     </div>
-    <aside class="rail">
-      <div class="rail-block"><h2 class="rail-title">Most read <small>editor picks first</small></h2>{popular.map((p, i) => <Card post={p} variant="rank" n={i + 1} />)}</div>
-      <div class="rail-block rail-sub">
-        <h2 class="rail-title">The Sunday brief</h2>
-        <p>One email a week with the biggest VetTV News stories across news, tech and gaming.</p>
-        <a class="rail-btn" href={url('subscribe')}>Get it free</a>
-        <p class="muted rail-fine">Prefer a feed? <a href={asset('rss.xml')}>Grab the RSS</a>.</p>
+
+    <aside class="rail" aria-label="Trending and desks">
+      <div class="rail-block">
+        <h2 class="rail-title">Most Read <small>newsroom picks</small></h2>
+        {popular.map((p, i) => <Card post={p} variant="rank" n={i + 1} />)}
       </div>
-      <div class="rail-block"><h2 class="rail-title">Sections</h2><ul class="rail-secs">{Object.entries(CATS).filter(([k]) => k !== 'news').map(([k, v]) => <li><a href={url(k)}>{v}</a></li>)}<li><a href={url('videos')}>Videos</a></li><li><a href={url('archive')}>Archive</a></li></ul></div>
+
+      <AdSlot placement="sidebar" />
+
+      <div class="rail-block rail-sub">
+        <p class="rail-eyebrow">VetTV News Network</p>
+        <h2 class="rail-title">Stay on top of the wire</h2>
+        <p>Follow breaking national, politics, tech, gaming, and sports reporting via RSS or our official channels.</p>
+        <div class="rail-actions">
+          <a class="rail-btn" href={asset('rss.xml')}>Subscribe via RSS</a>
+          <a class="rail-btn-ghost" href={url('subscribe')}>All channels</a>
+        </div>
+      </div>
+
+      <div class="rail-block">
+        <h2 class="rail-title">Newsroom Desks</h2>
+        <ul class="rail-secs">
+          {Object.entries(CATS)
+            .filter(([k]) => k !== 'news')
+            .map(([k, v]) => (
+              <li><a href={url(k)} style={`--desk:${CAT_COLOR[k] || '#7c1d9e'}`}>{v}</a></li>
+            ))}
+          <li><a href={url('videos')}>Videos</a></li>
+          <li><a href={url('archive')}>Archive</a></li>
+        </ul>
+      </div>
     </aside>
   </div>
 
   {deals.length > 0 && (
-    <section class="sec-block deals-block"><h2 class="sec"><span>Deals worth your time</span><a class="sec-cta" href={url('deals')}>All deals →</a></h2>
-      <p class="sec-desc">{CAT_DESC['deals']}</p>
-      <div class="deals-grid">{deals.map(p => {
-        const view = dealPriceView(p.data);
-        return (
-        <article class={`deal-item${view?.ended ? " deal-ended" : ""}`}>
-          <p class="deal-src">{(() => { try { return new URL(p.data.sources[0]?.url ?? '').hostname.replace(/^www\./, ''); } catch { return 'Deal'; } })()}</p>
-          <h3><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h3>
-          {view ? (
-            <p class="deal-price">
-              {view.priceLabel}
-              {view.listLabel && <s class="deal-was">{view.listLabel}</s>}
-              {view.pctOff !== null && <span class="deal-off">{view.pctOff}% off</span>}
-            </p>
-          ) : (() => { const price = `${p.data.title} ${p.data.description}`.match(/\$\d[\d,.]*/)?.[0]; return price ? <p class="deal-price">From {price}</p> : null; })()}
-          <p class="deal-desc">{p.data.description}</p>
-          <p class="meta"><time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time>{view?.ended && <> · Ended</>}</p>
-        </article>); })}
-      </div></section>)}
-
-  <section class="trackers"><h2 class="sec"><span>Trackers</span></h2>
-    <p class="sec-desc">Release dates, soft launches and shutdowns we keep an eye on, each row checked against its source.</p>
-    <div class="trk-grid">{trk.map(([k, T, rows]) => (
-      <div class="trk-mod"><h3><a href={url(T.path)}>{T.name}</a></h3><p class="muted">{T.desc}</p>
-        <Tracker rows={rows} kind={k} limit={5} /><a class="trk-cta" href={url(T.path)}>View tracker ({rows.length}) →</a></div>))}</div>
-  </section>
+    <section class="sec-block deals-block">
+      <h2 class="sec" style={`--desk:${CAT_COLOR.deals}`}><span>Deals Worth Your Time</span><a class="sec-cta" href={url('deals')}>All deals →</a></h2>
+      <p class="sec-desc">{CAT_DESC.deals}</p>
+      <div class="deals-grid">
+        {deals.map((p) => {
+          const view = dealPriceView(p.data);
+          return (
+            <article class={`deal-item${view?.ended ? ' deal-ended' : ''}`}>
+              <p class="deal-src">{(() => { try { return new URL(p.data.sources[0]?.url ?? '').hostname.replace(/^www\./, ''); } catch { return 'Verified Deal'; } })()}</p>
+              <h3><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h3>
+              {view ? (
+                <p class="deal-price">
+                  {view.priceLabel}
+                  {view.listLabel && <s class="deal-was">{view.listLabel}</s>}
+                  {view.pctOff !== null && <span class="deal-off">{view.pctOff}% off</span>}
+                </p>
+              ) : (() => {
+                const price = `${p.data.title} ${p.data.description}`.match(/\$\d[\d,.]*/)?.[0];
+                return price ? <p class="deal-price">From {price}</p> : null;
+              })()}
+              <p class="deal-desc">{p.data.description}</p>
+              <p class="meta"><time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time>{view?.ended && <> · Ended</>}</p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
 
   {rails.map(([k, ps]) => {
     const [blockLead, ...blockRows] = ps;
+    const dc = CAT_COLOR[k] || '#7c1d9e';
     return (
-    <section class="sec-block"><h2 class="sec"><span>{CATS[k]}</span><a class="sec-cta" href={url(k)}>More {CATS[k]} →</a></h2>
-      <p class="sec-desc">{CAT_DESC[k]}</p>
-      <div class="blk-grid">
-        <article class="blk-lead">
-          <a class="blk-media" href={url(`posts/${blockLead.id}`)}><img src={coverSrc(blockLead.data.cover || 'art/banner_2560x1440.png', 960)} srcset={blockLead.data.cover ? coverSrcset(blockLead.data.cover) : undefined} sizes="(max-width:900px) 100vw, 640px" alt="" loading="lazy" width="960" height="640" /></a>
-          <h3><a href={url(`posts/${blockLead.id}`)}>{blockLead.data.title}</a></h3>
-          <p>{blockLead.data.description}</p>
-          <div class="meta"><time datetime={publishedOn(blockLead.data).toISOString()}>{ago(publishedOn(blockLead.data))}</time></div>
-        </article>
-        <div class="blk-rows">
-          {blockRows.map(p => (
-            <article class="blk-row">
-              <h3><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h3>
-              <time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time>
-            </article>))}
+      <section class="sec-block">
+        <h2 class="sec" style={`--desk:${dc}`}><span>{CATS[k]}</span><a class="sec-cta" href={url(k)}>More {CATS[k]} →</a></h2>
+        <p class="sec-desc">{CAT_DESC[k]}</p>
+        <div class="blk-grid">
+          <article class="blk-lead">
+            <a class="blk-media" href={url(`posts/${blockLead.id}`)} aria-label={blockLead.data.title}>
+              <img
+                src={coverSrc(blockLead.data.cover || 'art/banner_2560x1440.png', 960)}
+                srcset={blockLead.data.cover ? coverSrcset(blockLead.data.cover) : undefined}
+                sizes="(max-width:900px) 100vw, 640px"
+                alt=""
+                loading="lazy"
+                width="960"
+                height="540"
+              />
+            </a>
+            <h3><a href={url(`posts/${blockLead.id}`)}>{blockLead.data.title}</a></h3>
+            <p>{blockLead.data.description}</p>
+            <div class="meta">
+              <span class="by">{formatByline(blockLead.data.author)}</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <time datetime={publishedOn(blockLead.data).toISOString()}>{ago(publishedOn(blockLead.data))}</time>
+            </div>
+          </article>
+          <div class="blk-rows">
+            {blockRows.map((p) => (
+              <article class="blk-row">
+                <h3><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h3>
+                <time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time>
+              </article>
+            ))}
+          </div>
         </div>
-      </div></section>); })}
+      </section>
+    );
+  })}
+
+  <section class="trackers sec-block">
+    <h2 class="sec"><span>Gaming &amp; Release Trackers</span></h2>
+    <p class="sec-desc">Active release windows, regional soft launches, and upcoming store shutdowns — verified against primary sources.</p>
+    <div class="trk-grid">
+      {trk.map(([k, T, rows, total]) => (
+        <div class="trk-mod">
+          <h3><a href={url(T.path)}>{T.name}</a></h3>
+          <p class="muted">{T.desc}</p>
+          <Tracker rows={rows} kind={k} limit={5} />
+          <a class="trk-cta" href={url(T.path)}>View full tracker ({total}) →</a>
+        </div>
+      ))}
+    </div>
+  </section>
 </Base>

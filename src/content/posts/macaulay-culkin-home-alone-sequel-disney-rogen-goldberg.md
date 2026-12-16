@@ -5,7 +5,7 @@ summary: "Puck reports that a new Home Alone starring Macaulay Culkin is in deve
 pubDate: 2026-11-20
 publishedAt: 2026-11-20T14:30:31-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: entertainment
 type: news
 tags: ["home-alone", "macaulay-culkin", "disney"]
 offTopic: true

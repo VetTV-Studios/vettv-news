@@ -5,7 +5,7 @@ summary: "NVIDIA expands its Muse work with Vera Rubin deployments, AMD says EPY
 pubDate: 2026-10-28
 publishedAt: 2026-10-28T13:07:35.678Z
 author: "Vet, VetTV Studios"
-category: news
+category: business
 type: news
 tags: ["ai","nvidia","amd"]
 offTopic: true

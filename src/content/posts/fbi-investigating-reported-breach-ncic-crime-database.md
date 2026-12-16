@@ -5,7 +5,7 @@ summary: "CNN and NBC News report, citing people briefed on the matter, that the
 pubDate: 2026-11-21
 publishedAt: 2026-11-21T09:37:50-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: national
 type: news
 tags: ["fbi", "cybersecurity", "ncic"]
 offTopic: true

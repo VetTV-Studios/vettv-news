@@ -5,7 +5,7 @@ summary: "Hyde-Smith conceded Wednesday evening. NBC News says Democrats will ho
 pubDate: 2026-11-13
 publishedAt: 2026-11-13T14:55:26-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["senate", "mississippi", "elections"]
 offTopic: true

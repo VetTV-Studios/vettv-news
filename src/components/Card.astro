@@ -1,37 +1,84 @@
 ---
 // Variants: 'std' (grid tile), 'big' (lead tile with excerpt), 'river' (dense thumb-left news row),
-// 'compact' (small thumb + headline), 'rank' (numbered, text only).
-import { CATS, TYPE_LABEL, url, asset, coverSrc, coverSrcset, fmt, ago, publishedOn } from '../site';
+// 'compact' (small thumb + headline), 'rank' (numbered editorial pick).
+import { CATS, CAT_COLOR, TYPE_LABEL, url, asset, coverSrc, coverSrcset, fmt, ago, publishedOn, formatByline, showTypeBadge } from '../site';
 import { dealPriceView } from '../deals';
-const { post, big = false, variant = big ? 'big' : 'std', n } = Astro.props; const d = post.data;
+const { post, big = false, variant = big ? 'big' : 'std', n } = Astro.props;
+const d = post.data;
 const dealView = dealPriceView(d);
-const href = url(`posts/${post.id}`); const t = d.type && d.type !== 'news' ? d.type : '';
+const href = url(`posts/${post.id}`);
+const t = showTypeBadge(d.category, d.type);
 const when = publishedOn(d);
+const catColor = CAT_COLOR[d.category] || '#7c1d9e';
+const byline = formatByline(d.author);
 ---
 {variant === 'rank' ? (
-  <article class="card-rank"><span class="rank-n">{n}</span><div><a class="kick" href={url(d.category)}>{CATS[d.category]}</a><h3><a href={href}>{d.title}</a></h3><div class="meta rank-meta"><time datetime={when.toISOString()}>{ago(when)}</time></div></div></article>
+  <article class="card-rank">
+    <span class="rank-n">{String(n).padStart(2, '0')}</span>
+    <div>
+      <a class="kick" style={`--desk:${catColor}`} href={url(d.category)}>{CATS[d.category]}</a>
+      <h3><a href={href}>{d.title}</a></h3>
+      <div class="meta rank-meta"><time datetime={when.toISOString()}>{ago(when)}</time></div>
+    </div>
+  </article>
 ) : variant === 'river' ? (
   <article class="card-river">
-    <a href={href} class="thumb" aria-label={d.title}>{d.cover ? <img src={coverSrc(d.cover, 640)} srcset={coverSrcset(d.cover, [320, 640])} sizes="(max-width:700px) 120px, 250px" alt="" loading="lazy" width="320" height="180" /> : <div class="ph"><img src={asset('art/watermark_150x150.png')} alt="" loading="lazy" /></div>}</a>
+    <a href={href} class="thumb" aria-label={d.title}>
+      {d.cover
+        ? <img src={coverSrc(d.cover, 640)} srcset={coverSrcset(d.cover, [320, 640])} sizes="(max-width:700px) 130px, 260px" alt="" loading="lazy" width="640" height="360" />
+        : <div class="ph"><img src={asset('art/watermark_150x150.png')} alt="" loading="lazy" /></div>}
+    </a>
     <div class="river-copy">
-      <div class="meta"><a class="kick" href={url(d.category)}>{CATS[d.category]}</a>{t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}{d.sample && <span class="pill sample">Sample</span>}</div>
+      <div class="meta">
+        <a class="kick" style={`--desk:${catColor}`} href={url(d.category)}>{CATS[d.category]}</a>
+        {t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}
+        {d.sample && <span class="pill sample">Sample</span>}
+      </div>
       <h3><a href={href}>{d.title}</a></h3>
       <p>{d.description}</p>
-      <div class="meta"><span class="by">{d.author}</span><time datetime={when.toISOString()}>{ago(when)}</time></div>
+      <div class="meta"><span class="by">{byline}</span><span class="meta-dot" aria-hidden="true">·</span><time datetime={when.toISOString()}>{ago(when)}</time></div>
     </div>
   </article>
 ) : variant === 'compact' ? (
-  <article class="card-compact"><a href={href} class="thumb" aria-label={d.title}>{d.cover ? <img src={coverSrc(d.cover, 640)} srcset={coverSrcset(d.cover, [320, 640])} sizes="(max-width:700px) 120px, 160px" alt="" loading="lazy" width="320" height="180" /> : <div class="ph"><img src={asset('art/watermark_150x150.png')} alt="" loading="lazy" /></div>}</a>
-    <div><div class="meta">{t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}<a class="kick" href={url(d.category)}>{CATS[d.category]}</a><time datetime={when.toISOString()}>{ago(when)}</time></div><h3><a href={href}>{d.title}</a></h3></div></article>
+  <article class="card-compact">
+    <a href={href} class="thumb" aria-label={d.title}>
+      {d.cover
+        ? <img src={coverSrc(d.cover, 640)} srcset={coverSrcset(d.cover, [320, 640])} sizes="(max-width:700px) 120px, 160px" alt="" loading="lazy" width="640" height="360" />
+        : <div class="ph"><img src={asset('art/watermark_150x150.png')} alt="" loading="lazy" /></div>}
+    </a>
+    <div>
+      <div class="meta">
+        {t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}
+        <a class="kick" style={`--desk:${catColor}`} href={url(d.category)}>{CATS[d.category]}</a>
+        <time datetime={when.toISOString()}>{ago(when)}</time>
+      </div>
+      <h3><a href={href}>{d.title}</a></h3>
+    </div>
+  </article>
 ) : (
   <article class={`card ${variant === 'big' ? 'big' : ''}`}>
-    <a href={href} class="thumb">
-      {d.cover ? <img src={coverSrc(d.cover, 640)} srcset={coverSrcset(d.cover, [320, 640, 960])} sizes="(max-width:700px) 92vw, 340px" alt="" loading="lazy" width="640" height="360" /> : <div class="ph"><img src={asset('art/watermark_150x150.png')} alt="" loading="lazy" /></div>}
+    <a href={href} class="thumb" aria-label={d.title}>
+      {d.cover
+        ? <img src={coverSrc(d.cover, 640)} srcset={coverSrcset(d.cover, [320, 640, 960])} sizes="(max-width:700px) 92vw, 380px" alt="" loading="lazy" width="640" height="360" />
+        : <div class="ph"><img src={asset('art/watermark_150x150.png')} alt="" loading="lazy" /></div>}
     </a>
-    <div class="meta"><a class="kick" href={url(d.category)}>{CATS[d.category]}</a>{t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}{d.sample && <span class="pill sample">Sample</span>}</div>
-    <h3><a href={href}>{d.title}</a></h3>
-    {dealView && <p class={`deal-price${dealView.ended ? " deal-ended" : ""}`}>{dealView.priceLabel}{dealView.listLabel && <s class="deal-was">{dealView.listLabel}</s>}{dealView.pctOff !== null && <span class="deal-off">{dealView.pctOff}% off</span>}{dealView.ended && <> · Ended</>}</p>}
-    {(variant === 'big' || Astro.props.excerpt) && <p>{d.description}</p>}
-    <div class="meta"><span class="by">{d.author}</span><time datetime={when.toISOString()}>{fmt(d.pubDate)}</time></div>
+    <div class="card-body">
+      <div class="meta">
+        <a class="kick" style={`--desk:${catColor}`} href={url(d.category)}>{CATS[d.category]}</a>
+        {t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}
+        {d.sample && <span class="pill sample">Sample</span>}
+      </div>
+      <h3><a href={href}>{d.title}</a></h3>
+      {dealView && (
+        <p class={`deal-price${dealView.ended ? ' deal-ended' : ''}`}>
+          {dealView.priceLabel}
+          {dealView.listLabel && <s class="deal-was">{dealView.listLabel}</s>}
+          {dealView.pctOff !== null && <span class="deal-off">{dealView.pctOff}% off</span>}
+          {dealView.ended && <> · Ended</>}
+        </p>
+      )}
+      {(variant === 'big' || Astro.props.excerpt) && <p class="card-excerpt">{d.description}</p>}
+      <div class="meta card-foot"><span class="by">{byline}</span><span class="meta-dot" aria-hidden="true">·</span><time datetime={when.toISOString()}>{fmt(d.pubDate)}</time></div>
+    </div>
   </article>
 )}

@@ -5,7 +5,7 @@ summary: "Microsoft's first fiscal 2027 quarter shows Xbox content and services 
 pubDate: 2026-10-29
 publishedAt: 2026-10-29T17:52:01.000Z
 author: "Vet, VetTV Studios"
-category: news
+category: business
 type: news
 tags: ["xbox","microsoft","earnings"]
 offTopic: true

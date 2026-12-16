@@ -5,7 +5,7 @@ summary: "Executive Order 14438, signed Friday, requires every federal contracto
 pubDate: 2026-11-21
 publishedAt: 2026-11-21T09:27:19-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["white-house", "congress", "executive-orders"]
 offTopic: true

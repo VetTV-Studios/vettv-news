@@ -5,7 +5,7 @@ summary: "The Bipartisan American Affordability and Jobs Act would tighten envir
 pubDate: 2026-11-20
 publishedAt: 2026-11-20T09:21:35-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["us-senate", "energy", "congress"]
 offTopic: true

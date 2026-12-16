@@ -5,7 +5,7 @@ summary: "Apple's newsroom says the all-female racing series will stream on Appl
 pubDate: 2026-11-20
 publishedAt: 2026-11-20T09:43:29-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: sports
 type: news
 tags: ["apple-tv", "f1-academy", "formula-1"]
 offTopic: true

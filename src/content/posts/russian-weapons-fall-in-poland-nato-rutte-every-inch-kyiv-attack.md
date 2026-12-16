@@ -5,7 +5,7 @@ summary: "A Russian cruise missile and at least one jet-powered drone came down 
 pubDate: 2026-11-21
 publishedAt: 2026-11-21T09:41:55-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: world
 type: news
 tags: ["poland", "nato", "russia", "ukraine"]
 offTopic: true

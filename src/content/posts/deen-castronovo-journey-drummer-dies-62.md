@@ -5,7 +5,7 @@ summary: "Deen Castronovo, Journey's drummer across two stints spanning nearly t
 pubDate: 2026-12-13
 publishedAt: 2026-12-13T19:50:00-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: entertainment
 type: news
 tags: ["journey", "deen-castronovo", "music", "rock", "obituary"]
 cover: "covers/deen-castronovo-journey-drummer-dies-62.png"

@@ -5,7 +5,7 @@ summary: "Dustin Rhodes posted on X on Wednesday that his grandson Rowan has die
 pubDate: 2026-11-25
 publishedAt: 2026-11-25T19:40:00-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: sports
 type: news
 tags: ["dustin-rhodes","goldust","aew","wrestling"]
 offTopic: true

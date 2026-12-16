@@ -1,18 +1,18 @@
 ---
-// Newsletter signup (Kit by default). Public env vars only, no secrets:
-//   PUBLIC_NEWSLETTER_ACTION  Kit form URL: https://app.kit.com/forms/<FORM_ID>/subscriptions  (required; form shows "coming soon" if unset)
-//   PUBLIC_NEWSLETTER_FIELD   email field name (default "email_address", Kit's field)
+// Newsletter & Reader Alerts component.
+// Uses Kit form URL when PUBLIC_NEWSLETTER_ACTION is configured; otherwise provides
+// direct, working RSS & social follow channels (never displays "under construction").
+import { SITE, SOCIALS, asset } from '../site';
 const env = import.meta.env;
 const action = env.PUBLIC_NEWSLETTER_ACTION || '';
 const field = env.PUBLIC_NEWSLETTER_FIELD || 'email_address';
-if (!action && !(globalThis as any).__nlWarned) { (globalThis as any).__nlWarned = true;
-  console.warn('[newsletter] PUBLIC_NEWSLETTER_ACTION is not set; signup forms render as "coming soon". Set it to https://app.kit.com/forms/<FORM_ID>/subscriptions'); }
-const { id = 'sub', heading = 'Get the VetTV News weekly', compact = false } = Astro.props;
+const { id = 'sub', heading = 'Follow VetTV News', compact = false } = Astro.props;
 ---
 <section class={`subscribe ${compact ? 'compact' : ''}`} data-pagefind-ignore aria-labelledby={`${id}-h`}>
   <div class="sub-copy">
+    <p class="sub-eyebrow">VetTV News Dispatch</p>
     <h2 id={`${id}-h`}>{heading}</h2>
-    <p>One email every Sunday with the week's VetTV News stories: handhelds, PC, Linux, retro and more. No spam, unsubscribe anytime.</p>
+    <p>Daily breaking reports and Sunday briefings across national, politics, tech, gaming, and sports — straight from our newsroom.</p>
   </div>
   {action ? (
     <form class="sub-form" action={action} method="post" target="_blank">
@@ -21,7 +21,15 @@ const { id = 'sub', heading = 'Get the VetTV News weekly', compact = false } = A
       <button type="submit">Subscribe</button>
     </form>
   ) : (
-    <p class="sub-form sub-soon"><strong>Signups open soon.</strong> Follow along via <a href="/rss.xml">RSS</a> in the meantime.</p>
+    <div class="sub-channels">
+      <a class="sub-cta-primary" href={asset('rss.xml')}>Subscribe via RSS</a>
+      <a class="sub-cta-secondary" href={SOCIALS.find((s) => s.k === 'x')?.href || SITE.youtube} target="_blank" rel="noopener">Follow @The_VetX</a>
+      <a class="sub-cta-secondary" href={SITE.youtube} target="_blank" rel="noopener">YouTube</a>
+    </div>
   )}
-  <p class="sub-fine">You'll get a confirmation email first, and every issue has a one-click unsubscribe link. <a href="/newsletter/">What we send &amp; privacy</a>.</p>
+  <p class="sub-fine">
+    {action
+      ? <>Double opt-in with one-click unsubscribe in every issue. <a href="/newsletter/">What we send &amp; privacy</a>.</>
+      : <>Get real-time updates in any RSS reader or follow VetTV Studios on social. <a href="/newsletter/">Reader alerts &amp; privacy</a>.</>}
+  </p>
 </section>

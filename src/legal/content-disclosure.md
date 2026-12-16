@@ -3,22 +3,26 @@ title: Content Disclosure
 ---
 # Content Disclosure
 
-*Last updated: October 27, 2026*
+*Last updated: December 15, 2026*
 
-## How we report
-- We verify facts, quotes and numbers and link our sources in each article.
-- When we can't confirm a claim, we say so.
-- News and opinion are kept separate, and analysis and opinion pieces are labeled.
-- Unofficial tools, mods and leaks are identified as unofficial.
+## How We Report
+- We verify facts, dates, quotes, and numbers against primary records and link our sources on every article.
+- When a claim cannot be confirmed, we label it clearly or hold the story.
+- Straight news, opinion, reviews, guides, and deals are clearly separated and labeled.
+- Unofficial tools, mods, rumors, and leaks are explicitly identified as such.
+- Read our full [Editorial Standards & Corrections Policy](/editorial-standards/).
+
+## Real Photography & Media Policy
+VetTV News uses real, non-AI-generated photography and official press/product imagery for article covers and inline media — including public domain and Creative Commons photographs (such as Wikimedia Commons), official agency/government releases, and official publisher press kits. Every cover and inline image includes photographer/source attribution.
 
 ## Trackers
-The Upcoming, Soft Launches and Delistings trackers list each entry's source and the date we last checked it. Unconfirmed dates are shown as TBA. Dates can change, so check the source before you rely on one.
+The Upcoming, Soft Launches, and Delistings trackers list each entry's source and the date it was last verified. Unconfirmed dates are shown as TBA, and past dates are clearly marked.
 
-## Our own projects
-VetTV develops its own software, including VetTV Retro OS, a fork of ReactOS that is still in development. Articles that touch on our projects or close competitors carry a disclosure.
+## Our Own Projects
+VetTV Studios develops its own software, including VetTV Retro OS (a fork of ReactOS in development). Articles touching our projects or direct competitors carry an explicit disclosure.
 
-## Tools we use
-VetTV uses AI-assisted tools for research and drafting. Every article is reviewed and approved by Vet before it's published.
+## Tools We Use
+VetTV News uses software and AI-assisted research and drafting tools to speed up document review and newsroom production. Every article, headline, source link, and image credit is reviewed and approved by a human editor (Vet) before going live.
 
 ## Corrections
-If we get something wrong, we fix it and note the correction in the article. Send corrections to [vet@vettvstudios.com](mailto:vet@vettvstudios.com).
+If we get something wrong, we fix it promptly and add a visible **Updated** notice to the article. Send corrections to [vet@vettvstudios.com](mailto:vet@vettvstudios.com).

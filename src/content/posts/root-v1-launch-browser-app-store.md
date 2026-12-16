@@ -5,7 +5,7 @@ summary: "Root is officially out of beta. V1.0's headline feature is a full brow
 pubDate: 2026-12-15
 publishedAt: "2026-12-15"
 author: "Vet"
-category: "tech"
+category: tech
 tags: ["root", "discord", "apps", "communities", "voice-chat", "launch"]
 cover: "covers/root-v1-launch-browser-app-store.png"
 type: "news"

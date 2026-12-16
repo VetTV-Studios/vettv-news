@@ -5,7 +5,7 @@ summary: "Fan accounts say the 1995 film airs the night before Thanksgiving at 6
 pubDate: 2026-11-05
 publishedAt: 2026-11-05T16:18:29-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: entertainment
 type: news
 tags: ["disney", "disney-channel", "a-goofy-movie"]
 offTopic: true

@@ -5,7 +5,7 @@ summary: "A Massachusetts grand jury indicted the looksmaxxing influencer known 
 pubDate: 2026-11-20
 publishedAt: 2026-11-20T19:00:29-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: national
 type: news
 tags: ["clavicular", "looksmaxxing", "courts"]
 offTopic: true

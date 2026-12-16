@@ -1,8 +1,13 @@
 ---
-import Base from '../layouts/Base.astro'; import { asset } from '../site';
+import Base from '../layouts/Base.astro';
+import { asset } from '../site';
 ---
-<Base title="Search" description="Search VetTV News">
-  <h1 class="page-h">Search</h1>
+<Base title="Search" description="Search VetTV News archives across national, politics, tech, gaming, sports, business, and more." ads={false}>
+  <header class="page-head">
+    <p class="kicker">Archive Search</p>
+    <h1 class="page-h">Search VetTV News</h1>
+    <p class="cat-desc">Search headlines, topics, sources, and full article text across our entire newsroom archive.</p>
+  </header>
   <link slot="head" rel="stylesheet" href={asset('pagefind/pagefind-ui.css')} />
   <div id="search"></div>
   <script is:inline src={asset('pagefind/pagefind-ui.js')}></script>

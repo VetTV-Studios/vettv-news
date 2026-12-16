@@ -2,6 +2,6 @@
 // Text: src/legal/privacy-policy.md (Nov 18, 2026 rewrite; do not push until Vet approves).
 import Base from '../layouts/Base.astro'; import { Content, frontmatter } from '../legal/privacy-policy.md';
 ---
-<Base title={frontmatter.title} description={`${frontmatter.title} for VetTV News.`}>
+<Base title={frontmatter.title} description={`${frontmatter.title} for VetTV News.`} ads={false}>
   <article class="post page-doc"><p class="kicker">Legal</p><div class="prose"><Content /></div></article>
 </Base>

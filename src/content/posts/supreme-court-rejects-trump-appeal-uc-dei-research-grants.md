@@ -5,7 +5,7 @@ summary: "Monday's order leaves in place a Ninth Circuit ruling that the NSF and
 pubDate: 2026-11-16
 publishedAt: 2026-11-16T18:01:18-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["supreme-court", "first-amendment", "research-funding"]
 offTopic: true

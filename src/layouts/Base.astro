@@ -1,96 +1,339 @@
 ---
-import { SITE, SOCIALS, CATS, CAT_DESC, SECTION_NAV, url, asset } from '../site';
+import { SITE, ADSENSE, SOCIALS, CATS, CAT_DESC, SECTION_NAV, NAV_MORE, url, asset } from '../site';
 import '../styles/global.css';
 import Subscribe from '../components/Subscribe.astro';
-const { title, seoTitle, description = SITE.tagline, image, type = 'website', active = '', noindex = false } = Astro.props;
-const fullTitle = seoTitle ? `${seoTitle} | ${SITE.name}` : title ? `${title} | ${SITE.name}` : SITE.name;
+
+const {
+  title,
+  seoTitle,
+  description = SITE.tagline,
+  image,
+  type = 'website',
+  active = '',
+  noindex = false,
+  ads = true,
+  isHome = false,
+} = Astro.props;
+
+const fullTitle = seoTitle
+  ? `${seoTitle} | ${SITE.name}`
+  : title
+    ? `${title} | ${SITE.name}`
+    : `${SITE.name} — Independent News Network`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
-const FOOT: [string, [string, string][]][] = [
-  ['Sections', [...SECTION_NAV.map(([k, v]) => [v, k] as [string, string]), ['Videos', 'videos'], ['Archive', 'archive'], ['Guides', 'guides'], ['Reviews', 'reviews'], ['Tags', 'tags'], ['Search', 'search']]],
-  ['About', [['About VetTV News', 'about'], ['Contact', 'contact'], ['Press & Media', 'press'], ['Privacy Policy', 'privacy'], ['Terms of Use', 'terms'], ['Official links', 'official-links'], ['Affiliate disclosure', 'affiliate-disclosure'], ['Content disclosure', 'content-disclosure'], ['Subscribe', 'subscribe']]],
-  ['VetTV Studios', [['VetTV Channel Guide', 'https://vettvretro.com'], ['VetTV Studios', 'https://www.vettvstudios.com'], ['VetTV Hub', 'https://hub.vettvstudios.com'], ['GitHub', 'https://github.com/VetTV-Studios'], ['RSS', 'https://news.vettvstudios.com/rss.xml']]],
-];
+const today = new Date().toLocaleDateString('en-US', {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'America/Chicago',
+});
 const og = new URL(asset(image || 'brand/og-default-1200x630.png'), Astro.site);
+const moreKeys = new Set(NAV_MORE.map(([k]) => k));
+const isMoreActive = moreKeys.has(active);
+
+const FOOT: [string, [string, string][]][] = [
+  [
+    'News Desks',
+    [
+      ['Latest News', 'news'],
+      ['National', 'national'],
+      ['Politics', 'politics'],
+      ['World', 'world'],
+      ['Business', 'business'],
+      ['Sports', 'sports'],
+      ['Entertainment', 'entertainment'],
+      ['Full Archive', 'archive'],
+    ],
+  ],
+  [
+    'Tech & Gaming',
+    [
+      ['Tech', 'tech'],
+      ['Gaming', 'gaming'],
+      ['Handhelds', 'handhelds'],
+      ['Windows', 'windows'],
+      ['Linux & SteamOS', 'linux-steamos'],
+      ['macOS', 'macos'],
+      ['Open NT', 'open-nt'],
+      ['Deals', 'deals'],
+      ['Guides & Reviews', 'guides'],
+      ['Release Trackers', 'upcoming'],
+    ],
+  ],
+  [
+    'Newsroom & Policies',
+    [
+      ['About VetTV News', 'about'],
+      ['Editorial Standards', 'editorial-standards'],
+      ['Contact & Tips', 'contact'],
+      ['Press & Media', 'press'],
+      ['Privacy Policy', 'privacy'],
+      ['Terms of Use', 'terms'],
+      ['Content Disclosure', 'content-disclosure'],
+      ['Affiliate Disclosure', 'affiliate-disclosure'],
+      ['Official Links', 'official-links'],
+    ],
+  ],
+  [
+    'VetTV Studios',
+    [
+      ['VetTV Studios', 'https://www.vettvstudios.com'],
+      ['VetTV Channel Guide', 'https://vettvretro.com'],
+      ['VetTV Hub', 'https://hub.vettvstudios.com'],
+      ['Videos', 'videos'],
+      ['Projects', 'projects'],
+      ['GitHub', 'https://github.com/VetTV-Studios'],
+      ['RSS Feed', 'https://news.vettvstudios.com/rss.xml'],
+    ],
+  ],
+];
+
+const orgLd = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'NewsMediaOrganization',
+      name: SITE.name,
+      alternateName: SITE.network,
+      url: String(Astro.site),
+      logo: {
+        '@type': 'ImageObject',
+        url: new URL(asset('favicon-512.png'), Astro.site).href,
+        width: 512,
+        height: 512,
+      },
+      sameAs: SOCIALS.map((s) => s.href),
+      publishingPrinciples: new URL(url('editorial-standards'), Astro.site).href,
+      correctionsPolicy: new URL(url('editorial-standards'), Astro.site).href,
+      masthead: new URL(url('about'), Astro.site).href,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: SITE.email,
+        contactType: 'newsroom',
+      },
+    }
+  : null;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4379783347692696" crossorigin="anonymous"></script>
+<script is:inline>
+  (function(){try{var t=localStorage.getItem('vettv-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="google-adsense-account" content={ADSENSE.client} />
+<meta name="facebook-domain-verification" content="o6wa56h6e10mu8r63ya5m5sgll9f2t" />
+{ads && (
+  <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`} crossorigin="anonymous"></script>
+)}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
-<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="facebook-domain-verification" content="o6wa56h6e10mu8r63ya5m5sgll9f2t" />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonical} />
-<link rel="icon" href={asset('favicon.ico')} sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} /><link rel="apple-touch-icon" sizes="180x180" href={asset('apple-touch-icon.png')} /><link rel="manifest" href={asset('site.webmanifest')} />
+<link rel="icon" href={asset('favicon.ico')} sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
+<link rel="apple-touch-icon" sizes="180x180" href={asset('apple-touch-icon.png')} />
+<link rel="manifest" href={asset('site.webmanifest')} />
 <link rel="alternate" type="application/rss+xml" title={SITE.name} href={asset('rss.xml')} />
 <link rel="sitemap" href={asset('sitemap-index.xml')} />
-<meta property="og:site_name" content={SITE.name} /><meta property="og:title" content={fullTitle} />
-<meta property="og:description" content={description} /><meta property="og:type" content={type} />
-<meta property="og:url" content={canonical} /><meta property="og:image" content={og} />
-<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={og} />
-<meta name="theme-color" content="#14061f" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={og} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={og} />
+<meta name="theme-color" content="#0f051a" />
+{orgLd && <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />}
 <slot name="head" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
 <div class="util">
   <div class="wrap util-in">
-    <span><span class="util-date">{today}</span> <span class="util-tag">· Gaming, tech and handheld news — reported, not aggregated.</span></span>
+    <span class="util-l">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="util-date">{today}</span>
+      <span class="util-sep" aria-hidden="true">·</span>
+      <span class="util-tag">Independent News Network · Verified &amp; Sourced</span>
+    </span>
     <span class="util-r">
-      <a href={url('search')}>Search</a><a href="https://www.vettvstudios.com" rel="noopener">vettvstudios.com</a>
+      <a href={url('editorial-standards')}>Standards</a>
+      <a href={url('about')}>About</a>
+      <a href={asset('rss.xml')}>RSS</a>
+      <a href="https://www.vettvstudios.com" rel="noopener">VetTV Studios</a>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle light or dark mode" onclick="vhnTheme()">
+        <span class="ico-sun" aria-hidden="true">☀</span>
+        <span class="ico-moon" aria-hidden="true">☾</span>
+      </button>
     </span>
   </div>
 </div>
+
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href={url('')} aria-label={`${SITE.name} home`}><img class="brand-logo" src={asset('brand/vettv-studios-logo-transparent.svg')} alt="VetTV Studios" width="78" height="44" /><span>VetTV <b>News</b></span></a>
-    <a class="sub-btn" href={url('subscribe')}>Subscribe</a>
-    <a class="m-only m-icon m-search" href={url('search')} aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
-    <button class="menu" aria-label="Menu" aria-controls="m-drawer" aria-expanded="false" onclick="vhnNav()">☰</button>
+    <div class="bar-left">
+      <span class="edition-badge"><span class="edition-pulse" aria-hidden="true"></span>U.S. &amp; Tech Edition</span>
+    </div>
+    <a class="brand" href={url('')} aria-label={`${SITE.name} home`}>
+      <img class="brand-logo" src={asset('brand/vettv-studios-logo-transparent.svg')} alt="VetTV Studios" width="76" height="43" />
+      <span class="brand-wordmark">
+        <span class="brand-title">VetTV <b>NEWS</b></span>
+        <span class="brand-sub">National · Politics · Tech · Gaming · Sports</span>
+      </span>
+    </a>
+    <div class="bar-right">
+      <a class="bar-search" href={url('search')} aria-label="Search VetTV News">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Search</span>
+      </a>
+      <a class="sub-btn" href={url('subscribe')}>Follow</a>
+      <button type="button" class="m-only m-icon m-theme" aria-label="Toggle dark mode" onclick="vhnTheme()">
+        <span class="ico-sun" aria-hidden="true">☀</span>
+        <span class="ico-moon" aria-hidden="true">☾</span>
+      </button>
+      <a class="m-only m-icon m-search" href={url('search')} aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </a>
+      <button type="button" class="menu" aria-label="Menu" aria-controls="m-drawer" aria-expanded="false" onclick="vhnNav()">☰</button>
+    </div>
   </div>
-  <nav class="cats" aria-label="Sections"><div class="wrap cats-in">
-    {SECTION_NAV.map(([k, v]) => <a href={url(k)} class={active === k ? 'on' : ''}>{v}</a>)}
-    <span class="cats-r"><a href={url('search')}>Search</a><a href={url('subscribe')} class={active === 'subscribe' ? 'on' : ''}>Subscribe</a></span>
-  </div></nav>
 </header>
-<div class="m-only m-drawer" id="m-drawer" aria-label="Sections">
-  <p class="m-drawer-h">Sections</p>
-  {Object.entries(CATS).map(([k, v]) => <a class={`m-sec ${active === k ? 'on' : ''}`} href={url(k)}><b>{v}</b><small>{CAT_DESC[k]}</small></a>)}
-  <a class={`m-sec ${active === 'videos' ? 'on' : ''}`} href={url('videos')}><b>Videos</b><small>VetTV on YouTube.</small></a>
-  <p class="m-drawer-h">Trackers</p><div class="m-drawer-links"><a href={url('upcoming')}>Upcoming</a><a href={url('soft-launches')}>Soft Launches</a><a href={url('delistings')}>Delistings</a></div>
-  <div class="m-drawer-links"><a href={url('archive')}>Archive</a><a href={url('guides')}>Guides</a><a href={url('reviews')}>Reviews</a><a href={url('tags')}>Tags</a><a href={url('subscribe')}>Subscribe</a><a href={asset('rss.xml')}>RSS</a><a href={SITE.youtube}>YouTube</a></div>
+
+<nav class="cats" aria-label="News desks">
+  <div class="wrap cats-in">
+    <div class="cats-scroll">
+      {SECTION_NAV.map(([k, v]) => (
+        <a href={url(k)} class={active === k ? 'on' : ''}>{v}</a>
+      ))}
+    </div>
+    <div class="more-wrap">
+      <button type="button" class={`more-btn ${isMoreActive ? 'on' : ''}`} id="more-toggle" aria-expanded="false" aria-controls="more-panel" onclick="vhnMore(event)">
+        More <span aria-hidden="true">▾</span>
+      </button>
+      <div class="more-panel" id="more-panel" hidden>
+        <div class="more-grid">
+          {NAV_MORE.map(([k, v]) => (
+            <a href={url(k)} class={active === k ? 'on' : ''}>{v}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="m-only m-drawer" id="m-drawer" aria-label="All sections">
+  <p class="m-drawer-h">News Desks</p>
+  {['news', 'national', 'politics', 'world', 'business', 'sports', 'entertainment'].map((k) => (
+    <a class={`m-sec ${active === k ? 'on' : ''}`} href={url(k)}><b>{CATS[k]}</b><small>{CAT_DESC[k]}</small></a>
+  ))}
+  <p class="m-drawer-h">Tech, Gaming &amp; Platforms</p>
+  {['tech', 'gaming', 'handhelds', 'windows', 'linux-steamos', 'macos', 'open-nt', 'deals', 'projects'].map((k) => (
+    <a class={`m-sec ${active === k ? 'on' : ''}`} href={url(k)}><b>{CATS[k]}</b><small>{CAT_DESC[k]}</small></a>
+  ))}
+  <p class="m-drawer-h">Newsroom &amp; Trackers</p>
+  <div class="m-drawer-links">
+    <a href={url('guides')}>Guides</a>
+    <a href={url('reviews')}>Reviews</a>
+    <a href={url('upcoming')}>Upcoming</a>
+    <a href={url('soft-launches')}>Soft Launches</a>
+    <a href={url('delistings')}>Delistings</a>
+    <a href={url('videos')}>Videos</a>
+    <a href={url('tags')}>Topics</a>
+    <a href={url('archive')}>Archive</a>
+    <a href={url('editorial-standards')}>Editorial Standards</a>
+    <a href={url('about')}>About</a>
+    <a href={asset('rss.xml')}>RSS</a>
+  </div>
 </div>
+
 <main class="wrap" id="main"><slot /></main>
+
 <footer class="foot">
   {active !== 'subscribe' && <div class="wrap"><Subscribe id="foot-sub" compact /></div>}
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <a class="brand" href={url('')}><img class="brand-logo" src={asset('brand/vettv-studios-logo-transparent.svg')} alt="VetTV Studios" width="78" height="44" loading="lazy" /><span>VetTV <b>News</b></span></a>
-      <p>Your one stop for news, tech and gaming: handheld PCs, Windows, Linux &amp; SteamOS, macOS, retro and the stories behind the platforms.</p>
+      <a class="brand brand--foot" href={url('')}>
+        <img class="brand-logo" src={asset('brand/vettv-studios-logo-transparent.svg')} alt="VetTV Studios" width="76" height="43" loading="lazy" />
+        <span class="brand-wordmark">
+          <span class="brand-title">VetTV <b>NEWS</b></span>
+          <span class="brand-sub">Independent News Network</span>
+        </span>
+      </a>
+      <p>Independent reporting across U.S. national news, politics, technology, gaming, sports, business, and entertainment — verified against primary sources.</p>
       <ul class="socials" aria-label="VetTV channels">
-        {SOCIALS.map(x => <li><a href={x.href} aria-label={`VetTV on ${x.name} (${x.handle})`} rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={x.d} /></a></li>)}
+        {SOCIALS.map((x) => (
+          <li><a href={x.href} aria-label={`VetTV on ${x.name} (${x.handle})`} rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={x.d} /></a></li>
+        ))}
         <li><a href={asset('rss.xml')} aria-label="RSS feed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a></li>
       </ul>
     </div>
-    {FOOT.map(([h, links]) => <nav class="foot-grp" aria-label={h}><h2>{h}</h2><ul>{links.map(([l, p]) => <li><a href={p.startsWith('http') ? p : url(p)}>{l}</a></li>)}</ul></nav>)}
+    {FOOT.map(([h, links]) => (
+      <nav class="foot-grp" aria-label={h}>
+        <h2>{h}</h2>
+        <ul>
+          {links.map(([l, p]) => (
+            <li><a href={p.startsWith('http') ? p : url(p)} rel={p.startsWith('http') ? 'noopener' : undefined}>{l}</a></li>
+          ))}
+        </ul>
+      </nav>
+    ))}
   </div>
   <div class="wrap foot-base">
     <div class="preferred-source"><div google-add-preferred-source-btn></div></div>
-    <p class="foot-copy"><img src={asset('art/watermark_150x150.png')} alt="" width="28" height="28" loading="lazy" />© {new Date().getFullYear()} VetTV Studios · Veteran-owned. Tama, Iowa.</p>
-    <p class="foot-copy">Independent coverage. Not affiliated with Valve, ASUS, Lenovo, Microsoft, Apple or SteamDeckHQ.</p>
+    <p class="foot-copy"><img src={asset('art/watermark_150x150.png')} alt="" width="24" height="24" loading="lazy" />© {new Date().getFullYear()} VetTV Studios · Veteran-owned independent newsroom · {SITE.location}.</p>
+    <p class="foot-copy foot-disclaimer">Independent journalism. Not affiliated with Valve, ASUS, Lenovo, Microsoft, Apple, Sony, Nintendo, or any political party or sports league.</p>
   </div>
 </footer>
+
 <script is:inline>
-  function vhnNav(){var o=document.body.classList.toggle('nav-open');document.querySelectorAll('[aria-controls="m-drawer"]').forEach(function(b){b.setAttribute('aria-expanded',o)});}
-  addEventListener('keydown',function(e){if(e.key==='Escape'){document.body.classList.remove('nav-open');}});
+  function vhnTheme(){
+    var cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('vettv-theme',next);}catch(e){}
+  }
+  function vhnNav(){
+    var o=document.body.classList.toggle('nav-open');
+    document.querySelectorAll('[aria-controls="m-drawer"]').forEach(function(b){b.setAttribute('aria-expanded',String(o));});
+  }
+  function vhnMore(e){
+    if(e)e.stopPropagation();
+    var p=document.getElementById('more-panel');
+    var b=document.getElementById('more-toggle');
+    if(!p||!b)return;
+    var open=p.hidden;
+    p.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));
+  }
+  document.addEventListener('click',function(e){
+    var p=document.getElementById('more-panel');
+    var b=document.getElementById('more-toggle');
+    if(p&&!p.hidden&&!p.contains(e.target)&&e.target!==b&&!(b&&b.contains(e.target))){
+      p.hidden=true;
+      if(b)b.setAttribute('aria-expanded','false');
+    }
+  });
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      document.body.classList.remove('nav-open');
+      document.querySelectorAll('[aria-controls="m-drawer"]').forEach(function(b){b.setAttribute('aria-expanded','false');});
+      var p=document.getElementById('more-panel');
+      var b=document.getElementById('more-toggle');
+      if(p)p.hidden=true;
+      if(b)b.setAttribute('aria-expanded','false');
+    }
+  });
 </script>
 <script is:inline>
-  // Subscribe with Google powers only the "preferred source" button (footer/article end),
-  // so load it when that button nears the viewport instead of during initial page load.
   (function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.src='https://news.google.com/swg/js/v1/publisher.js';document.head.appendChild(s);}
   var els=document.querySelectorAll('.preferred-source');if(!els.length)return;
   if(!('IntersectionObserver' in window)){addEventListener('load',load);return;}

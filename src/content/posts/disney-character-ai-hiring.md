@@ -6,7 +6,7 @@ seoTitle: "Disney to Hire Most of Character.AI's Staff After Bankruptcy"
 pubDate: 2026-10-18
 publishedAt: 2026-10-18T19:17:40-05:00
 author: "Vet, VetTV Studios"
-category: news
+category: business
 type: news
 tags: ["disney","character-ai","artificial-intelligence","tech-news","bankruptcy"]
 cover: "covers/disney-character-ai-hiring.jpg"

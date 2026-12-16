@@ -5,7 +5,7 @@ summary: "The governor plans to change every death sentence in the state to life
 pubDate: 2026-11-05
 publishedAt: 2026-11-05T16:17:32-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["california", "gavin-newsom", "death-penalty"]
 offTopic: true

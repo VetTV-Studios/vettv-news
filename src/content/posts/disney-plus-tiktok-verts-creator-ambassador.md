@@ -5,7 +5,7 @@ summary: "TikTok arrives on Disney+ later this week: curated fan and creator vid
 pubDate: 2026-12-15
 publishedAt: 2026-12-15T12:30:00-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: entertainment
 type: news
 tags: ["disney-plus", "tiktok", "creators", "streaming", "avengers-doomsday"]
 cover: "covers/disney-plus-tiktok-verts-creator-ambassador.png"

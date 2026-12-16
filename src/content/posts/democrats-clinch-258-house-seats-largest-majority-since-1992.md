@@ -5,7 +5,7 @@ summary: "Democrat Victoria Broderick's narrow win over Republican Rep. Scott De
 pubDate: 2026-11-23
 publishedAt: 2026-11-23T09:25:12-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["us-house", "congress", "election-2026"]
 offTopic: true

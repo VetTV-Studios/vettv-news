@@ -5,7 +5,7 @@ summary: "U.S. District Judge Tanya S. Chutkan blocked construction-related work
 pubDate: 2026-11-06
 publishedAt: 2026-11-06T10:16:19-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["washington-dc", "federal-courts", "trump-administration"]
 offTopic: true

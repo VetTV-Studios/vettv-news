@@ -5,7 +5,7 @@ summary: "Chile's National Economic Prosecutor's Office (FNE) said on November 2
 pubDate: 2026-11-27
 publishedAt: 2026-11-27T16:32:00-06:00
 author: "Vet, VetTV Studios"
-category: tech
+category: world
 type: news
 tags: ["apple", "app-store", "antitrust"]
 offTopic: true

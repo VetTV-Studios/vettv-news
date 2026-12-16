@@ -6,6 +6,19 @@ export const TRACKERS = {
 } as const;
 export const when = (d: { date: Date | null; window?: string; status: string }) =>
   d.status === 'confirmed' && d.date ? fmt(d.date) : d.window ? d.window : 'TBA';
-// Confirmed dates first (soonest), then windows, then TBA.
-export const sortRows = <T extends { data: { date: Date | null; status: string; title: string } }>(r: T[]) =>
-  r.sort((a, b) => { const k = (x: T) => x.data.status === 'confirmed' && x.data.date ? +x.data.date : Infinity; return (k(a) - k(b)) || a.data.title.localeCompare(b.data.title); });
+export const isPastRow = (d: { date: Date | null; status: string }, now = Date.now()) => {
+  if (d.status !== 'confirmed' || !d.date) return false;
+  // Treat dates more than 24 hours ago as past so same-day items stay visible.
+  return +d.date < now - 24 * 60 * 60 * 1000;
+};
+// Active / upcoming confirmed dates first (soonest), then windows/TBA, with past dates pushed to the end.
+export const sortRows = <T extends { data: { date: Date | null; status: string; title: string } }>(r: T[], now = Date.now()) =>
+  r.sort((a, b) => {
+    const ap = isPastRow(a.data, now) ? 1 : 0;
+    const bp = isPastRow(b.data, now) ? 1 : 0;
+    if (ap !== bp) return ap - bp;
+    const k = (x: T) => x.data.status === 'confirmed' && x.data.date ? +x.data.date : Infinity;
+    return (k(a) - k(b)) || a.data.title.localeCompare(b.data.title);
+  });
+export const activeRows = <T extends { data: { date: Date | null; status: string; title: string } }>(r: T[], now = Date.now()) =>
+  sortRows([...r], now).filter((row) => !isPastRow(row.data, now));

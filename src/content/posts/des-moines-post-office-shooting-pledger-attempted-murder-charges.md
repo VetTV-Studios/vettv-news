@@ -5,7 +5,7 @@ summary: "Jennifer Christine Pledger, 39, faces two counts of attempted murder a
 pubDate: 2026-11-05
 publishedAt: 2026-11-05T18:37:08-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: national
 type: news
 tags: ["des-moines", "crime", "iowa"]
 offTopic: true

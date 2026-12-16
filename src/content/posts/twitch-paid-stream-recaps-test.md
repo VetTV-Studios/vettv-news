@@ -5,7 +5,7 @@ summary: "Twitch is testing a program that pays a small group of streamers to cu
 pubDate: 2026-12-15
 publishedAt: 2026-12-15T09:10:00-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: entertainment
 type: news
 tags: ["Twitch", "streaming", "creator monetization", "Stream Recaps"]
 cover: "covers/twitch-paid-stream-recaps-test.png"

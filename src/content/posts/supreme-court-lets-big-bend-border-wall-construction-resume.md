@@ -5,7 +5,7 @@ summary: "An unsigned order lifts a judge's injunction while the legal fight con
 pubDate: 2026-11-10
 publishedAt: 2026-11-10T11:12:15-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["supreme-court", "border-wall", "texas"]
 offTopic: true

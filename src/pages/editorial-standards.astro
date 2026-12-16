@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, url } from '../site';
+---
+<Base
+  title="Editorial Standards & Corrections Policy"
+  description="How VetTV News verifies facts, sources reporting, covers politics fairly, credits real photography, and handles corrections."
+  ads={false}
+>
+  <article class="post page-doc">
+    <p class="kicker">Newsroom Policy</p>
+    <h1>Editorial Standards &amp; Corrections Policy</h1>
+    <p class="dek">VetTV News is an independent news network published by VetTV Studios in {SITE.location}. These are the standards every report follows before it goes live.</p>
+
+    <div class="prose">
+      <h2>1. Primary Sources First</h2>
+      <p>Every story published on VetTV News cites primary, verifiable documentation whenever available: court filings, congressional records, official agency press releases, SEC filings, company announcements, GitHub releases, and official release notes. Secondary reporting is clearly attributed and linked alongside primary records.</p>
+
+      <h2>2. Verification &amp; Unconfirmed Reports</h2>
+      <p>We verify names, dates, quotes, figures, and timestamps (reported in Central Time when available) prior to publication. Rumors, leaks, and unverified reports are explicitly labeled as such in the headline, body, and cover badge. If a core fact cannot be confirmed, we hold the story rather than publish around the gap.</p>
+
+      <h2>3. Political &amp; Public-Interest Fairness</h2>
+      <p>National and political reporting focuses on verifiable actions, official statements, voting records, and legal filings. We report what happened, what each side has stated on the record, and what happens next — keeping straight news strictly separate from clearly labeled Opinion and Analysis.</p>
+
+      <h2>4. Real Photography &amp; Attribution</h2>
+      <p>VetTV News uses real, non-AI-generated photography and official press/product artwork for header covers and in-article visuals — including public domain and Creative Commons photography (such as Wikimedia Commons), official government/pressroom imagery, and official game or hardware press kits. Every cover and inline image carries explicit source and photographer attribution.</p>
+
+      <h2>5. Editorial Tools &amp; Human Review</h2>
+      <p>Our newsroom uses software and AI-assisted research/drafting tools to accelerate document analysis and production. Every published article, source link, quote, and image credit is reviewed and approved by a human editor before publication. See our <a href={url('content-disclosure')}>Content Disclosure</a> for details.</p>
+
+      <h2>6. Independence &amp; Advertising</h2>
+      <p>VetTV News is supported by display advertising (including Google AdSense) and optional reader/affiliate links. Advertisers and sponsors have zero influence over our reporting, headlines, or review verdicts. Sponsored or affiliate relationships are disclosed clearly under our <a href={url('affiliate-disclosure')}>Affiliate Disclosure</a>. Where coverage touches VetTV Studios' own software projects (such as VetTV Retro OS), we state that relationship directly in the piece.</p>
+
+      <h2>7. Corrections &amp; Updates</h2>
+      <p>When we make a factual error, we correct it promptly and transparently. Material corrections and major developing updates carry a prominent <strong>Updated</strong> notice at the top of the article describing what changed and when. If a newer story supersedes an older report, we link directly to the latest reporting.</p>
+      <p>To report a factual error or submit a news tip, email <a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a> or visit our <a href={url('contact')}>Contact page</a>.</p>
+    </div>
+  </article>
+</Base>

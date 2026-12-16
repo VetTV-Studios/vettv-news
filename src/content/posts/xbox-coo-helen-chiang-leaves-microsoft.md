@@ -5,7 +5,7 @@ summary: "Chiang, the former head of Minecraft, was promoted to Xbox's first COO
 pubDate: 2026-10-27
 publishedAt: 2026-10-27T14:54:46.136Z
 author: "Vet, VetTV Studios"
-category: news
+category: business
 type: news
 tags: ["xbox","microsoft","leadership"]
 cover: "covers/xbox-coo-helen-chiang-leaves-microsoft.png"

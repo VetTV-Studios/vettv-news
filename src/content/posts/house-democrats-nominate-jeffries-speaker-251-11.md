@@ -5,7 +5,7 @@ summary: "Incoming House Democrats picked Jeffries in an uncontested secret ball
 pubDate: 2026-11-19
 publishedAt: 2026-11-19T09:27:23-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["us-house", "hakeem-jeffries", "congress"]
 offTopic: true

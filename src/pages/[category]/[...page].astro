@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import Pagination from '../../components/Pagination.astro';
-import { CATS, CAT_DESC, TYPE_LABEL, sortPosts, url, CATEGORY_PAGE_SIZE } from '../../site';
+import AdSlot from '../../components/AdSlot.astro';
+import { CATS, CAT_DESC, CAT_COLOR, TYPE_LABEL, sortPosts, url, CATEGORY_PAGE_SIZE } from '../../site';
 
 export async function getStaticPaths({ paginate }) {
   const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1'));
@@ -35,33 +36,49 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { category } = Astro.params;
-const { page, all } = Astro.props;
+const { page } = Astro.props;
 const posts = page.data;
-const types = [...new Set(posts.map((p) => p.data.type))].filter((t) => t !== 'news');
-const title = page.currentPage > 1 ? `${CATS[category]} · page ${page.currentPage}` : CATS[category];
+const types = [...new Set(posts.map((p) => p.data.type))].filter((t) => t !== 'news' && !(category === 'deals' && t === 'deal'));
+const title = page.currentPage > 1 ? `${CATS[category]} · Page ${page.currentPage}` : CATS[category];
+const deskColor = CAT_COLOR[category] || '#7c1d9e';
 ---
-<Base title={title} description={CAT_DESC[category]} active={category}>
-  <header class="page-head">
-    <p class="kicker">{category === 'news' ? 'Every desk' : 'Section'}</p>
+<Base title={title} description={CAT_DESC[category]} active={category} ads={posts.length > 0}>
+  <header class="page-head" style={`--desk:${deskColor}`}>
+    <p class="kicker" style={`--desk:${deskColor}`}>{category === 'news' ? 'All Desks' : 'VetTV News Desk'}</p>
     <h1 class="page-h">{CATS[category]}</h1>
     <p class="cat-desc">{CAT_DESC[category]}</p>
-    {category === 'open-nt' && <p class="disclosure"><em>Disclosure: VetTV develops VetTV Retro OS, a fork of ReactOS that is still in development.</em></p>}
-    <p class="muted stat">{page.total} {page.total === 1 ? 'story' : 'stories'}{page.lastPage > 1 && <> · page {page.currentPage} of {page.lastPage}</>}{category !== 'news' && <> · <a href={url('news')}>See everything in News</a></>}</p>
+    {category === 'open-nt' && <p class="disclosure"><em>Disclosure: VetTV Studios develops VetTV Retro OS, a fork of ReactOS currently in development.</em></p>}
+    <p class="muted stat">
+      {page.total} {page.total === 1 ? 'story' : 'stories'}
+      {page.lastPage > 1 && <> · Page {page.currentPage} of {page.lastPage}</>}
+      {category !== 'news' && <> · <a href={url('news')}>View all desks</a></>}
+    </p>
     {types.length > 0 && (
       <div class="filter-chips" data-filter-chips role="group" aria-label="Filter by story type">
         <button type="button" class="chip on" data-filter="all">All</button>
         <button type="button" class="chip" data-filter="news">{TYPE_LABEL.news}</button>
         {types.map((t) => <button type="button" class="chip" data-filter={t}>{TYPE_LABEL[t]}</button>)}
-      </div>)}
+      </div>
+    )}
   </header>
+
   {posts.length ? (
     <>
+      <AdSlot placement="leaderboard" />
       <div class="latest-grid">
         {posts.map((p) => <div data-type={p.data.type}><Card post={p} excerpt /></div>)}
       </div>
       <Pagination page={page} base={category} />
     </>
-  ) : <div class="empty-state"><p class="empty-kick">Nothing here yet</p><h2>{CATS[category]} stories are on the way</h2><p>We haven't published in this section yet. In the meantime, catch up on the latest from across VetTV News.</p><a class="empty-btn" href={url('news')}>Browse all news</a></div>}
+  ) : (
+    <div class="empty-state">
+      <p class="empty-kick">Desk Active</p>
+      <h2>{CATS[category]} reporting coming up next</h2>
+      <p>Our newsroom is building out {CATS[category].toLowerCase()} coverage. In the meantime, catch the latest reports across all VetTV News desks.</p>
+      <a class="empty-btn" href={url('news')}>Browse Latest News</a>
+    </div>
+  )}
+
   <script is:inline>
     (function () {
       var chips = document.querySelector('[data-filter-chips]');

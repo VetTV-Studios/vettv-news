@@ -5,7 +5,7 @@ summary: "Data Center revenue was $107.6 billion, up 110% from a year ago. The c
 pubDate: 2026-11-17
 publishedAt: 2026-11-17T16:10:22-06:00
 author: "Vet, VetTV Studios"
-category: tech
+category: business
 type: news
 tags: ["nvidia", "earnings", "data-center"]
 offTopic: true

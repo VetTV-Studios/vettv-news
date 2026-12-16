@@ -5,7 +5,7 @@ summary: "Republican Rep. Thomas Massie plans to renew his eight-article impeach
 pubDate: 2026-11-09
 publishedAt: 2026-11-09T11:44:54-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["congress", "impeachment", "pentagon"]
 offTopic: true

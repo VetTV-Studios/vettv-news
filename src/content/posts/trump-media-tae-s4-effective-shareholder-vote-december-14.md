@@ -5,7 +5,7 @@ summary: "The all-stock deal with fusion and power-tech company TAE, agreed Dec.
 pubDate: 2026-11-05
 publishedAt: 2026-11-05T21:09:09-06:00
 author: "Vet, VetTV Studios"
-category: news
+category: business
 type: news
 tags: ["trump-media", "tae-technologies", "mergers"]
 offTopic: true

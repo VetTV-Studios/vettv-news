@@ -1,73 +1,243 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import Subscribe from '../../components/Subscribe.astro'; import BotsCard from '../../components/BotsCard.astro'; import UpdateBanner from '../../components/UpdateBanner.astro';
-import { CATS, TYPE_LABEL, url, asset, coverSrc, coverSrcset, fmt, ago, SITE, sortPosts, readMins, publishedOn } from '../../site';
-export async function getStaticPaths() { return (await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1')).map(post => ({ params: { id: post.id }, props: { post } })); }
-const { post } = Astro.props; const d = post.data; const { Content } = await render(post);
-const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1')).filter(p => p.id !== post.id);
-const moreFromSection = all.filter(p => p.data.category === d.category).slice(0, 3);
-const latestFive = all.slice(0, 5);
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import UpdateBanner from '../../components/UpdateBanner.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import {
+  CATS,
+  CAT_COLOR,
+  TYPE_LABEL,
+  url,
+  asset,
+  coverSrc,
+  coverSrcset,
+  ago,
+  sortPosts,
+  readMins,
+  publishedOn,
+  formatByline,
+  showTypeBadge,
+} from '../../site';
+
+export async function getStaticPaths() {
+  return (await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1')).map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1')).filter((p) => p.id !== post.id);
+const moreFromSection = all.filter((p) => p.data.category === d.category).slice(0, 3);
+const latestSix = all.slice(0, 6);
 const firstBodyLine = (post.body ?? '').trimStart().split('\n').find((line) => line.trim().length > 0) ?? '';
-const dropCap = !/^\s*(<|!\[|#{1,6}\s)/.test(firstBodyLine);
+const dropCap = !/^\s*(<|!\[|#{1,6}|\*)/.test(firstBodyLine);
 const fullDate = (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const canon = new URL(Astro.url.pathname, Astro.site).href; const enc = encodeURIComponent;
-const t = d.type !== 'news' ? d.type : '';
+const canon = new URL(Astro.url.pathname, Astro.site).href;
+const enc = encodeURIComponent;
+const t = showTypeBadge(d.category, d.type);
 const published = publishedOn(d);
+const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const logoUrl = new URL(asset('favicon-512.png'), Astro.site).href;
-const authorLd = { '@type': 'Person', name: /^Vet\b/.test(d.author) ? 'Vet' : d.author, affiliation: { '@type': 'Organization', name: 'VetTV Studios' } };
+const byline = formatByline(d.author);
+const deskColor = CAT_COLOR[d.category] || '#7c1d9e';
+
+const authorLd = {
+  '@type': 'Person',
+  name: /^Vet\b/.test(d.author) ? 'Vet' : d.author,
+  url: new URL(url('about'), Astro.site).href,
+  affiliation: { '@type': 'Organization', name: 'VetTV Studios', url: 'https://www.vettvstudios.com' },
+};
+
 const ld = {
   '@context': 'https://schema.org',
   '@type': d.type === 'opinion' ? 'OpinionNewsArticle' : d.type === 'review' ? 'Review' : 'NewsArticle',
   headline: d.title,
   description: d.description,
+  inLanguage: 'en-US',
+  isAccessibleForFree: true,
+  wordCount,
   datePublished: published.toISOString(),
   dateModified: published.toISOString(),
   mainEntityOfPage: { '@type': 'WebPage', '@id': canon },
   articleSection: CATS[d.category],
   keywords: d.tags.join(', '),
   author: authorLd,
-  publisher: { '@type': 'Organization', name: 'VetTV News', legalName: 'VetTV Studios', logo: { '@type': 'ImageObject', url: logoUrl } },
+  publisher: {
+    '@type': 'NewsMediaOrganization',
+    name: 'VetTV News',
+    legalName: 'VetTV Studios',
+    url: String(Astro.site),
+    logo: { '@type': 'ImageObject', url: logoUrl, width: 512, height: 512 },
+  },
   image: d.cover ? new URL(asset(d.cover), Astro.site).href : undefined,
-  citation: d.sources.length ? d.sources.map(s => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) : undefined,
+  citation: d.sources.length ? d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) : undefined,
 };
 ---
 <Base title={d.title} seoTitle={d.seoTitle} description={d.description} image={d.cover} type="article" active={d.category}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
-  {d.cover && <link slot="head" rel="preload" as="image" imagesrcset={coverSrcset(d.cover)} imagesizes="(max-width:860px) 100vw, 820px" fetchpriority="high" />}
-  <div class="article-frame">
-  <article class="post" data-pagefind-body>
-    <nav class="crumbs" data-pagefind-ignore aria-label="Breadcrumb"><a href={url('')}>Home</a><span>›</span><a href={url(d.category)}>{CATS[d.category]}</a></nav>
-    <div class="meta kicker-row" data-pagefind-ignore><a class="kick" href={url(d.category)}>{CATS[d.category]}</a>{t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}{d.sample && <span class="pill sample">Sample</span>}</div>
-    <h1>{d.title}</h1><p class="dek">{d.description}</p>
-    {d.type === 'opinion' && <p class="opinion-note" data-pagefind-ignore>Opinion: this piece is the author's view, not straight news.</p>}
-    <UpdateBanner data={d} />
-    <div class="byline-card" data-pagefind-ignore>
-      <img src={asset('art/profile-96.webp')} alt="" width="44" height="44" />
-      <div><b>By {/VetTV Studios/.test(d.author) ? d.author : `${d.author}, VetTV Studios`}</b><span><time datetime={published.toISOString()}>{fullDate(published)}</time> · {ago(published)} · {readMins(post.body)} min read</span></div>
-      <div class="share" aria-label="Share">
-        <a href={`https://x.com/intent/post?url=${enc(canon)}&text=${enc(d.title)}`}>X</a>
-        <a href={`https://www.facebook.com/sharer/sharer.php?u=${enc(canon)}`}>Facebook</a>
-        <button type="button" onclick={`navigator.clipboard&&navigator.clipboard.writeText('${canon}');this.textContent='Copied'`}>Copy link</button>
+  {d.cover && (
+    <link
+      slot="head"
+      rel="preload"
+      as="image"
+      imagesrcset={coverSrcset(d.cover)}
+      imagesizes="(max-width:1000px) 100vw, 820px"
+      fetchpriority="high"
+    />
+  )}
+
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar" id="read-progress-bar"></div></div>
+
+  <div class="article-layout">
+    <article class="post" data-pagefind-body>
+      <nav class="crumbs" data-pagefind-ignore aria-label="Breadcrumb">
+        <a href={url('')}>Home</a>
+        <span aria-hidden="true">›</span>
+        <a href={url(d.category)}>{CATS[d.category]}</a>
+      </nav>
+
+      <div class="meta kicker-row" data-pagefind-ignore>
+        <a class="kick kick-pill" style={`--desk:${deskColor}`} href={url(d.category)}>{CATS[d.category]}</a>
+        {t && <span class={`type type-${t}`}>{TYPE_LABEL[t]}</span>}
+        {d.sample && <span class="pill sample">Sample</span>}
       </div>
-    </div>
-    {d.cover && <figure class="cover-fig"><img class="cover" src={coverSrc(d.cover, 1280)} srcset={coverSrcset(d.cover)} sizes="(max-width:1100px) 100vw, 1040px" alt="" width="1280" height="720" fetchpriority="high" /></figure>}
-    <div class={`prose${dropCap ? ' dropcap' : ''}`}><Content /></div>
-    {d.sources.length > 0 && <section class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol>{d.sources.map(s => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span class="src-host">{new URL(s.url).hostname.replace(/^www\./, '')}</span></li>)}</ol></section>}
-    <p class="tags">{d.tags.map(t => <a class="tag" href={url(`tags/${t}`)}>#{t}</a>)}</p>
-    <div class="preferred-source"><div google-add-preferred-source-btn></div></div>
-  </article>
+
+      <h1>{d.title}</h1>
+      <p class="dek">{d.description}</p>
+      {d.type === 'opinion' && (
+        <p class="opinion-note" data-pagefind-ignore>Opinion: this piece reflects the author's perspective rather than straight news reporting.</p>
+      )}
+      <UpdateBanner data={d} />
+
+      <div class="byline-card" data-pagefind-ignore>
+        <img src={asset('art/profile-96.webp')} alt="" width="44" height="44" />
+        <div class="byline-info">
+          <b>By {byline}</b>
+          <span><time datetime={published.toISOString()}>{fullDate(published)}</time> · {ago(published)} · {readMins(post.body)} min read</span>
+        </div>
+        <div class="share" aria-label="Share this story">
+          <a href={`https://x.com/intent/post?url=${enc(canon)}&text=${enc(d.title)}`} target="_blank" rel="noopener">X</a>
+          <a href={`https://bsky.app/intent/compose?text=${enc(`${d.title} ${canon}`)}`} target="_blank" rel="noopener">Bluesky</a>
+          <a href={`https://www.facebook.com/sharer/sharer.php?u=${enc(canon)}`} target="_blank" rel="noopener">Facebook</a>
+          <a href={`https://www.reddit.com/submit?url=${enc(canon)}&title=${enc(d.title)}`} target="_blank" rel="noopener">Reddit</a>
+          <button type="button" onclick={`navigator.clipboard&&navigator.clipboard.writeText('${canon}');this.textContent='Copied';setTimeout(()=>this.textContent='Copy link',2000)`}>Copy link</button>
+        </div>
+      </div>
+
+      {d.cover && (
+        <figure class="cover-fig">
+          <img
+            class="cover"
+            src={coverSrc(d.cover, 1280)}
+            srcset={coverSrcset(d.cover)}
+            sizes="(max-width:1000px) 100vw, 820px"
+            alt={d.title}
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          />
+        </figure>
+      )}
+
+      <div class={`prose${dropCap ? ' dropcap' : ''}`}><Content /></div>
+
+      <AdSlot placement="inArticle" />
+
+      {d.sources.length > 0 && (
+        <section class="sources" aria-labelledby="sources-h" data-pagefind-ignore>
+          <h2 id="sources-h">Verified Sources &amp; Attribution</h2>
+          <ol>
+            {d.sources.map((s) => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>
+                <span class="src-host">{(() => { try { return new URL(s.url).hostname.replace(/^www\./, ''); } catch { return ''; } })()}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {d.tags.length > 0 && (
+        <p class="tags" data-pagefind-ignore>
+          {d.tags.map((tag) => <a class="tag" href={url(`tags/${tag}`)}>#{tag}</a>)}
+        </p>
+      )}
+
+      <aside class="trust-box" data-pagefind-ignore aria-label="Editorial standards">
+        <img src={asset('art/watermark_150x150.png')} alt="" width="36" height="36" loading="lazy" />
+        <div>
+          <strong>VetTV News Editorial Standards</strong>
+          <p>This story was verified against primary sources and reviewed by our newsroom prior to publication. Spot an error or have a tip? <a href={url('contact')}>Contact the desk</a> or read our <a href={url('editorial-standards')}>Editorial Standards &amp; Corrections Policy</a>.</p>
+        </div>
+      </aside>
+
+      <div class="preferred-source" data-pagefind-ignore><div google-add-preferred-source-btn></div></div>
+    </article>
+
+    <aside class="rail post-rail" aria-label="Related stories" data-pagefind-ignore>
+      <AdSlot placement="sidebar" />
+
+      {moreFromSection.length > 0 && (
+        <div class="rail-block">
+          <h2 class="rail-title" style={`--desk:${deskColor}`}>More in {CATS[d.category]}</h2>
+          {moreFromSection.map((p) => <Card post={p} variant="compact" />)}
+        </div>
+      )}
+
+      <div class="rail-block">
+        <h2 class="rail-title">The Latest Wire</h2>
+        <div class="rail-wire">
+          {latestSix.map((p) => (
+            <article class="rail-wire-item">
+              <a class="kick" style={`--desk:${CAT_COLOR[p.data.category] || '#7c1d9e'}`} href={url(p.data.category)}>{CATS[p.data.category]}</a>
+              <h3><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h3>
+              <time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="rail-block rail-sub">
+        <p class="rail-eyebrow">VetTV News Dispatch</p>
+        <h2 class="rail-title">Never miss a story</h2>
+        <p>Follow VetTV News across RSS and social for verified breaking news and tech coverage.</p>
+        <div class="rail-actions">
+          <a class="rail-btn" href={asset('rss.xml')}>RSS Feed</a>
+          <a class="rail-btn-ghost" href={url('subscribe')}>Follow</a>
+        </div>
+      </div>
+    </aside>
   </div>
-  <div class="post-sub"><BotsCard /></div>
-  <div class="post-sub"><Subscribe id="post-sub" heading="Liked this? Get more every week" /></div>
-  {moreFromSection.length > 0 && <><h2 class="sec"><span>More from {CATS[d.category]}</span><a class="sec-cta" href={url(d.category)}>More {CATS[d.category]} →</a></h2><section class="latest-grid">{moreFromSection.map(p => <Card post={p} excerpt />)}</section></>}
-  <section aria-label="The latest">
-    <h2 class="sec"><span>The Latest</span><a class="sec-cta" href={url('archive')}>Full archive →</a></h2>
-    <div class="blk-rows latest-rows">
-      {latestFive.map(p => (
-        <article class="blk-row">
-          <h3><a href={url(`posts/${p.id}`)}>{p.data.title}</a></h3>
-          <time datetime={publishedOn(p.data).toISOString()}>{ago(publishedOn(p.data))}</time>
-        </article>))}
-    </div>
-  </section>
+
+  <AdSlot placement="multiplex" />
+
+  <div class="post-sub"><Subscribe id="post-sub" heading="Follow VetTV News for daily updates" /></div>
+
+  {moreFromSection.length > 0 && (
+    <section class="sec-block" aria-label={`More from ${CATS[d.category]}`}>
+      <h2 class="sec" style={`--desk:${deskColor}`}><span>More from {CATS[d.category]}</span><a class="sec-cta" href={url(d.category)}>All {CATS[d.category]} →</a></h2>
+      <div class="latest-grid">{moreFromSection.map((p) => <Card post={p} excerpt />)}</div>
+    </section>
+  )}
+
+  <script is:inline>
+    (function(){
+      var bar=document.getElementById('read-progress-bar');
+      var art=document.querySelector('article.post');
+      if(!bar||!art)return;
+      function tick(){
+        var r=art.getBoundingClientRect();
+        var total=Math.max(1,art.offsetHeight-window.innerHeight*0.65);
+        var pct=Math.min(100,Math.max(0,((-r.top)/total)*100));
+        bar.style.width=pct+'%';
+      }
+      addEventListener('scroll',tick,{passive:true});
+      tick();
+    })();
+  </script>
 </Base>

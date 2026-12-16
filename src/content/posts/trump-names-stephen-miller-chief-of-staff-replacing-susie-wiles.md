@@ -5,7 +5,7 @@ summary: "Trump announced the change Friday, three days after Democrats won cont
 pubDate: 2026-11-07
 publishedAt: 2026-11-07T09:20:25-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["white-house", "trump-administration", "midterms-2026"]
 offTopic: true

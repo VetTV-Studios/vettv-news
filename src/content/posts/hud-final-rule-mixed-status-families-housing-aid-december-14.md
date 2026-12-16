@@ -5,7 +5,7 @@ summary: "The rule, published November 12 and effective December 14, requires ev
 pubDate: 2026-11-13
 publishedAt: 2026-11-13T14:55:26-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["hud", "housing", "immigration"]
 offTopic: true

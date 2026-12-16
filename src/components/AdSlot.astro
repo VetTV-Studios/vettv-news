@@ -1,0 +1,38 @@
+---
+// Google AdSense manual ad placement component (CLS-safe, policy-compliant).
+// Renders only when the corresponding PUBLIC_ADSENSE_SLOT_* env var is configured;
+// Auto Ads in Base.astro remains active site-wide on content pages regardless.
+import { ADSENSE } from '../site';
+
+interface Props {
+  placement: 'leaderboard' | 'sidebar' | 'inArticle' | 'multiplex';
+  class?: string;
+}
+
+const { placement, class: className = '' } = Astro.props;
+const slot = ADSENSE.slots[placement];
+const formatMap = {
+  leaderboard: { format: 'horizontal', layout: undefined, fullWidth: 'true' },
+  sidebar: { format: 'auto', layout: undefined, fullWidth: 'true' },
+  inArticle: { format: 'fluid', layout: 'in-article', fullWidth: undefined },
+  multiplex: { format: 'autorelaxed', layout: undefined, fullWidth: undefined },
+} as const;
+const cfg = formatMap[placement];
+---
+{slot && (
+  <aside class={`ad-unit ad-unit--${placement} ${className}`} aria-label="Advertisement" data-pagefind-ignore>
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame">
+      <ins
+        class="adsbygoogle"
+        style="display:block;text-align:center;"
+        data-ad-client={ADSENSE.client}
+        data-ad-slot={slot}
+        data-ad-format={cfg.format}
+        {...(cfg.layout ? { 'data-ad-layout': cfg.layout } : {})}
+        {...(cfg.fullWidth ? { 'data-full-width-responsive': cfg.fullWidth } : {})}
+      ></ins>
+      <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </aside>
+)}

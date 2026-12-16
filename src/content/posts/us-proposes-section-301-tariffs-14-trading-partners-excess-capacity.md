@@ -5,7 +5,7 @@ summary: "The U.S. Trade Representative found that 14 economies' industrial poli
 pubDate: 2026-11-26
 publishedAt: 2026-11-26T09:23:03-06:00
 author: "Vet, VetTV Studios"
-category: national
+category: politics
 type: news
 tags: ["tariffs", "trade", "economy"]
 offTopic: true
