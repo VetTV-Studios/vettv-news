@@ -1213,6 +1213,8 @@ a.kick:hover { opacity: 0.8; color: var(--desk, var(--accent)); }
 .ad-unit--sidebar .ad-frame { min-height: 250px; }
 .ad-unit--inArticle .ad-frame { min-height: 120px; }
 .ad-unit--multiplex .ad-frame { min-height: 220px; }
+ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+.ad-unit:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
 
 /* ==========================================================================
    Subscribe / Reader Dispatch Box

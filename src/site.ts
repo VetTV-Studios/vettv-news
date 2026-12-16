@@ -10,10 +10,10 @@ export const SITE = {
 export const ADSENSE = {
   client: 'ca-pub-4379783347692696',
   slots: {
-    leaderboard: import.meta.env.PUBLIC_ADSENSE_SLOT_LEADERBOARD || '',
-    sidebar: import.meta.env.PUBLIC_ADSENSE_SLOT_SIDEBAR || '',
-    inArticle: import.meta.env.PUBLIC_ADSENSE_SLOT_IN_ARTICLE || '',
-    multiplex: import.meta.env.PUBLIC_ADSENSE_SLOT_MULTIPLEX || '',
+    leaderboard: import.meta.env.PUBLIC_ADSENSE_SLOT_LEADERBOARD || '3517944613',
+    sidebar: import.meta.env.PUBLIC_ADSENSE_SLOT_SIDEBAR || '1993109954',
+    inArticle: import.meta.env.PUBLIC_ADSENSE_SLOT_IN_ARTICLE || '3365755589',
+    multiplex: import.meta.env.PUBLIC_ADSENSE_SLOT_MULTIPLEX || '2129850489',
   },
 };
 
