@@ -13,6 +13,7 @@ import {
   asset,
   coverSrc,
   coverSrcset,
+  ogImageMeta,
   ago,
   sortPosts,
   readMins,
@@ -74,7 +75,7 @@ const ld = {
     url: String(Astro.site),
     logo: { '@type': 'ImageObject', url: logoUrl, width: 512, height: 512 },
   },
-  image: d.cover ? new URL(asset(d.cover), Astro.site).href : undefined,
+  image: d.cover ? [new URL(ogImageMeta(d.cover).path, Astro.site).href, new URL(asset(d.cover), Astro.site).href] : undefined,
   citation: d.sources.length ? d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) : undefined,
 };
 ---

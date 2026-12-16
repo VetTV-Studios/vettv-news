@@ -126,6 +126,19 @@ export const coverSrcset = (cover: string, widths: number[] = COVER_WIDTHS) =>
     ? widths.map((w) => `${coverSrc(cover, w)} ${w}w`).join(', ')
     : undefined;
 
+// Lightweight 1200x675 JPEG Open Graph / Twitter Card image generated at build time.
+export const ogImageMeta = (image?: string) => {
+  if (image && image.startsWith('covers/')) {
+    const base = image.slice(7).replace(/\.(png|jpe?g|webp)$/i, '');
+    return { path: asset(`covers/og/${base}.jpg`), width: 1200, height: 675, type: 'image/jpeg' };
+  }
+  if (image) {
+    const type = /\.jpe?g$/i.test(image) ? 'image/jpeg' : /\.webp$/i.test(image) ? 'image/webp' : 'image/png';
+    return { path: asset(image), width: 1200, height: 630, type };
+  }
+  return { path: asset('brand/og-default-1200x630.png'), width: 1200, height: 630, type: 'image/png' };
+};
+
 export const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 

@@ -1,5 +1,5 @@
 ---
-import { SITE, ADSENSE, SOCIALS, CATS, CAT_DESC, SECTION_NAV, NAV_MORE, url, asset } from '../site';
+import { SITE, ADSENSE, SOCIALS, CATS, CAT_DESC, SECTION_NAV, NAV_MORE, url, asset, ogImageMeta } from '../site';
 import '../styles/global.css';
 import Subscribe from '../components/Subscribe.astro';
 
@@ -28,7 +28,9 @@ const today = new Date().toLocaleDateString('en-US', {
   year: 'numeric',
   timeZone: 'America/Chicago',
 });
-const og = new URL(asset(image || 'brand/og-default-1200x630.png'), Astro.site);
+const ogMeta = ogImageMeta(image);
+const og = new URL(ogMeta.path, Astro.site);
+const ogAlt = title ? `${title} — ${SITE.name}` : SITE.name;
 const moreKeys = new Set(NAV_MORE.map(([k]) => k));
 const isMoreActive = moreKeys.has(active);
 
@@ -141,15 +143,23 @@ const orgLd = isHome
 <link rel="alternate" type="application/rss+xml" title={SITE.name} href={asset('rss.xml')} />
 <link rel="sitemap" href={asset('sitemap-index.xml')} />
 <meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={og} />
+<meta property="og:image:secure_url" content={og} />
+<meta property="og:image:type" content={ogMeta.type} />
+<meta property="og:image:width" content={String(ogMeta.width)} />
+<meta property="og:image:height" content={String(ogMeta.height)} />
+<meta property="og:image:alt" content={ogAlt} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@The_VetX" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={og} />
+<meta name="twitter:image:alt" content={ogAlt} />
 <meta name="theme-color" content="#0f051a" />
 {orgLd && <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />}
 <slot name="head" />
