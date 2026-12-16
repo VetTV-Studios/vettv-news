@@ -11,8 +11,11 @@ tags: ["g20", "us-china", "diplomacy"]
 offTopic: true
 trending: false
 draft: false
+updatedNotice: "Updated Dec. 16, 2026, 9:25 a.m. CT: Added Associated Press wrap-up reporting on Xi Jinping's VIP placement during the Miami G20 summit and the lack of formal policy agreements emerging from the leaders' meetings."
 cover: "covers/trump-xi-private-dinner-closes-miami-g20-summit.png"
 sources:
+  - title: "Associated Press (Dec. 16, 2026): Trump gives Xi the VIP treatment at G20, but little substance followed their meetings"
+    url: "https://www.wbal.com/trump-gives-xi-the-vip-treatment-at-g20-but-little-substance-followed-their-meetings"
   - title: "Associated Press (Dec. 15, 2026): Trump meets China's Xi over private dinner in final G20 conversation"
     url: "https://apnews.com/live/trump-g20-politics-news-updates-12-15-2026"
   - title: "CBS News Miami (Dec. 15, 2026): Miami G20 Summit: Key moments, global talks and the impact on South Florida"
@@ -40,6 +43,12 @@ The broader two-day summit at Doral—the first time South Florida has hosted th
 - **AI governance:** Through the summit's **"Doral Declaration,"** the Trump administration resisted binding global AI regulations in favor of national deregulation and private-sector innovation, clashing with European leaders pushing coordinated international safeguards.
 - **Ukraine and Russia:** Russian President Vladimir Putin addressed the summit virtually, asserting openness to a settlement while criticizing Western sanctions and European energy policy—remarks that drew sharp pushback from European delegations.
 - **Trade corridors:** During the summit, the White House also highlighted economic and transit initiatives, including an expansion of the Trump Route for International Peace and Prosperity.
+
+## VIP optics, limited formal outcomes
+
+In a post-summit assessment published Wednesday, [the Associated Press noted](https://www.wbal.com/trump-gives-xi-the-vip-treatment-at-g20-but-little-substance-followed-their-meetings) that Trump singled Xi out for unusually prominent VIP treatment throughout the gathering—placing the Chinese leader front and center beside him for group photos, seating him directly next to him during official sessions, and granting Xi the summit's only private one-on-one presidential dinner, ahead of traditional U.S. allies.
+
+Even with warm public greetings (*"My friend, how are you?"*) and sustained face time, the AP reported that little concrete policy substance emerged from the meetings, leaving major disputes over Chinese industrial overcapacity, global conflicts, and AI risks unresolved beyond broad pledges to keep talking and explore potential semiconductor cooperation.
 
 ## What happens next
 
