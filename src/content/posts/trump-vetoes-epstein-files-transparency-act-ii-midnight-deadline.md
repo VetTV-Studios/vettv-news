@@ -9,9 +9,13 @@ category: politics
 type: news
 tags: ["breaking-news", "politics", "congress", "white-house", "doj", "epstein-files"]
 offTopic: true
-featured: true
+featured: false
 trending: true
 draft: false
+updatedNotice: "Update (Dec. 17): The U.S. House voted 415–5 Thursday to override President Trump's veto, sending H.R. 185 to the Senate."
+supersededBy:
+  url: "/posts/house-defies-trump-overrides-veto-epstein-files-disclosure-bill/"
+  title: "BREAKING: House Defies Trump, Votes 415–5 to Override Veto of Epstein Files Disclosure Bill"
 cover: "covers/trump-vetoes-epstein-files-transparency-act-ii-midnight-deadline.png"
 sources:
   - title: "The White House (Dec. 16, 2026): Congressional Bill H.R. 185 Vetoed"
