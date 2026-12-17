@@ -125,26 +125,33 @@ stages:
             inputs:
               versionSpec: '24.x'
 
+          - task: Cache@2
+            displayName: 'Cache npm packages'
+            inputs:
+              key: 'npm | "$(Agent.OS)" | package-lock.json'
+              restoreKeys: |
+                npm | "$(Agent.OS)"
+              path: $(npm_config_cache)
+
           - script: |
-              if [ -z "$VERCEL_TOKEN_VALUE" ] || [ "$VERCEL_TOKEN_VALUE" = '$(VERCEL_TOKEN)' ]; then
-                echo "##[warning]VERCEL_TOKEN secret variable is not configured in Azure Pipelines yet — skipping direct Vercel deploy."
-                echo "Add secret variable VERCEL_TOKEN in Azure Pipelines to deploy news.vettvstudios.com directly from Azure DevOps without GitHub."
-                exit 0
+              if [ -z "$VERCEL_TOKEN" ]; then
+                echo "##[error]VERCEL_TOKEN secret variable is empty or not configured in Azure Pipelines."
+                exit 1
               fi
 
               npm ci
               if [ "$IS_MAIN" = "true" ]; then
-                npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN_VALUE"
-                npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN_VALUE"
-                npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN_VALUE"
+                npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+                npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+                npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
               else
-                npx --yes vercel@latest pull --yes --environment=preview --token="$VERCEL_TOKEN_VALUE"
-                npx --yes vercel@latest build --token="$VERCEL_TOKEN_VALUE"
-                npx --yes vercel@latest deploy --prebuilt --token="$VERCEL_TOKEN_VALUE"
+                npx --yes vercel@latest pull --yes --environment=preview --token="$VERCEL_TOKEN"
+                npx --yes vercel@latest build --token="$VERCEL_TOKEN"
+                npx --yes vercel@latest deploy --prebuilt --token="$VERCEL_TOKEN"
               fi
-            displayName: 'Deploy to Vercel via CLI (if VERCEL_TOKEN is set)'
+            displayName: 'Deploy to Vercel via CLI'
             env:
-              VERCEL_TOKEN_VALUE: $(VERCEL_TOKEN)
+              VERCEL_TOKEN: $(VERCEL_TOKEN)
               VERCEL_ORG_ID: $(VERCEL_ORG_ID)
               VERCEL_PROJECT_ID: $(VERCEL_PROJECT_ID)
               IS_MAIN: $(isMain)
@@ -162,20 +169,17 @@ stages:
               versionSpec: '24.x'
 
           - script: |
-              if [ -n "$VERCEL_TOKEN_VALUE" ] && [ "$VERCEL_TOKEN_VALUE" != '$(VERCEL_TOKEN)' ]; then
+              if [ -n "$VERCEL_TOKEN" ]; then
                 npm ci
-                npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN_VALUE"
-                npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN_VALUE"
-                npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN_VALUE"
-              elif [ -n "$DEPLOY_HOOK_VALUE" ] && [ "$DEPLOY_HOOK_VALUE" != '$(VERCEL_DEPLOY_HOOK)' ]; then
-                curl -fsS -o /dev/null -X POST "$DEPLOY_HOOK_VALUE"
-                echo "Triggered Vercel deploy hook."
+                npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+                npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+                npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
               else
-                echo "##[warning]Neither VERCEL_TOKEN nor VERCEL_DEPLOY_HOOK is set — skipping scheduled rebuild."
+                echo "##[error]VERCEL_TOKEN secret variable is empty — cannot run scheduled rebuild."
+                exit 1
               fi
             displayName: 'Trigger production rebuild on Vercel'
             env:
-              VERCEL_TOKEN_VALUE: $(VERCEL_TOKEN)
-              DEPLOY_HOOK_VALUE: $(VERCEL_DEPLOY_HOOK)
+              VERCEL_TOKEN: $(VERCEL_TOKEN)
               VERCEL_ORG_ID: $(VERCEL_ORG_ID)
               VERCEL_PROJECT_ID: $(VERCEL_PROJECT_ID)
