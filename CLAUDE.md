@@ -101,7 +101,7 @@ Thumbnails (`public/covers/thumbs/*.webp`) are generated automatically at build 
 - **Azure DevOps Repo (`azure` remote):** `https://dev.azure.com/vet0298/VetTV-Studios/_git/vettv-news`
 - **GitHub Mirror (`origin` remote):** `https://github.com/VetTV-Studios/vettv-news.git`
 - Always push `main` to both remotes (`git push azure main && git push origin main`) so VetTV News is never dependent on a single Git host.
-- `azure-pipelines.yml` builds, tests, verifies routes/sitemaps/UTF-8, archives `dist`, runs the daily 5 AM CT rebuild, and deploys directly to Vercel (`prj_etz1Dskwi1F25ownh9CqaQ95V8NV`) whenever `VERCEL_TOKEN` is set in Azure Pipelines variables.
+- `azure-pipelines.yml` is the primary CI/CD and production deployer to Vercel (`prj_etz1Dskwi1F25ownh9CqaQ95V8NV`, team `team_jmNsmk8zB7ZhFrvOBx42MQzd`) via encrypted `VERCEL_TOKEN`, running build/test/UTF-8 verification, archiving `dist`, and handling the daily 5 AM CT rebuild. Automatic GitHub Vercel deploys are disabled in `vercel.json` (`git.deploymentEnabled: false`) so GitHub remains a clean backup mirror without duplicate builds.
 
 ## Never
 
