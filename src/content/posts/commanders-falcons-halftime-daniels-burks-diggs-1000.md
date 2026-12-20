@@ -1,7 +1,7 @@
 ---
-title: "Commanders Pitch a First-Half Shutout, Daniels Finds Burks — Washington Up 7-0 on Atlanta at Halftime, Then Answers Again"
-description: "Jayden Daniels capped a 96-yard drive with a 13-yard touchdown to Treylon Burks, Stefon Diggs caught the 1,000th pass of his career, and Washington's defense turned Atlanta away inside the 5 as the Commanders led the Falcons 7-0 at halftime at Northwest Stadium. Atlanta tied it in the third; Washington retook the lead 14-7 late in the quarter."
-summary: "Washington led Atlanta 7-0 at halftime Sunday at Northwest Stadium behind Jayden Daniels' touchdown pass to Treylon Burks, a goal-line stand, and Stefon Diggs' 1,000th career catch. The Falcons tied it 7-7 in the third quarter before Washington answered to go back in front 14-7 late in the third."
+title: "Commanders Pitch a First-Half Shutout, Daniels Finds Burks — Washington Up 7-0 on Atlanta at Halftime, Then a Wild Third Quarter"
+description: "Jayden Daniels capped a 96-yard drive with a 13-yard touchdown to Treylon Burks, Stefon Diggs caught the 1,000th pass of his career, and Washington's defense turned Atlanta away inside the 5 as the Commanders led the Falcons 7-0 at halftime at Northwest Stadium. Atlanta tied it in the third, Sonny Styles' 57-yard fumble return put Washington back up 14-7 with 1:45 left in the third, and Jahan Dotson tied it again 14-14 with 0:58 left in the quarter."
+summary: "Washington led Atlanta 7-0 at halftime Sunday at Northwest Stadium behind Jayden Daniels' touchdown pass to Treylon Burks, a goal-line stand, and Stefon Diggs' 1,000th career catch. The Falcons tied it 7-7 in the third, Sonny Styles returned a fumble 57 yards to put Washington up 14-7 with 1:45 left in the third, and Atlanta answered again to tie it 14-14 with 0:58 left in the quarter."
 pubDate: 2026-12-20
 publishedAt: 2026-12-20T14:05:00-06:00
 author: "Vet, VetTV News"
@@ -14,6 +14,8 @@ sources:
     url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/commanders-lead-falcons-7-0-at-halftime"
   - title: "NBC Sports / ProFootballTalk, Dec 20, 2026: Falcons tie Commanders 7-7 on Andy Dalton TD pass"
     url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/falcons-tie-commanders-7-7-on-andy-dalton-td-pass"
+  - title: "NBC Sports / ProFootballTalk, Dec 20, 2026: Sonny Styles puts Commanders up 14-7 with fumble return TD"
+    url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sonny-styles-puts-commanders-up-14-7-with-fumble-return-td"
   - title: "Commanders Wire, Dec 20, 2026: Commanders vs Falcons live updates"
     url: "https://commanderswire.usatoday.com/story/sports/nfl/commanders/2026/12/20/commanders-falcons-time-tv-channel-score-live-updates--live/93318098007/"
 source: "Article Desk: commanders-falcons-halftime-daniels-burks-diggs-1000.md"
@@ -23,7 +25,7 @@ source: "Article Desk: commanders-falcons-halftime-daniels-burks-diggs-1000.md"
 
 The Commanders went into the locker room at Northwest Stadium up 7-0 on the Atlanta Falcons on Sunday, with a chance to move into first place in the NFC East if they finish the job and the Giants lose. One half doesn't win a division. But Washington handled its side of the equation the way a team playing for first place is supposed to: its quarterback was sharp, its defense pitched a shutout, and when Atlanta finally threatened, Washington slammed the door.
 
-*Live note, because this game kept moving while we wrote: Atlanta tied it 7-7 in the third quarter on an Andy Dalton touchdown pass to Kyle Pitts, and Washington answered to retake the lead 14-7 late in the third. The halftime story below is why Washington was in position to answer at all.*
+*Live update, as of about 2:07 PM CT Sunday, because this game will not sit still: Atlanta tied it 7-7 in the third quarter on an Andy Dalton touchdown pass to Kyle Pitts. Amik Robertson then forced Bijan Robinson to fumble on third down and rookie linebacker Sonny Styles scooped it and went 57 yards for a touchdown — Washington 14-7, still the score with 1:45 left in the third. Atlanta answered right back: Dalton to former Commander Jahan Dotson for 15 yards on fourth down, tied 14-14 with 0:58 left in the third quarter. The halftime story below is why Washington was in position to trade punches at all.*
 
 ## The drive that defined the half
 
@@ -47,7 +49,7 @@ Honest beat, not a pep rally: this should have been more than 7-0.
 
 Drew Stevens missed a 54-yard field goal in the first quarter, and a defense holding Atlanta scoreless — the Falcons managed just 83 total yards on their first three possessions — deserved a double-digit cushion. Washington at 6-6-1, hosting a 3-10 Atlanta team, cannot keep playing one-score football against teams it is better than. The third quarter proved the point fast: Dalton opened the second half with an 89-yard touchdown drive, hit Jahan Dotson for 38 on the first play, and found Pitts from 7 yards out to tie it. Daniels also took a sack on Washington's first play of the third quarter and headed to the sideline before returning a few plays later — the kind of moment that stops every heart in this building.
 
-Credit where it's due, though: Washington didn't fold. The Commanders were back in front 14-7 late in the third.
+Credit where it's due, though: Washington didn't fold. Even after Jacory Croskey-Merritt fumbled it right back, Robertson punched the ball out of Robinson's hands and Styles did the rest, 57 yards the other way for 14-7. That Dotson — of all people, in this building — tied it again on fourth down late in the third tells you what kind of afternoon this turned into.
 
 ## The other sideline
 
@@ -59,4 +61,4 @@ Washington knew the math walking in: win, get a Giants loss, wake up in first pl
 
 Finish it. That's been the ask all season. At halftime, Washington had earned the right to be asked.
 
-*Sources: NBC Sports/ProFootballTalk halftime and third-quarter reports; Commanders Wire live updates. Score update as of late third quarter Sunday; final result to follow.*
+*Sources: NBC Sports/ProFootballTalk halftime and third-quarter reports; Commanders Wire live updates. Score update 14-14 with 0:58 left in the third quarter Sunday, about 2:07 PM CT; final result to follow.*
