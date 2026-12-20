@@ -1,19 +1,23 @@
 ---
-title: "Commanders Pitch a First-Half Shutout, Daniels Finds Burks — Washington Up 7-0 on Atlanta at Halftime, Then a Wild Third Quarter"
-description: "Jayden Daniels capped a 96-yard drive with a 13-yard touchdown to Treylon Burks, Stefon Diggs caught the 1,000th pass of his career, and Washington's defense turned Atlanta away inside the 5 as the Commanders led the Falcons 7-0 at halftime at Northwest Stadium. Atlanta tied it in the third, Sonny Styles' 57-yard fumble return put Washington back up 14-7 with 1:45 left in the third, and Jahan Dotson tied it again 14-14 with 0:58 left in the quarter."
-summary: "Washington led Atlanta 7-0 at halftime Sunday at Northwest Stadium behind Jayden Daniels' touchdown pass to Treylon Burks, a goal-line stand, and Stefon Diggs' 1,000th career catch. The Falcons tied it 7-7 in the third, Sonny Styles returned a fumble 57 yards to put Washington up 14-7 with 1:45 left in the third, and Atlanta answered again to tie it 14-14 with 0:58 left in the quarter."
+title: "Falcons Steal It at the Death, 22-21 — Commanders Let a First-Place Sunday Slip Away"
+description: "Washington led Atlanta 7-0 at halftime, 14-7 in the third, and 21-14 with 8:44 to play — and lost. Andy Dalton hit Zachariah Branch for a 29-yard touchdown with 25 seconds left, then found Chris Blair for the winning two-point conversion as the Falcons beat the Commanders 22-21 at Northwest Stadium on Sunday."
+summary: "The Commanders led the Falcons 7-0 at halftime behind Jayden Daniels' touchdown pass to Treylon Burks and Stefon Diggs' 1,000th career catch, went back in front on Sonny Styles' 57-yard fumble-return touchdown and again on Daniels' 21-yard strike to Antonio Williams, then gave up a touchdown and two-point conversion in the final 25 seconds to lose 22-21."
 pubDate: 2026-12-20
-publishedAt: 2026-12-20T14:05:00-06:00
+publishedAt: 2026-12-20T15:30:00-06:00
 author: "Vet, VetTV News"
 category: sports
 type: news
 tags: ["Washington Commanders", "NFL", "Jayden Daniels"]
 draft: false
 sources:
+  - title: "NBC Sports / ProFootballTalk, Dec 20, 2026: Falcons come back to beat Commanders 22-21"
+    url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/falcons-come-back-to-beat-commanders-22-21"
+  - title: "Atlanta Falcons, Dec 20, 2026: Game Breakdown — what happened in Falcons vs. Commanders"
+    url: "https://www.atlantafalcons.com/news/game-breakdown-what-happened-in-falcons-vs-commanders"
+  - title: "NBC Sports / ProFootballTalk, Dec 20, 2026: Jayden Daniels, Antonio Williams put Commanders back in front 21-14"
+    url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jayden-daniels-antonio-williams-put-commanders-back-in-front-21-14"
   - title: "NBC Sports / ProFootballTalk, Dec 20, 2026: Commanders lead Falcons 7-0 at halftime"
     url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/commanders-lead-falcons-7-0-at-halftime"
-  - title: "NBC Sports / ProFootballTalk, Dec 20, 2026: Falcons tie Commanders 7-7 on Andy Dalton TD pass"
-    url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/falcons-tie-commanders-7-7-on-andy-dalton-td-pass"
   - title: "NBC Sports / ProFootballTalk, Dec 20, 2026: Sonny Styles puts Commanders up 14-7 with fumble return TD"
     url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sonny-styles-puts-commanders-up-14-7-with-fumble-return-td"
   - title: "Commanders Wire, Dec 20, 2026: Commanders vs Falcons live updates"
@@ -21,44 +25,48 @@ sources:
 source: "Article Desk: commanders-falcons-halftime-daniels-burks-diggs-1000.md"
 ---
 
-**LANDOVER, Md. —** This is exactly the half Washington needed, and exactly the kind of half this team has let slip too many times this season. Not today. Not so far.
+**LANDOVER, Md. —** Washington had this game three separate times on Sunday. Led 7-0 at halftime. Led 14-7 in the third quarter. Led 21-14 with 8:44 to play, at home, against a 3-10 Atlanta team playing without its best receiver. And the Commanders lost, 22-21, on a touchdown and a two-point conversion in the final 25 seconds.
 
-The Commanders went into the locker room at Northwest Stadium up 7-0 on the Atlanta Falcons on Sunday, with a chance to move into first place in the NFC East if they finish the job and the Giants lose. One half doesn't win a division. But Washington handled its side of the equation the way a team playing for first place is supposed to: its quarterback was sharp, its defense pitched a shutout, and when Atlanta finally threatened, Washington slammed the door.
+That's not a tough beat. That's the season in one afternoon.
 
-*Live update, as of about 2:07 PM CT Sunday, because this game will not sit still: Atlanta tied it 7-7 in the third quarter on an Andy Dalton touchdown pass to Kyle Pitts. Amik Robertson then forced Bijan Robinson to fumble on third down and rookie linebacker Sonny Styles scooped it and went 57 yards for a touchdown — Washington 14-7, still the score with 1:45 left in the third. Atlanta answered right back: Dalton to former Commander Jahan Dotson for 15 yards on fourth down, tied 14-14 with 0:58 left in the third quarter. The halftime story below is why Washington was in position to trade punches at all.*
+Andy Dalton — Andy Dalton — finished 24-of-37 for 309 yards and three touchdowns, and when Atlanta got the ball back at its own 20 with two minutes left, trailing by seven, he drove the Falcons down and hit rookie Zachariah Branch for a 29-yard touchdown with 25 seconds remaining. Atlanta didn't kick to tie. Dalton went for the win and found Chris Blair for two, and the Falcons had their first lead of the day at the only moment that mattered.
 
-## The drive that defined the half
+Washington still had a chance. The Commanders got the ball back at their own 24. Jayden Daniels threw his second interception of the second half — DeMarcco Hellams again, his second pick of the day to go with a forced fumble — and that was the ballgame.
 
-Atlanta had the ball inside Washington's 5-yard line with a chance to take the lead. Third down: incomplete. Fourth down: incomplete, with Shy Tuttle getting a hand on Dalton's throw. Zero points. That is the whole ballgame in one sequence — a defense that has taken its lumps all year standing up at the goal line at home, in December, with first place on the table.
+## The fourth quarter that undid everything
 
-Then Jayden Daniels made them pay for it.
+The maddening part is Washington had just done the hard part. Early in the fourth, with the game tied 14-14, Amik Robertson picked off Dalton along the sideline at the Washington 21 — Robertson again, the same man who forced the fumble Sonny Styles returned for a touchdown in the third. Daniels turned it into a 10-play, 79-yard drive and floated a 21-yard touchdown to rookie Antonio Williams on third-and-9 with 8:44 left. Commanders 21, Falcons 14. The building could breathe.
 
-Washington went 96 yards in 11 plays, eating 6:44, and Daniels finished it with a 13-yard touchdown pass to Treylon Burks with 5:15 left in the second quarter. The key play was a 35-yard catch-and-run to Rachaad White that flipped the field, but the drive itself was Daniels: calm, accurate, no hero ball. He finished the half 11-of-14 for 128 yards and the touchdown.
+Then Washington's defense even got the stop — Tim Settle sacked Dalton on fourth down to end an Atlanta drive — and the offense handed it right back. Za'Darius Smith sacked Daniels on third down with about two minutes left, Atlanta took over at its own 20, and a defense that had pitched a first-half shutout could not get one more stop against a backup quarterback throwing to Branch and Blair, with Drake London out since the second quarter and Bijan Robinson gone with a knee injury in the fourth.
 
-That's the version of Daniels Washington wins with. Not the highlight scramble — the surgeon.
+Credit Atlanta for going for two and taking the game instead of asking for overtime. But Washington put itself in position to be taken from, again, by leaving points out there early and turning it over late. Hellams' first interception ended the third quarter. His second ended Washington's afternoon.
 
-## Diggs hits 1,000 in burgundy and gold
+## How Washington got its leads
 
-Four of Daniels' first-half completions went to Stefon Diggs for 51 yards, and the fourth one mattered beyond Sunday: it was the 1,000th catch of Diggs' NFL career, tying Hines Ward for 18th in league history.
+It didn't start like a collapse. It started like exactly the half this team needed.
 
-Say what you want about how Diggs got to Washington. A thousand catches is a thousand catches, and he got the milestone here, moving the chains in a game Washington had to have. That's not a ceremonial stat. Those 51 yards were real offense in a half where points were scarce.
+Atlanta had the ball inside Washington's 5-yard line in the second quarter with a chance to take the lead. Third down: incomplete. Fourth down: incomplete, with Shy Tuttle getting a hand on Dalton's throw. Zero points. Then Daniels made them pay, going 96 yards in 11 plays, eating 6:44, and finishing it with a 13-yard touchdown pass to Treylon Burks with 5:15 left in the second quarter. The key play was a 35-yard catch-and-run to Rachaad White that flipped the field, but the drive itself was Daniels: calm, accurate, no hero ball. He finished the half 11-of-14 for 128 yards and the touchdown, and Washington went to the locker room up 7-0.
 
-## What Washington left out there
+Four of Daniels' first-half completions went to Stefon Diggs for 51 yards, and the fourth one mattered beyond Sunday: it was the 1,000th catch of Diggs' NFL career, tying Hines Ward for 18th in league history. A thousand catches is a thousand catches, and he got the milestone here, in burgundy and gold, moving the chains in a game Washington had to have. It deserved a better ending than this.
 
-Honest beat, not a pep rally: this should have been more than 7-0.
+Honest beat, not a pep rally: it should have been more than 7-0 at the half. Drew Stevens missed a 54-yard field goal in the first quarter, and a defense holding Atlanta scoreless — the Falcons managed just 83 total yards on their first three possessions — deserved a double-digit cushion. Washington at 6-6-1, hosting a 3-10 team, cannot keep playing one-score football against teams it is better than. Sunday was the bill coming due.
 
-Drew Stevens missed a 54-yard field goal in the first quarter, and a defense holding Atlanta scoreless — the Falcons managed just 83 total yards on their first three possessions — deserved a double-digit cushion. Washington at 6-6-1, hosting a 3-10 Atlanta team, cannot keep playing one-score football against teams it is better than. The third quarter proved the point fast: Dalton opened the second half with an 89-yard touchdown drive, hit Jahan Dotson for 38 on the first play, and found Pitts from 7 yards out to tie it. Daniels also took a sack on Washington's first play of the third quarter and headed to the sideline before returning a few plays later — the kind of moment that stops every heart in this building.
+## The wild third quarter
 
-Credit where it's due, though: Washington didn't fold. Even after Jacory Croskey-Merritt fumbled it right back, Robertson punched the ball out of Robinson's hands and Styles did the rest, 57 yards the other way for 14-7. That Dotson — of all people, in this building — tied it again on fourth down late in the third tells you what kind of afternoon this turned into.
+Atlanta opened the second half with an 89-yard touchdown drive — Dalton hit Jahan Dotson for 38 on the first play and found Kyle Pitts from 7 yards out to tie it 7-7. Daniels took a sack on Washington's first play of the third quarter and headed to the sideline before returning a few plays later, the kind of moment that stops every heart in the building.
+
+Washington didn't fold, then. Even after Jacory Croskey-Merritt fumbled it right back — Hellams forced that one, too — Robertson punched the ball out of Robinson's hands on third down and rookie linebacker Sonny Styles scooped it and went 57 yards for a touchdown. Washington 14-7, still the score with 1:45 left in the third.
+
+Atlanta answered right back. Dalton to Dotson — of all people, in this building — for 15 yards on fourth down, tied 14-14 with 0:58 left in the quarter. Then Hellams picked off Daniels to close the third, and the pattern was set: every time Washington grabbed the game, it handed Atlanta a way back in.
 
 ## The other sideline
 
-Atlanta's day got worse on that failed goal-line trip. Wide receiver Drake London suffered a concussion on the third-down incompletion and was ruled out for the rest of the game. No Washington fan should celebrate that — London is a real one, and you want to beat teams at full strength. But the football reality is the Falcons lost their best receiver on the same drive Washington's defense made its stand, and Dalton has been playing short-handed since.
+Atlanta's day should have been over twice. London suffered a concussion on that failed goal-line trip in the second quarter and was ruled out for the rest of the game. No Washington fan should celebrate that — London is a real one, and you want to beat teams at full strength. Robinson's knee injury in the fourth took away the Falcons' other centerpiece. Dalton won the game anyway, short-handed, on the road, snapping Atlanta's six-game losing streak and lifting the Falcons to 4-10.
 
 ## What it means
 
-Washington knew the math walking in: win, get a Giants loss, wake up in first place in the NFC East. The first half was the defense and Daniels doing their jobs. The third quarter was a reminder that nobody in this division gets anything handed to them.
+Washington knew the math walking in: win, get a Giants loss, wake up in first place in the NFC East. Instead the Giants beat the Browns, the Commanders fell to 6-7-1, and Washington is now two games back with three to play, its margin for error pretty much used up. Next Sunday in Minnesota is must-win against a defense more fearsome than the one that held Washington to 277 yards on Sunday.
 
-Finish it. That's been the ask all season. At halftime, Washington had earned the right to be asked.
+Finish it. That was the ask at halftime, when Washington had earned the right to be asked. The Commanders had three chances to finish it. They finished none of them.
 
-*Sources: NBC Sports/ProFootballTalk halftime and third-quarter reports; Commanders Wire live updates. Score update 14-14 with 0:58 left in the third quarter Sunday, about 2:07 PM CT; final result to follow.*
+*Sources: NBC Sports/ProFootballTalk final and in-game reports; Atlanta Falcons official game breakdown; Commanders Wire live updates. Final: Falcons 22, Commanders 21, Sunday, Dec. 20, 2026, at Northwest Stadium. This story was updated with the final result after originally being published as a halftime and third-quarter live report.*
