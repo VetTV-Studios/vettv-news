@@ -22,8 +22,16 @@ sources:
     url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sonny-styles-puts-commanders-up-14-7-with-fumble-return-td"
   - title: "Commanders Wire, Dec 20, 2026: Commanders vs Falcons live updates"
     url: "https://commanderswire.usatoday.com/story/sports/nfl/commanders/2026/12/20/commanders-falcons-time-tv-channel-score-live-updates--live/93318098007/"
+  - title: "Washington Commanders on Instagram, Dec 20, 2026: Week 15 final, Falcons 22 Commanders 21 (official game photo, embedded)"
+    url: "https://www.instagram.com/p/DhL0qdIBCjO/"
 source: "Article Desk: commanders-falcons-halftime-daniels-burks-diggs-1000.md"
 ---
+
+<figure style="margin:0 auto 1.5rem;max-width:540px;">
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhL0qdIBCjO/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;min-width:326px;padding:0;width:99.375%;width:-webkit-calc(100% - 2px);width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DhL0qdIBCjO/" style="background:#FFFFFF;line-height:0;padding:0 0;text-align:center;text-decoration:none;width:100%;" target="_blank" rel="noopener"> View this post on Instagram</a></div></blockquote>
+<script async src="https://www.instagram.com/embed.js"></script>
+<figcaption style="font-size:0.85rem;opacity:0.75;text-align:center;margin-top:0.5rem;">Washington defenders converge on Atlanta quarterback Andy Dalton during Sunday's Week 15 game at Northwest Stadium. Official Washington Commanders final-score post, embedded via Instagram (@commanders).</figcaption>
+</figure>
 
 **LANDOVER, Md. —** Washington had this game three separate times on Sunday. Led 7-0 at halftime. Led 14-7 in the third quarter. Led 21-14 with 8:44 to play, at home, against a 3-10 Atlanta team playing without its best receiver. And the Commanders lost, 22-21, on a touchdown and a two-point conversion in the final 25 seconds.
 
