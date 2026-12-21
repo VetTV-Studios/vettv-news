@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: news
 type: news
 tags: ["Iowa", "weather", "winter storm", "Christmas travel", "Tama"]
-draft: true
+draft: false
 sources:
   - title: "IowaWeather.com, Dec 21, 2026: Iowa Winter Storm Could Disrupt Christmas Travel"
     url: "https://iowaweather.com/iowa-winter-storm-could-disrupt-christmas-travel-tuesday-night-and-wednesday/"
