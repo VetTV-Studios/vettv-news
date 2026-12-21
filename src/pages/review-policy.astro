@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, url } from '../site';
+---
+<Base title="Review Policy" description="How VetTV News reviews games and gear: original testing, 10-point scores, review copy and sample disclosure, no paid scores, embargoes, and corrections." ads={false}>
+  <article class="post page-doc">
+    <p class="kicker">Newsroom Policy</p><h1>Review Policy</h1>
+    <p class="dek">Reviews are original, tested, and disclosed. Nobody buys a score here.</p>
+    <div class="prose">
+      <h2>1. Original testing only</h2>
+      <p>A VetTV News review is based on the reviewer's actual play or hands-on testing, notes, and, where possible, original captures or photos. We state the platform, version or build when known, and how long we played or tested. We do not review from trailers, other outlets' coverage, or press releases, and we do not present the studio's retro archive channels as review coverage — archive and reviews are separate.</p>
+      <p>If we could not finish a game or test a feature (for example, online modes before launch), the review says so and may be updated later with a visible notice.</p>
+      <h2>2. Scores</h2>
+      <p>Games and gear are scored out of <strong>10</strong>: 9–10 essential, 7–8 recommended, 5–6 mixed, 3–4 hard to recommend, 1–2 avoid. The text is the review; the score is a summary. Price and value are judged at the price readers actually pay, stated in the piece. Some coverage — previews, impressions, and news — is deliberately unscored and labeled as such.</p>
+      <h2>3. Review copies, samples, and loans</h2>
+      <p>Every review discloses, in the article, how we got the product: purchased by us, provided by a publisher or manufacturer, accessed through a subscription such as Game Pass, or loaned for a set period. Loaned hardware is returned when required. Receiving a copy or sample never guarantees coverage, a score, or a positive verdict, and publishers do not see reviews or scores before publication.</p>
+      <h2>4. No paid scores, no sponsor control</h2>
+      <p>We do not accept payment for reviews or scores. Advertisers, sponsors, and affiliate partners have no influence over verdicts. Sponsored content, if ever published, is labeled sponsored and is not a review. We never review VetTV Studios' own products; coverage of our own software states the relationship directly.</p>
+      <h2>5. Affiliate links</h2>
+      <p>Some articles may contain affiliate links. If you buy through one, VetTV Studios may earn a commission at no extra cost to you. Affiliate relationships do not change scores or recommendations. See our <a href={url('affiliate-disclosure')}>Affiliate Disclosure</a>.</p>
+      <h2>6. Embargoes and access</h2>
+      <p>We honor embargoes we agree to. We do not agree to conditions that require a positive verdict, restrict honest criticism, or hide material facts from readers; if access came with material restrictions, we disclose them.</p>
+      <h2>7. AI assistance</h2>
+      <p>Our newsroom uses AI-assisted research and drafting tools. For reviews, the play, testing, notes, and verdict are the human reviewer's; tools may help organize and edit, never invent gameplay or test results. Every review is reviewed and approved by the editor before publication. See our <a href={url('content-disclosure')}>Content Disclosure</a>.</p>
+      <h2>8. Corrections and updates</h2>
+      <p>Factual errors are corrected promptly with a visible <strong>Updated</strong> notice. If a patch or firmware update materially changes a product, we may update the review and say what changed; scores are only changed with an explanation. Corrections: <a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a>.</p>
+      <p>Review inquiries and press materials are welcome at <a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a>. See also our <a href={url('press')}>Press &amp; Media</a> page and <a href={url('editorial-standards')}>Editorial Standards</a>.</p>
+    </div>
+  </article>
+</Base>

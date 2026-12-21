@@ -12,7 +12,7 @@ const storyCount = (await getCollection('posts', ({ data }) => !data.draft)).len
 
       <h2>Masthead</h2>
       <p><b>Publisher:</b> VetTV Studios (veteran-owned, online-only), Tama, Iowa</p>
-      <p><b>Founder &amp; Editor:</b> Aaron Bernstein</p>
+      <p><b>Founder &amp; Editor:</b> <a href={url('authors/vet')}>Aaron "Vet" Bernstein</a></p>
       <p><b>Press contact:</b> <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a></p>
       <p><b>Website:</b> <a href="https://news.vettvstudios.com">news.vettvstudios.com</a></p>
 
@@ -37,7 +37,7 @@ const storyCount = (await getCollection('posts', ({ data }) => !data.draft)).len
       </ul>
 
       <h2>Media accreditation</h2>
-      <p>VetTV News seeks media accreditation for the conventions, expos, launches, and events it covers, and our coverage runs on this site and across the VetTV Studios channels above. Event organizers can reach the desk any time at <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a> — accreditation requests, press releases, review materials, and interview requests are all welcome there.</p>
+      <p>VetTV News seeks media accreditation for the conventions, expos, launches, and events it covers, and our coverage runs on this site and across the VetTV Studios channels above. Event organizers can reach the desk any time at <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a> — accreditation requests, press releases, review materials, and interview requests are all welcome there. How review copies, samples, scores, and disclosures are handled is set out in our <a href={url('review-policy')}>Review Policy</a>.</p>
       <p><b>Credential verification:</b> to verify a VetTV News press credential or confirm that someone is on assignment for us, email <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a>. Verification requests are answered via that email.</p>
 
       <h2>Corrections &amp; contact</h2>

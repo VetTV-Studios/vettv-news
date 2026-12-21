@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, url } from '../../site';
+---
+<Base title='Aaron "Vet" Bernstein' description="Aaron Vet Bernstein, founder and editor of VetTV News and VetTV Studios, a veteran-owned studio in Tama, Iowa." ads={false}>
+  <article class="post page-doc">
+    <p class="kicker">Author</p><h1>Aaron "Vet" Bernstein</h1>
+    <p class="dek">Founder &amp; Editor, VetTV News · Founder, VetTV Studios · Tama, Iowa</p>
+    <div class="prose">
+      <p>Aaron "Vet" Bernstein is the founder and editor of <strong>VetTV News</strong> and <strong>VetTV Studios</strong>, a veteran-owned, online-only studio based in Tama, Iowa. He publishes under the byline <strong>Vet</strong> and reviews and approves what runs on this site.</p>
+      <h2>Service</h2>
+      <p>Vet served in the U.S. Army from 2003 to 2006 as a 42A Human Resources Specialist, reaching the rank of Specialist (SPC, E-4), and deployed to Iraq in 2004. Veteran ownership is not a marketing line here; it is who runs the studio.</p>
+      <h2>What he covers and builds</h2>
+      <ul>
+        <li><strong>Gaming and retro:</strong> Xbox, PC, handhelds, emulation, backward compatibility, recompilation, and the classic libraries readers still play.</li>
+        <li><strong>Technology:</strong> Windows, Linux and SteamOS, operating systems, and practical hardware.</li>
+        <li><strong>Iowa and national news:</strong> Tama and Iowa reporting alongside the site's national, sports, business, and entertainment desks.</li>
+        <li><strong>Shipped software:</strong> <a href="https://apps.microsoft.com/detail/9nctp2gldjjc" target="_blank" rel="noopener">VetTV DirectStream</a>, free in the Microsoft Store, and the <a href="https://vettvretro.com" target="_blank" rel="noopener">VetTV Channel Guide</a> at vettvretro.com.</li>
+      </ul>
+      <h2>Reach, dated</h2>
+      <p>The studio's largest channel is <a href="https://www.youtube.com/@VetTVRetro" target="_blank" rel="noopener">@VetTVRetro</a> on YouTube: 49,775 subscribers and about 2.7 million views in a 28-day window, as of Dec 16, 2026. That channel is a retro archive and is kept separate from VetTV News reviews, which are based on original play and testing. See our <a href={url('review-policy')}>Review Policy</a>.</p>
+      <h2>Standards and contact</h2>
+      <p>Reporting follows our <a href={url('editorial-standards')}>Editorial Standards &amp; Corrections Policy</a>, <a href={url('content-disclosure')}>Content Disclosure</a>, and <a href={url('affiliate-disclosure')}>Affiliate Disclosure</a>. Tips, corrections, press materials, and review inquiries: <a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a>. Media information is on our <a href={url('press')}>Press &amp; Media</a> page.</p>
+    </div>
+  </article>
+</Base>
