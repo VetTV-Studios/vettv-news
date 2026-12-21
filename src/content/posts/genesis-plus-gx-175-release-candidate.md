@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Genesis Plus GX", "emulation", "Sega", "Sega CD", "RetroArch", "retro gaming"]
-draft: true
+draft: false
 sources:
   - title: "Pants Pants Revolution, Dec 21, 2026: Genesis Plus GX cuts a frame of input lag and adds CHD support"
     url: "https://pantspantsrevolution.com/genesis-plus-gx-cuts-a-frame-of-input-lag-and-adds-chd-suppo/"
