@@ -8,6 +8,7 @@ category: news
 type: news
 tags: ["Iowa", "weather", "winter storm", "Christmas travel", "Tama"]
 draft: false
+cover: "images/tama-winter-weather-advisory-header-2026-12-21.svg"
 updatedNotice: "Updated Monday, December 21, 2026, about 12:44 p.m. CST: The National Weather Service in Des Moines has issued a Winter Weather Advisory for Tama and portions of central, northeast, and south central Iowa, in effect 6 a.m. Wednesday to 6 a.m. Thursday CST."
 sources:
   - title: "IowaWeather.com, Dec 21, 2026: Iowa Winter Storm Could Disrupt Christmas Travel"
@@ -33,6 +34,10 @@ The National Weather Service in Des Moines has issued a **Winter Weather Advisor
 **Impacts:** Plan on slippery road conditions. The National Weather Service says the hazardous conditions will impact the Wednesday morning and evening commutes.
 
 **What to do:** Slow down and use caution while traveling. For the latest travel conditions, check the Iowa 511 app, [511ia.org](https://www.511ia.org), or dial 511.
+
+![AI-generated illustration of the Winter Weather Advisory area around Tama, Iowa](/images/tama-winter-weather-advisory-map-2026-12-21.svg)
+
+*AI-generated illustration based on the National Weather Service advisory — not an official NWS map, and county shading may not match the official alert area exactly. For the official map and latest conditions, check [weather.gov](https://www.weather.gov/dmx/) and [511ia.org](https://www.511ia.org). The header image is likewise an AI-generated illustration.*
 
 That advisory is the Tama-specific piece of the larger storm below. Totals and alert areas can still change as the rain-to-snow line sharpens, so check the latest National Weather Service update before Wednesday travel.
 
