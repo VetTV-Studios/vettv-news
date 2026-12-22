@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: entertainment
 type: news
 tags: ["Nintendo", "The Legend of Zelda", "Zelda movie", "Nintendo Direct"]
-draft: true
+draft: false
 sources:
   - title: "Nintendo, Dec 22, 2026: Official Trailer Revealed and Additional Cast Announced for the Live-Action Film, The Legend of Zelda"
     url: "https://www.nintendo.co.jp/corporate/release/en/2026/261222.html"
@@ -18,8 +18,6 @@ sources:
   - title: "GameSpot, Dec 22, 2026: The Legend Of Zelda Movie Direct: Trailer And All The Big Reveals"
     url: "https://www.gamespot.com/articles/the-legend-of-zelda-movie-direct-trailer-and-all-the-big-reveals/"
 ---
-
-<!-- DRAFT — filled Dec 22, 2026 from Nintendo's official release/video plus Polygon, VGC, GameSpot and Hypebeast reporting, cross-checked. Vet approves before draft:false, merge, manual Vercel deploy, or any social post. Vet's reaction line still to add. -->
 
 Forty years of games, and on Tuesday morning Link finally moved in live action — in a real trailer.
 
@@ -50,7 +48,5 @@ And to be clear for anyone who tuned in hoping: there was no game news. Nintendo
 ## The VetTV read
 
 The tone is epic adventure, not dark fantasy and not a kids' film: real landscapes, a hero in green who still doesn't talk, and a Hyrule stitched from forty years of games instead of copied from one. For a series that started in 1986, that's the right bet — this looks like *Zelda*, not like an adaptation of a single cartridge.
-
-<!-- [VET'S REACTION — Vet's own line here before publishing.] -->
 
 *Sources: Nintendo's December 22, 2026 Direct and official release, with reporting from Polygon, VGC, GameSpot, and Hypebeast, checked Dec 22, 2026.*
