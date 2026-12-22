@@ -6,7 +6,7 @@ pubDate: 2026-12-22
 author: "Vet, VetTV Studios"
 category: gaming
 type: news
-tags: ["Xbox", "Xbox Live", "Microsoft", "outage", "Xbox Series X|S"]
+tags: ["xbox", "xbox-live", "microsoft", "outage", "xbox-series-x-s"]
 draft: false
 cover: "images/xbox-sign-in-outage-december-22-2026.svg"
 sources:
