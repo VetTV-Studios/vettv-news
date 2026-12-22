@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["OutRunners", "Sega", "arcade", "retro gaming", "decompilation", "Anbernic", "R36S"]
-draft: true
+draft: false
 sources:
   - title: "rvs-everyth.ing, Dec 22, 2026: OutRunners port 2.0.5 brings the VIDEO menu to every device and fixes CRT slowdown"
     url: "https://rvs-everyth.ing/stories/outrunners-port-2-0-5-brings-the-video-menu-to-every-device-and-fixes-crt-slowdo/"
