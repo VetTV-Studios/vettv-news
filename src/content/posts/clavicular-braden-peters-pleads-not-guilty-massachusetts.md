@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: news
 type: news
 tags: ["Clavicular", "Braden Peters", "Massachusetts", "court"]
-draft: true
+draft: false
 cover: "images/clavicular-court-case.svg"
 sources:
   - title: "Associated Press, Dec 21, 2026: ‘Looksmaxxing’ streamer known as Clavicular pleads not guilty to rape of 17-year-old"
@@ -44,4 +44,4 @@ That is the defense position. It has not been tested at trial.
 
 The case returns to court on February 2. No trial date was reported Monday.
 
-*Photo note: VetTV News has not published a courtroom photograph with this draft because the image supplied for reference did not include a verified photographer credit or license. The cover is a VetTV News text graphic.*
+*Photo note: VetTV News has not published a courtroom photograph with this article because the image supplied for reference did not include a verified photographer credit or license. The cover is a VetTV News text graphic.*
