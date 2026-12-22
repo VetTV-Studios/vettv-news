@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: handhelds
 type: news
 tags: ["Analogue Pocket", "Game Boy Advance", "openFPGA", "MiSTer", "retro gaming", "handhelds"]
-draft: true
+draft: false
 sources:
   - title: "Checkpoint Retro, Dec 20, 2026: Analogue Pocket GBA Core 2.0.0 Adds Cartridge Play"
     url: "https://checkpointretro.org/en/news/mincer-ray-gba-2-0-0-update"
