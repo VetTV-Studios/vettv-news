@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: sports
 type: news
 tags: ["WWE", "Bayley", "Davina Rose", "wrestling", "AEW", "Mercedes Mone"]
-draft: true
+draft: false
 cover: "images/bayley-davina-rose-trademark.svg"
 sources:
   - title: "Bleacher Report, Dec 22, 2026: Bayley Files Trademark on Former Ring Name Amid WWE Rumors on Star's Contract Status"
