@@ -6,7 +6,7 @@ import { sortPosts, url } from '../site';
 const posts = sortPosts((await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1')).filter(p => p.data.type === 'review'));
 ---
 <Base title="Reviews" description="Hands-on reviews and verdicts from VetTV News, across every section." active="reviews">
-  <header class="page-head"><p class="kicker">Verdicts desk</p><h1 class="page-h">Reviews</h1><p class="cat-desc">Hardware, games and software put through their paces, from every section.</p>
+  <header class="page-head"><p class="kicker">Verdicts desk</p><h1 class="page-h">Reviews</h1><p class="cat-desc">Hardware, games and software put through their paces, from every section. Scores, review copies, and disclosures follow our <a href={url('review-policy')}>Review Policy</a>.</p>
   <p class="muted stat">{posts.length} {posts.length === 1 ? 'review' : 'reviews'}</p></header>
   {posts.length ? <div class="latest-grid">{posts.map(p => <Card post={p} excerpt />)}</div> : <div class="empty-state"><p class="empty-kick">Nothing here yet</p><h2>Reviews are on the way</h2><p>No reviews published yet. Browse the latest coverage instead.</p><a class="empty-btn" href={url('news')}>Browse all news</a></div>}
 </Base>
