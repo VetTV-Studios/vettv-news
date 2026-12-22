@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: politics
 type: news
 tags: ["Donald Trump", "White House", "American Red Cross", "GSA", "Washington DC"]
-draft: true
+draft: false
 cover: "images/trump-red-cross-headquarters.svg"
 sources:
   - title: "Fox News, Dec 22, 2026: Trump library foundation agrees to buy Red Cross building, Trump says, eyeing White House expansion"
