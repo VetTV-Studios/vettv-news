@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: news
 type: news
 tags: ["Sony", "PS5", "PlayStation", "tariffs", "class action", "consumer"]
-draft: true
+draft: false
 cover: "images/ps5-tariff-refund-dismissed.svg"
 sources:
   - title: "Reuters, Dec 21, 2026: Sony defeats consumer lawsuit that sought share of Trump tariff refunds"

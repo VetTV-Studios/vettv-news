@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: news
 type: news
 tags: ["Twitch", "Stephen Gillett", "streaming", "AI", "creators"]
-draft: true
+draft: false
 cover: "images/twitch-ceo-ai-slop.svg"
 sources:
   - title: "Dexerto, Dec 21, 2026: New Twitch CEO says he doesn't want 'AI slop' taking over the platform"

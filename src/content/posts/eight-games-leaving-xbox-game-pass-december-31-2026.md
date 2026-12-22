@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: news
 type: news
 tags: ["Xbox Game Pass", "Xbox", "Square Enix", "Mana", "Final Fantasy", "Arkheron"]
-draft: true
+draft: false
 cover: "images/game-pass-leaving-dec-31.svg"
 sources:
   - title: "GameRant, Dec 20, 2026: Xbox Game Pass Is Losing 8 Games on December 31"

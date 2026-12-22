@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: news
 type: news
 tags: ["Divinity Original Sin 2", "Larian Studios", "PS5", "PS4", "Nintendo Switch 2", "co-op"]
-draft: true
+draft: false
 cover: "images/divinity-original-sin-2-cross-gen.svg"
 sources:
   - title: "Larian Studios, Dec 21, 2026: Divinity: Original Sin 2 cross-generation multiplayer announcement"
