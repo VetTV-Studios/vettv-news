@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Xbox", "Xbox Live", "Microsoft", "outage", "Xbox Series X|S"]
-draft: true
+draft: false
 cover: "images/xbox-outage-recap-december-22-2026-syncing-error.svg"
 sources:
   - title: "TrueAchievements, Dec 22, 2026: Xbox Support confirms Xbox Network outage is now fixed"

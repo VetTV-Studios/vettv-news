@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Hollow Knight: Silksong", "Team Cherry", "Steelslayer", "free DLC", "indie games"]
-draft: true
+draft: false
 cover: "images/hollow-knight-silksong-steelslayer-free-expansion-2027.svg"
 sources:
   - title: "Team Cherry, Dec 22, 2026: Silksong's Second Expansion! Music from the Undersea! And More!"

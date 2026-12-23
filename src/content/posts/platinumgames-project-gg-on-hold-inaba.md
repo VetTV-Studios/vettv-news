@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["PlatinumGames", "Project G.G.", "Hideki Kamiya", "Atsushi Inaba", "TMNT: The Last Ronin"]
-draft: true
+draft: false
 cover: "images/platinumgames-project-gg-on-hold-inaba.svg"
 sources:
   - title: "Gematsu, Dec 2026: PlatinumGames suspends development on Project G.G."
