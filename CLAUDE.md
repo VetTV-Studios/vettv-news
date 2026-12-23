@@ -81,6 +81,14 @@ See `PROMPTS/PUBLISH-FROM-LINK.md` for the complete link-to-post workflow. All t
 
 Thumbnails (`public/covers/thumbs/*.webp`) are generated automatically at build time — never commit them.
 
+## Memorial & Obituary Articles (Saved VetTV News Card Style)
+
+When writing obituary or memorial news articles:
+- **Always use a verified Public Domain or Creative Commons (`CC BY` / `CC BY-SA`) real portrait** (e.g., Wikimedia Commons, U.S. government/DoD archives). Never republish copyrighted wire photos (Getty, AP, Reuters, EPA) or third-party newspaper memorial cards with publisher watermarks.
+- **VetTV News Dark-Studio Memorial Card Style (Gemini Shared Style):**
+  `https://gemini.google.com/shared-style/c1b5bcac-f2d5-4d3a-abcb-71fe51d45b27.Hg8DdeU9IulsBb23WtT1BA`
+- Attach the real licensed portrait to that Gemini Shared Style to produce a matching `YYYY–YYYY` dark-studio tribute card with the subject's name, `VN VetTV NEWS` badge, and exact photographer/license credit, then save the optimized JPEG under `public/images/<slug>/` for inline and social use alongside the standard 1920x1080 `make-cover` header.
+
 ## House Style
 
 - Open with what happened, who said it, and when (CT time when available).

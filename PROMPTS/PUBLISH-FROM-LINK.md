@@ -68,3 +68,13 @@ npm run find-images -- --query "United States Supreme Court" --url "https://..."
 # Build a 1920x1080 VetTV News header cover from any real photo (pure Node.js, no Python needed):
 npm run make-cover -- --slug "my-story" --image "tmp/photos/candidate-1.jpg" --headline "Supreme Court Rules on Border Case" --category politics --credit "Photo: Wikimedia Commons (CC BY-SA 4.0)"
 ```
+
+---
+
+## Memorial & Obituary Card Workflow
+
+For celebrity, public-figure, or industry memorial articles, pair our standard 1920x1080 `make-cover` broadcast header with our saved **VetTV News dark-studio memorial portrait card** style:
+
+- **Saved Gemini Shared Style:** https://gemini.google.com/shared-style/c1b5bcac-f2d5-4d3a-abcb-71fe51d45b27.Hg8DdeU9IulsBb23WtT1BA
+- **Source Photo Rule:** Always upload a verified **Public Domain** or **Creative Commons (`CC BY` / `CC BY-SA`)** real photograph (Wikimedia Commons, official U.S. federal/military archives) as the base portrait — never copyrighted wire photos (Getty, AP, Reuters, EPA) or watermarked newspaper cards.
+- **Card Details:** Include `YYYY–YYYY`, the person's full name, the exact underlying photo credit/license line, and the minimal `VN VetTV NEWS` mark. Optimize the finished card into `public/images/<slug>/` for inline article placement and social sharing.
