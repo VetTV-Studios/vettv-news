@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: entertainment
 type: news
 tags: ["Richard Portnow", "The Sopranos", "obituary", "Trumbo", "television"]
-draft: true
+draft: false
 cover: "images/richard-portnow-dies-79.svg"
 sources:
   - title: "USA TODAY, Dec 22, 2026: Richard Portnow's cause of death released as 'The Sopranos' actor dies at 79"
