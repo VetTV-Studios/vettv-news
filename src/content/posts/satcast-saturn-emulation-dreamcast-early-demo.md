@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Sega Saturn", "Dreamcast", "emulation", "retro gaming", "homebrew"]
-draft: true
+draft: false
 sources:
   - title: "Checkpoint Retro, Dec 20, 2026: SatCast brings early Saturn emulation to Dreamcast"
     url: "https://checkpointretro.org/en/news/satcast-saturn-emulator-dreamcast"
