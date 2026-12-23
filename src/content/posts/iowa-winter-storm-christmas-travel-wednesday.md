@@ -1,7 +1,7 @@
 ---
 title: "Iowa's Christmas Storm Has One Bad Day, and It's Wednesday"
-description: "Rain Tuesday turns to snow Tuesday night into Wednesday across Iowa, with Winter Storm Watches up for portions of the state, gusty wind, and a heavy snow band forecasters still can't pin down. Here's what we know, what we don't, and when it clears."
-summary: "Rain Tuesday turns to snow Tuesday night into Wednesday across Iowa, with Winter Storm Watches up for portions of the state, gusty wind, and a heavy snow band forecasters still can't pin down."
+description: "Tama County has been upgraded to a Winter Storm Warning for midnight Wednesday to 6 a.m. Thursday CST, with 2 to 5 inches of snow, a light ice glaze, and gusts to 35 mph. Rain Tuesday turns to snow Tuesday night into Wednesday across Iowa."
+summary: "Tama County is now under a Winter Storm Warning from midnight Wednesday to 6 a.m. Thursday CST: 2 to 5 inches of snow, a light ice glaze, gusts to 35 mph, and travel that could be very difficult."
 pubDate: 2026-12-21
 author: "Vet, VetTV Studios"
 category: news
@@ -9,7 +9,7 @@ type: news
 tags: ["Iowa", "weather", "winter storm", "Christmas travel", "Tama"]
 draft: false
 cover: "images/tama-winter-weather-advisory-header-2026-12-21.svg"
-updatedNotice: "Updated Monday, December 21, 2026, about 12:44 p.m. CST: The National Weather Service in Des Moines has issued a Winter Weather Advisory for Tama and portions of central, northeast, and south central Iowa, in effect 6 a.m. Wednesday to 6 a.m. Thursday CST."
+updatedNotice: "Updated Tuesday, December 22, 2026, about 6 p.m. CST: The National Weather Service in Des Moines has upgraded Tama and Black Hawk counties to a Winter Storm Warning, in effect midnight Wednesday to 6 a.m. Thursday CST, with 2 to 5 inches of snow expected."
 sources:
   - title: "IowaWeather.com, Dec 21, 2026: Iowa Winter Storm Could Disrupt Christmas Travel"
     url: "https://iowaweather.com/iowa-winter-storm-could-disrupt-christmas-travel-tuesday-night-and-wednesday/"
@@ -17,29 +17,29 @@ sources:
     url: "https://www.desmoinesregister.com/story/weather/iowa/2026/12/21/iowa-winter-storm-watch-nws-forecast-511-christmas-travel/93331600007/"
   - title: "National Weather Service Des Moines, Area Forecast Discussion"
     url: "https://forecast.weather.gov/product.php?site=CRH&product=AFD&issuedby=DMX"
-  - title: "National Weather Service Des Moines, Winter Weather Advisory for Tama, Dec 21, 2026"
-    url: "https://www.weather.gov/dmx/"
+  - title: "National Weather Service Des Moines, Winter Storm Warning for Tama, issued Dec 22, 2026"
+    url: "https://forecast.weather.gov/showsigwx.php?warnzone=IAZ050&warncounty=IAC171&firewxzone=IAZ050&local_place1=Tama%20IA&product1=Winter+Storm+Warning&lat=41.9576&lon=-92.5744"
   - title: "Iowa 511 travel conditions"
     url: "https://www.511ia.org"
 ---
 
-## Update — Winter Weather Advisory for Tama, Wednesday to Thursday
+## Update — Tama upgraded to Winter Storm Warning, midnight Wednesday to Thursday morning
 
-*Updated Monday, December 21, 2026, about 12:44 p.m. CST.*
+*Updated Tuesday, December 22, 2026, about 6 p.m. CST. The warning below was issued at 2:25 p.m. CST Tuesday.*
 
-The National Weather Service in Des Moines has issued a **Winter Weather Advisory in effect from 6 a.m. Wednesday, December 23, to 6 a.m. CST Thursday, December 24**, for Tama and portions of central, northeast, and south central Iowa.
+The National Weather Service in Des Moines has **upgraded Tama and Black Hawk counties from a Winter Weather Advisory to a Winter Storm Warning, in effect from midnight Wednesday, December 23, to 6 a.m. CST Thursday, December 24**. That replaces the advisory that was set to run 6 a.m. Wednesday to 6 a.m. Thursday, so the Tama alert now starts six hours earlier.
 
-**What:** Mixed precipitation expected. Total snow accumulations up to two inches, with ice accumulations around a light glaze. Winds gusting as high as 35 mph.
+**What:** Snow with a light glaze of ice. Total snow accumulations between **2 and 5 inches** — up from up to two inches under the advisory — with ice accumulations around a light glaze. Winds gusting as high as 35 mph.
 
-**Impacts:** Plan on slippery road conditions. The National Weather Service says the hazardous conditions will impact the Wednesday morning and evening commutes.
+**Impacts:** Travel could be very difficult. The National Weather Service says the hazardous conditions will impact the Wednesday morning and evening commutes.
 
-**What to do:** Slow down and use caution while traveling. For the latest travel conditions, check the Iowa 511 app, [511ia.org](https://www.511ia.org), or dial 511.
+**What to do:** If you must travel, keep an extra flashlight, food, and water in your vehicle in case of an emergency. For the latest travel conditions, check the Iowa 511 app, [511ia.org](https://www.511ia.org), or dial 511.
 
-![AI-generated illustration of the Winter Weather Advisory area around Tama, Iowa](/images/tama-winter-weather-advisory-map-2026-12-21.svg)
+![AI-generated illustration of the earlier Winter Weather Advisory area around Tama, Iowa](/images/tama-winter-weather-advisory-map-2026-12-21.svg)
 
-*AI-generated illustration based on the National Weather Service advisory — not an official NWS map, and county shading may not match the official alert area exactly. For the official map and latest conditions, check [weather.gov](https://www.weather.gov/dmx/) and [511ia.org](https://www.511ia.org). The header image is likewise an AI-generated illustration.*
+*AI-generated illustration based on the December 21 National Weather Service advisory — not an official NWS map, and its shading does not show the current Winter Storm Warning area. For the official map and latest conditions, check [weather.gov](https://www.weather.gov/dmx/) and [511ia.org](https://www.511ia.org). The header image is likewise an AI-generated illustration.*
 
-That advisory is the Tama-specific piece of the larger storm below. Totals and alert areas can still change as the rain-to-snow line sharpens, so check the latest National Weather Service update before Wednesday travel.
+That warning is the Tama-specific piece of the larger storm below. Totals and alert areas can still change as the rain-to-snow line sharpens, so check the latest National Weather Service update before Wednesday travel.
 
 If your Christmas plans involve an Iowa highway, the calendar just got a vote. Tuesday is wet, Thursday is cold, and Wednesday — December 23 — is the day forecasters keep circling.
 
@@ -67,4 +67,4 @@ After it passes, much colder air settles in. Christmas Eve highs generally run i
 
 White Christmas? That depends entirely on where the band sets up. Safe Christmas is the part we control.
 
-*Forecasts change. This piece reflects guidance available Monday, December 21. Check the National Weather Service and Iowa 511 for the latest before traveling.*
+*Forecasts change. The update at the top reflects the National Weather Service warning issued Tuesday, December 22; the storm overview below reflects guidance available Monday, December 21. Check the National Weather Service and Iowa 511 for the latest before traveling.*
