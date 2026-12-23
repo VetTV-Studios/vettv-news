@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Star Wars", "Knights of the Old Republic", "KOTOR", "Saber Interactive", "Xbox Game Pass", "PS5", "Switch 2", "PC gaming"]
-draft: true
+draft: false
 cover: "images/kotor-remake-no-game-pass-day-one.svg"
 sources:
   - title: "GamerPapers, Dec 23, 2026: KOTOR Remake won't launch on Game Pass day one"

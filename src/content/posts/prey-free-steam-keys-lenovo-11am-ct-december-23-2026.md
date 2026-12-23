@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Prey", "Steam", "free games", "Lenovo Legion", "Epic Games Store", "deals", "PC gaming"]
-draft: true
+draft: false
 cover: "images/prey-free-steam-keys-lenovo-december-23-2026.svg"
 price: 0
 listPrice: 30
