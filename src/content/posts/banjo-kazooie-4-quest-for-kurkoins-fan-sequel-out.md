@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Banjo-Kazooie", "Nintendo 64", "ROM hack", "retro gaming", "Rare"]
-draft: true
+draft: false
 sources:
   - title: "Time Extension, Dec 8, 2026: This upcoming ROM hack is essentially a fan-made sequel to Banjo-Kazooie and Banjo-Tooie"
     url: "https://www.timeextension.com/news/2026/12/this-upcoming-rom-hack-is-essentially-a-fan-made-sequel-to-banjo-kazooie-and-banjo-tooie"
