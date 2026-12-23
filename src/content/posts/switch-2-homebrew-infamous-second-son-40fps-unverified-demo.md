@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Nintendo Switch 2", "homebrew", "Infamous Second Son", "shadPS4", "OunceVK", "emulation"]
-draft: true
+draft: false
 cover: "images/switch-2-homebrew-infamous-second-son-40fps-unverified-demo.svg"
 sources:
   - title: "TweakTown, Dec 23, 2026: Switch 2 homebrew developer gets PS4 exclusive Infamous Second Son running at up to 40 FPS"

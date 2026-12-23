@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["YouTube", "YouTube Collaborations", "creators", "YouTube Studio", "Shorts"]
-draft: true
+draft: false
 cover: "images/youtube-collaborations-videos-shorts-live-tabs-default-january-2027.svg"
 sources:
   - title: "YouTube Help: Manage Collaborations (support page updated with January 2027 default)"
