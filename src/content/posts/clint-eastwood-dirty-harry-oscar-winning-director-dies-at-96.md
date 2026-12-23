@@ -16,6 +16,8 @@ cover: "covers/clint-eastwood-dirty-harry-oscar-winning-director-dies-at-96.png"
 sources:
   - title: "Variety (Dec. 22, 2026): Clint Eastwood, 'Dirty Harry' Star and Oscar-Winning Director, Dies at 96"
     url: "https://variety.com/2026/film/news/clint-eastwood-dead-dirty-harry-oscar-winning-director-1236983344/"
+  - title: "Wikimedia Commons (Public Domain): Clint Eastwood — U.S. DoD Portrait by Erin A. Kirk-Cuomo (Nov. 2011)"
+    url: "https://commons.wikimedia.org/wiki/File:Clint_Eastwood_J._Edgar_Premier,_November_2011_(cropped).jpg"
   - title: "Wikimedia Commons (Public Domain): Clint Eastwood at the 2014 Ninth Circuit Judicial Conference"
     url: "https://commons.wikimedia.org/wiki/File:Clint_Eastwood_at_2014_Ninth_Circuit_Judicial_Conference.jpg"
   - title: "Wikimedia Commons (Public Domain): Clint Eastwood — 1960s Western Publicity Portrait"
@@ -29,6 +31,9 @@ sources:
 A family spokesperson confirmed Eastwood's passing to *The New York Times*, according to *[Variety](https://variety.com/2026/film/news/clint-eastwood-dead-dirty-harry-oscar-winning-director-1236983344/)*.
 
 Across a career spanning more than seven decades, Eastwood occupied a rare tier in film history: one of the very few global box-office superstars to win Academy Awards for directing, and the most prominent major-studio filmmaker to continue directing theatrical features well into his 90s.
+
+![VetTV News 1930–2026 memorial portrait card of Clint Eastwood](/images/clint-eastwood-1930-2026/clint-eastwood-1930-2026-vettv-memorial.jpg)
+*Clint Eastwood (1930–2026). VetTV News memorial portrait card based on an official U.S. Department of Defense photograph by Erin A. Kirk-Cuomo via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clint_Eastwood_J._Edgar_Premier,_November_2011_(cropped).jpg) (Public Domain).*
 
 ---
 
