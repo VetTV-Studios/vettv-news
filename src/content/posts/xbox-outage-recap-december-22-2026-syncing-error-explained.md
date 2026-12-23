@@ -6,7 +6,7 @@ pubDate: 2026-12-23
 author: "Vet, VetTV Studios"
 category: gaming
 type: news
-tags: ["Xbox", "Xbox Live", "Microsoft", "outage", "Xbox Series X|S"]
+tags: ["Xbox", "Xbox Live", "Microsoft", "outage", "xbox-series-x-s"]
 draft: false
 cover: "images/xbox-outage-recap-december-22-2026-syncing-error.svg"
 sources:

@@ -6,7 +6,7 @@ pubDate: 2026-12-23
 author: "Vet, VetTV Studios"
 category: gaming
 type: news
-tags: ["Hollow Knight: Silksong", "Team Cherry", "Steelslayer", "free DLC", "indie games"]
+tags: ["hollow-knight-silksong", "Team Cherry", "Steelslayer", "free DLC", "indie games"]
 draft: false
 cover: "images/hollow-knight-silksong-steelslayer-free-expansion-2027.svg"
 sources:

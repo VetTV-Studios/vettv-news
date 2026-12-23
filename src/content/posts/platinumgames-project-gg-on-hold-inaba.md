@@ -6,7 +6,7 @@ pubDate: 2026-12-23
 author: "Vet, VetTV Studios"
 category: gaming
 type: news
-tags: ["PlatinumGames", "Project G.G.", "Hideki Kamiya", "Atsushi Inaba", "TMNT: The Last Ronin"]
+tags: ["PlatinumGames", "Project G.G.", "Hideki Kamiya", "Atsushi Inaba", "tmnt-the-last-ronin"]
 draft: false
 cover: "images/platinumgames-project-gg-on-hold-inaba.svg"
 sources:
