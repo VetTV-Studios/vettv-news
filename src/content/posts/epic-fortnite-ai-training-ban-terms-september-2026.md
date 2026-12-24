@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Epic Games", "Fortnite", "AI", "UEFN", "creators"]
-draft: true
+draft: false
 cover: "images/epic-fortnite-ai-training-ban-terms-september-2026.svg"
 sources:
   - title: "80 Level, Dec 22, 2026: Epic Updates Its Terms to Ban Generative AI Training on Its Products"
