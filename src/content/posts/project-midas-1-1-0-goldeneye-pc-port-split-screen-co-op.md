@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["GoldenEye 007", "Nintendo 64", "PC port", "retro gaming", "co-op"]
-draft: true
+draft: false
 sources:
   - title: "rvs-everyth.ing, Dec 24, 2026: Project Midas 1.1.0 adds co-op, new multiplayer modes and a 64-bit SDL3 build to GoldenEye PC port"
     url: "https://rvs-everyth.ing/stories/project-midas-1-1-0-adds-co-op-new-multiplayer-modes-and-a-64-bit-sdl3-build-to-/"
