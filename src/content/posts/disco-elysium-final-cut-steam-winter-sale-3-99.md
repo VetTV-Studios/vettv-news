@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: deals
 type: deal
 tags: ["Steam Winter Sale", "Disco Elysium", "RPG", "PC gaming", "deals"]
-draft: true
+draft: false
 cover: "images/disco-elysium-final-cut-steam-winter-sale-3-99.svg"
 price: 3.99
 listPrice: 39.99
