@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Fortnite", "FTC", "Epic Games", "refunds", "consumer protection"]
-draft: true
+draft: false
 cover: "images/fortnite-ftc-refunds-round-3-48-million-paypal-deadline.svg"
 sources:
   - title: "Federal Trade Commission: Fortnite Refunds (December 2026)"
