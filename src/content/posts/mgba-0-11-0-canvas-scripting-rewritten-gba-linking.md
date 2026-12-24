@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["mGBA", "Game Boy Advance", "emulation", "retro gaming"]
-draft: true
+draft: false
 sources:
   - title: "mGBA, Dec 23, 2026: mGBA 0.11.0 release notes"
     url: "https://mgba.io/2026/12/23/mgba-0.11.0/"
