@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: linux-steamos
 type: news
 tags: ["Proton", "Steam Deck", "Linux gaming", "Helldivers 2", "ARC Raiders"]
-draft: true
+draft: false
 cover: "images/proton-experimental-december-22-helldivers-2-arc-raiders-gray-zone-fixes.svg"
 sources:
   - title: "ValveSoftware/Proton Wiki Changelog: Available in Proton Experimental (as of 2026-12-22)"
