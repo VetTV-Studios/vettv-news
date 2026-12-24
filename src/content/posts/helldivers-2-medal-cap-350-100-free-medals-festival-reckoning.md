@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Helldivers 2", "Arrowhead", "live service", "PS5", "PC gaming"]
-draft: true
+draft: false
 cover: "images/helldivers-2-medal-cap-350-100-free-medals-festival-reckoning.svg"
 sources:
   - title: "Arrowhead Game Studios via Steam News, Dec 22, 2026: Season's Greetings for 2026 and Beyond!"
