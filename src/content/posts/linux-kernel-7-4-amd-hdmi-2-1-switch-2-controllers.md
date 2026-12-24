@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: linux-steamos
 type: news
 tags: ["Linux kernel", "AMD", "HDMI 2.1", "Switch 2", "living room PC"]
-draft: true
+draft: false
 cover: "images/linux-kernel-7-4-amd-hdmi-2-1-switch-2-controllers.svg"
 sources:
   - title: "GamingOnLinux, Dec 21, 2026: Linux kernel 7.4 is out now with AMD HDMI 2.1 enabled by default"
