@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: deals
 type: deal
 tags: ["Steam Winter Sale", "RPG", "PC gaming", "deals", "Persona 5 Royal", "Mass Effect"]
-draft: true
+draft: false
 cover: "images/steam-winter-sale-rpgs-under-20-through-january-4.svg"
 dealEndsAt: 2027-01-04T12:00:00-06:00
 sources:

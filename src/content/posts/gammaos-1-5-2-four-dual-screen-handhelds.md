@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["GammaOS", "Retroid", "Anbernic", "TrimUI", "handhelds", "emulation"]
-draft: true
+draft: false
 cover: "images/gammaos-1-5-2-four-dual-screen-handhelds.svg"
 sources:
   - title: "Checkpoint Retro, Dec 24, 2026: GammaOS 1.5.2 Supports Four New Handhelds"

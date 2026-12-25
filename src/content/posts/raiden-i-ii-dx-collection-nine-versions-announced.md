@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Raiden", "MOSS", "arcade", "retro gaming", "shoot em up"]
-draft: true
+draft: false
 cover: "images/raiden-i-ii-dx-collection-nine-versions-announced.svg"
 sources:
   - title: "Gematsu, Dec 24, 2026: Raiden I•II•DX Collection announced"
