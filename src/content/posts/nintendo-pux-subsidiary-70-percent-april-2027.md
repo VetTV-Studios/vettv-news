@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Nintendo", "PUX", "Switch 2", "game development", "Japan"]
-draft: true
+draft: false
 cover: "images/nintendo-pux-subsidiary-70-percent-april-2027.svg"
 sources:
   - title: "Nintendo, Dec 24, 2026: Conversion of Equity-Method Affiliate PUX Corporation into a Consolidated Subsidiary"

@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: linux-steamos
 type: news
 tags: ["Mesa", "Linux gaming", "AMD", "RADV", "Intel", "Steam Deck"]
-draft: true
+draft: false
 cover: "images/mesa-26-3-3-radv-anti-lag-fps-drop-fix.svg"
 sources:
   - title: "Igor's Lab, Dec 24, 2026: Mesa 26.3.3 fixes graphics glitches and FPS drops"
