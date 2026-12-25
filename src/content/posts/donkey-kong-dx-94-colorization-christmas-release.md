@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Donkey Kong", "Game Boy Color", "ROM hack", "retro gaming"]
-draft: true
+draft: false
 sources:
   - title: "GBAtemp, Dec 24, 2026: Long awaited Donkey Kong 94 colorization by Marc Robledo is finally here"
     url: "https://gbatemp.net/news/long-awaited-donkey-kong-94-colorization-by-marc-robledo-is-finally-here.687946/"
