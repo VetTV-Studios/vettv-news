@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: deals
 type: deal
 tags: ["Epic Games Store", "Sea of Stars", "free games", "RPG", "PC gaming"]
-draft: false
+draft: true
 cover: "images/sea-of-stars-sunset-edition-free-epic-december-25.svg"
 price: 0
 dealEndsAt: 2026-12-25T10:00:00-06:00
