@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Mario Party", "Nintendo 64", "retro gaming", "recompilation", "PC"]
-draft: true
+draft: false
 sources:
   - title: "n64hub: Mario Party Trinity: Recompiled project page"
     url: "https://github.com/n64hub/mario-party-trinity-recomp"
