@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Nintendo', 'Switch 2', 'Famitsu', 'Rhythm Heaven Groove', 'Japan sales']
-draft: true
+draft: false
 cover: "images/switch-2-japan-sales-rhythm-heaven-groove-famitsu-december-14-20.svg"
 sources:
   - title: "Gematsu: Famitsu Sales 12/14/26 - 12/20/26"

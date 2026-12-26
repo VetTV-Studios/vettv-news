@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['LEGO The Incredibles', 'delisted', 'TT Games', 'digital ownership']
-draft: true
+draft: false
 cover: "images/lego-the-incredibles-delisted-digital-stores.svg"
 sources:
   - title: "Mad Bricks, Dec 24, 2026: LEGO The Incredibles delisted"

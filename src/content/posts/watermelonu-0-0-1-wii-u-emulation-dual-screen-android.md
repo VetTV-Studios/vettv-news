@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['WatermelonU', 'Wii U', 'Cemu', 'emulation', 'handhelds']
-draft: true
+draft: false
 cover: "images/watermelonu-0-0-1-wii-u-emulation-dual-screen-android.svg"
 sources:
   - title: "Retro Handhelds, Dec 24, 2026: WatermelonU"

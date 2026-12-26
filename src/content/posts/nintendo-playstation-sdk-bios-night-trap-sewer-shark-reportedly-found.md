@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Nintendo PlayStation', 'preservation', 'Night Trap', 'Sewer Shark', 'retro gaming']
-draft: true
+draft: false
 cover: "images/nintendo-playstation-sdk-bios-night-trap-sewer-shark-reportedly-found.svg"
 sources:
   - title: "TechSpot, Dec 24, 2026: Nintendo PlayStation material found"

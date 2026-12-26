@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['ModRetro', 'Chromatic', 'Game Boy Advance', 'FPGA', 'retro hardware']
-draft: true
+draft: false
 cover: "images/modretro-chromatic-beta-save-states-rewind-gba-2027.svg"
 sources:
   - title: "Yestermade, Dec 23, 2026: ModRetro Chromatic beta"
