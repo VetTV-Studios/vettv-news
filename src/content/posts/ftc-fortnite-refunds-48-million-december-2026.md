@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Fortnite', 'FTC', 'Epic Games', 'refunds']
-draft: true
+draft: false
 cover: "images/ftc-fortnite-refunds-48-million-december-2026.svg"
 sources:
   - title: "Dexerto: Fortnite players receive another $48 million in refunds from Epic Games settlement"

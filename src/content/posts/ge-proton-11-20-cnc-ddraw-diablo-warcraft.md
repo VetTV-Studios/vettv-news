@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['GE-Proton', 'Linux', 'Steam Deck', 'retro gaming']
-draft: true
+draft: false
 cover: "images/ge-proton-11-20-cnc-ddraw-diablo-warcraft.svg"
 sources:
   - title: "Steam Deck HQ: GE-Proton 11-20 releases with updates and fixes"

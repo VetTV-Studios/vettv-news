@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Power Rangers', 'fighting games', 'preservation']
-draft: true
+draft: false
 cover: "images/power-rangers-battle-for-the-grid-online-ends-december-31.svg"
 sources:
   - title: "Nintendo Life: Power Rangers: Battle for the Grid developer nWay shuts down"

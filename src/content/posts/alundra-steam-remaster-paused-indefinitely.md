@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Alundra', 'PlayStation', 'retro gaming', 'preservation']
-draft: true
+draft: false
 cover: "images/alundra-steam-remaster-paused-indefinitely.svg"
 sources:
   - title: "Time Extension: Alundra slop remaster developer delays the game indefinitely"

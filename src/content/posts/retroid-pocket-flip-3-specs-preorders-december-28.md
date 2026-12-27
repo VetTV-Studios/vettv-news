@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Retroid', 'handhelds', 'retro gaming', 'Android']
-draft: true
+draft: false
 cover: "images/retroid-pocket-flip-3-specs-preorders-december-28.svg"
 sources:
   - title: "HandheldQuest: Retroid Pocket Flip 3 preorders open December 28 from $279"

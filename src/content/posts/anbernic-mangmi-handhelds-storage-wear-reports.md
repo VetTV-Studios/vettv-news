@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Anbernic', 'Mangmi', 'handhelds', 'retro gaming']
-draft: true
+draft: false
 cover: "images/anbernic-mangmi-handhelds-storage-wear-reports.svg"
 sources:
   - title: "HandheldQuest: Owners report up to 60% storage wear on new Anbernic and Mangmi handhelds"

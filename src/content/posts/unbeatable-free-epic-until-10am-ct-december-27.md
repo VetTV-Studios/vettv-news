@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['UNBEATABLE', 'Epic Games', 'deals', 'free games']
-draft: true
+draft: false
 cover: "images/unbeatable-free-epic-until-10am-ct-december-27.svg"
 sources:
   - title: "FreeGG: Free games to keep right now (updated Dec. 27, 2026, 6:59 AM CT)"
