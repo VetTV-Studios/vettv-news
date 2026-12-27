@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["Diddy Kong Racing", "Nintendo 64", "Nintendo DS", "retro gaming", "decompilation"]
-draft: true
+draft: false
 sources:
   - title: "jeff-strutb/diddykongracing: Diddy Kong Racing Builder releases (GitHub)"
     url: "https://github.com/jeff-strutb/diddykongracing/releases"
