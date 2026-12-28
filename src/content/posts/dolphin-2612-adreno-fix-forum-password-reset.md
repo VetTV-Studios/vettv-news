@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Dolphin', 'emulation', 'handhelds', 'Android']
-draft: true
+draft: false
 cover: "images/dolphin-2612-adreno-fix-forum-password-reset.svg"
 sources:
   - title: "HandheldQuest"

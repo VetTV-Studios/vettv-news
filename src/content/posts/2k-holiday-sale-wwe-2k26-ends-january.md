@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['deals', '2K', 'WWE', 'Xbox']
-draft: true
+draft: false
 cover: "images/2k-holiday-sale-wwe-2k26-ends-january.svg"
 sources:
   - title: "TechnoBaboy"

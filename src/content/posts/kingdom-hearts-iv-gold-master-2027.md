@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Kingdom Hearts', 'JRPG', 'Square Enix']
-draft: true
+draft: false
 cover: "images/kingdom-hearts-iv-gold-master-2027.svg"
 sources:
   - title: "Field of Gamers"

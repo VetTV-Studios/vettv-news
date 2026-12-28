@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Atlus', 'Shin Megami Tensei', 'JRPG', 'retro gaming']
-draft: true
+draft: false
 cover: "images/shin-megami-tensei-35th-anniversary-2027.svg"
 sources:
   - title: "Nintendo Life"

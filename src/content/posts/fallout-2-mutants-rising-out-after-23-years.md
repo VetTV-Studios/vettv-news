@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Fallout', 'retro gaming', 'mods', 'PC']
-draft: true
+draft: false
 cover: "images/fallout-2-mutants-rising-out-after-23-years.svg"
 sources:
   - title: "TweakTown"

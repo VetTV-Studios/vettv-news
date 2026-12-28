@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Sonic', 'Sega', 'racing']
-draft: true
+draft: false
 cover: "images/sonic-racing-crossworlds-secret-ninth-racer.svg"
 sources:
   - title: "Nintendo Life"

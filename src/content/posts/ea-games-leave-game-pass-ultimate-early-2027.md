@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Xbox', 'Game Pass', 'EA', 'sports']
-draft: true
+draft: false
 cover: "images/ea-games-leave-game-pass-ultimate-early-2027.svg"
 sources:
   - title: "Pure Xbox"
