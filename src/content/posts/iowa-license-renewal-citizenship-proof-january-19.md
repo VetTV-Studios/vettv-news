@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: news
 type: news
 tags: ["Iowa", "Iowa DOT", "driver's license", "Tama"]
-draft: true
+draft: false
 sources:
   - title: "Iowa Decides: New Iowa laws in 2027 — what takes effect, and when"
     url: "https://www.iowadecides.com/articles/new-iowa-laws-2027/"
