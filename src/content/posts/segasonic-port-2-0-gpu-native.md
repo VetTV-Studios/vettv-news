@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["SegaSonic", "Sonic", "Sega", "retro gaming", "decompilation", "arcade"]
-draft: true
+draft: false
 sources:
   - title: "rvs-everyth.ing, Dec 28, 2026: SegaSonic The Hedgehog port 2.0 drops its System 32 hardware model and draws on the GPU"
     url: "https://rvs-everyth.ing/stories/segasonic-the-hedgehog-port-2-0-drops-its-system-32-hardware-model-and-draws-on-/"
