@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ["retrocast", "Nintendo 64", "static recompilation", "retro gaming", "emulation"]
-draft: true
+draft: false
 sources:
   - title: "rvs-everyth.ing: retrocast v1.1.0 adds Nintendo 64 and a browser build"
     url: "https://rvs-everyth.ing/stories/retrocast-v1-1-0-adds-nintendo-64-to-its-systems-and-a-browser-build/"
