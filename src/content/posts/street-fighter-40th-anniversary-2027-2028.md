@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Street Fighter', 'Capcom', 'retro gaming', 'fighting games']
-draft: true
+draft: false
 cover: "images/street-fighter-40th-anniversary-2027-2028.svg"
 sources:
   - title: "Nintendo Life"

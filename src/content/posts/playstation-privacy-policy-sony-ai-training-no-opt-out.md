@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['PlayStation', 'Sony', 'privacy', 'AI']
-draft: true
+draft: false
 cover: "images/playstation-privacy-policy-sony-ai-training-no-opt-out.svg"
 sources:
   - title: "Notebookcheck"

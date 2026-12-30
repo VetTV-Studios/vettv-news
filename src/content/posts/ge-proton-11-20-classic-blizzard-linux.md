@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: tech
 type: news
 tags: ['Linux', 'GE-Proton', 'Diablo', 'Warcraft', 'Steam Deck']
-draft: true
+draft: false
 cover: "images/ge-proton-11-20-classic-blizzard-linux.svg"
 sources:
   - title: "GamingOnLinux"

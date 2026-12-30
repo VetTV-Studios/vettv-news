@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Epic Games Store', 'free games', 'PC', 'deals']
-draft: true
+draft: false
 price: 0
 listPrice: 24.99
 dealEndsAt: 2026-12-30T16:00:00Z

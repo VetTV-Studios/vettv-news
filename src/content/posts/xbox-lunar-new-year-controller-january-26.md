@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Xbox', 'controller', 'hardware']
-draft: true
+draft: false
 cover: "images/xbox-lunar-new-year-controller-january-26.svg"
 sources:
   - title: "Xbox Wire"

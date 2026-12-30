@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: gaming
 type: news
 tags: ['Twitch', 'TotalBiscuit', 'creator industry']
-draft: true
+draft: false
 cover: "images/totalbiscuit-widow-twitch-lul-redesign.svg"
 sources:
   - title: "Dexerto"

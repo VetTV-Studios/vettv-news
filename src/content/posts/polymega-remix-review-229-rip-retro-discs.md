@@ -7,7 +7,7 @@ author: "Vet, VetTV Studios"
 category: retro
 type: news
 tags: ['Polymega', 'retro gaming', 'emulation', 'preservation']
-draft: true
+draft: false
 cover: "images/polymega-remix-review-229-rip-retro-discs.svg"
 sources:
   - title: "Engadget"
