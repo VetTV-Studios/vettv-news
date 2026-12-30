@@ -4,7 +4,7 @@ description: "Engadget scored it 8.5/10: no HDMI, no storage — it installs you
 summary: "Preservation's legal middle ground, module costs included."
 pubDate: 2026-12-30
 author: "Vet, VetTV Studios"
-category: retro
+category: gaming
 type: news
 tags: ['Polymega', 'retro gaming', 'emulation', 'preservation']
 draft: false
