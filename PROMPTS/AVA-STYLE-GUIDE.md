@@ -118,7 +118,29 @@ npm run ava:compose -- `
   --out "tmp\ava2_style_proof.mp4"
 ```
 
-### Local RTX 3050 LivePortrait Face-Lock Workflow (Recommended — Exact `ava 1.mp4` Face & Natural Head Motion)
+### Hybrid Google Flow + Local RTX 3050 Face-Lock Workflow (Best Overall — Full-Body Motion + Live CRT + Exact `ava 1.mp4` Face)
+For the highest-realism VetTV News shorts — **real shoulders, hand gestures, closer curvy framing, live animated retro gameplay on the CRT monitor, AND Ava's exact `ava 1.mp4` face** (zero cloud prominent-person blocks):
+
+1. In **Google Flow**, generate a **Flow-native** closer chest-up portrait (`Nano Banana 3`, `9:16`, `0` credits) and animate it (`Deep thinking` + `Omni 1.2 Flash`, `9:16`, `x1`) requesting natural full-body movement and live 16-bit retro gameplay on the CRT monitor. Download the raw `.mp4`.
+2. Lock `ava 1.mp4`'s exact face locally onto every frame using `facelock_ava.py` (`InsightFace buffalo_l` + `inswapper_128.onnx` + `GFPGANv1.4` on RTX 3050 CUDA):
+   ```powershell
+   $vpy = "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\LivePortrait\.venv\Scripts\python.exe"
+   & $vpy "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\facelock_ava.py" `
+     --source "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\refs\ava_master_9x16_clean.png" `
+     --video "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_flow_v2_raw.mp4" `
+     --out "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_hybrid_facelocked_raw.mp4" `
+     --gfpgan-weight 0.65
+   ```
+3. Burn in the canonical VetTV disclosure header and silence-synced `.srt` captions via `npm run ava:compose`:
+   ```powershell
+   Set-Location "C:\Users\vettv\.gemini\antigravity\scratch\cloudflare-migration\vettv-news"
+   npm run ava:compose -- `
+     --video "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_hybrid_facelocked_raw.mp4" `
+     --srt "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\subtitles\ava2_hybrid.srt" `
+     --out "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\renders\ava2_hybrid_final.mp4"
+   ```
+
+### Local RTX 3050 LivePortrait Face-Lock Workflow (0 Flow Credits Backup)
 When you want **100% exact `ava 1.mp4` facial identity and established proportions** (bypassing Google Flow's false-positive prominent-person filter), drive `ava_master_9x16_clean.png` locally with `render_natural_ava.py` inside `KwaiVGI/LivePortrait` (`C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\LivePortrait`). It **locks head scale constant** (0% ballooning), **removes crooked baseline tilt**, **smooths pitch/yaw/roll** with Savitzky-Golay filtering, and uses a wider `scale=2.65` crop so her messy blonde bun and neck move cohesively with her face:
 
 ```powershell
