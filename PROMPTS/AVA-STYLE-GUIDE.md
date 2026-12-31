@@ -122,22 +122,24 @@ npm run ava:compose -- `
 For the highest-realism VetTV News shorts — **real shoulders, hand gestures, closer curvy framing, live animated retro gameplay on the CRT monitor, AND Ava's exact `ava 1.mp4` face** (zero cloud prominent-person blocks):
 
 1. In **Google Flow**, generate a **Flow-native** closer chest-up portrait (`Nano Banana 3`, `9:16`, `0` credits) and animate it (`Deep thinking` + `Omni 1.2 Flash`, `9:16`, `x1`) requesting natural full-body movement and live 16-bit retro gameplay on the CRT monitor. Download the raw `.mp4`.
-2. Lock `ava 1.mp4`'s exact face locally onto every frame using `facelock_ava.py` (`InsightFace buffalo_l` + `inswapper_128.onnx` + `GFPGANv1.4` on RTX 3050 CUDA):
+2. Lock Ava's canonical **6-photo Facebook identity embedding** (`ava_facebook_master.npy`, averaged from `facebook.com/avasterlingxo23`) locally onto every frame using `facelock_ava.py` (`InsightFace buffalo_l` + `inswapper_128.onnx` + `GFPGANv1.4` on RTX 3050 CUDA):
    ```powershell
    $vpy = "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\LivePortrait\.venv\Scripts\python.exe"
    & $vpy "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\facelock_ava.py" `
-     --source "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\refs\ava_master_9x16_clean.png" `
+     --embedding "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\models\ava_facebook_master.npy" `
      --video "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_flow_v2_raw.mp4" `
-     --out "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_hybrid_facelocked_raw.mp4" `
-     --gfpgan-weight 0.65
+     --out "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_facebook_locked_raw.mp4" `
+     --gfpgan-weight 0.45 `
+     --det-size 320
    ```
+   *(To regenerate `ava_facebook_master.npy` from new reference photos, pass `--source a.jpg,b.jpg,... --save-embedding ...\ava_facebook_master.npy`.)*
 3. Burn in the canonical VetTV disclosure header and silence-synced `.srt` captions via `npm run ava:compose`:
    ```powershell
    Set-Location "C:\Users\vettv\.gemini\antigravity\scratch\cloudflare-migration\vettv-news"
    npm run ava:compose -- `
-     --video "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_hybrid_facelocked_raw.mp4" `
-     --srt "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\subtitles\ava2_hybrid.srt" `
-     --out "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\renders\ava2_hybrid_final.mp4"
+     --video "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_facebook_locked_raw.mp4" `
+     --srt "PROMPTS/ava/ava2_hybrid.srt" `
+     --out "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\renders\ava2_facebook_ava_final.mp4"
    ```
 
 ### Local RTX 3050 LivePortrait Face-Lock Workflow (0 Flow Credits Backup)
