@@ -9,7 +9,7 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Vercel deploy hook
+      - name: Trigger Cloudflare Workers Build deploy hook
         env:
-          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
-        run: curl -fsS -o /dev/null -X POST "$VERCEL_DEPLOY_HOOK"
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: curl -fsS -o /dev/null -X POST "$CLOUDFLARE_DEPLOY_HOOK"
