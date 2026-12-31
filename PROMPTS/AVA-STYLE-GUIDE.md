@@ -118,30 +118,27 @@ npm run ava:compose -- `
   --out "tmp\ava2_style_proof.mp4"
 ```
 
-### Local RTX 3050 LivePortrait Face-Lock Workflow (Recommended — Exact `ava 1.mp4` Face & Zero Cloud Filters)
-When you want **100% exact `ava 1.mp4` facial identity and established proportions** (bypassing Google Flow's false-positive prominent-person filter), drive `ava_master_9x16_clean.png` locally with `KwaiVGI/LivePortrait` installed at `C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\LivePortrait`:
+### Local RTX 3050 LivePortrait Face-Lock Workflow (Recommended — Exact `ava 1.mp4` Face & Natural Head Motion)
+When you want **100% exact `ava 1.mp4` facial identity and established proportions** (bypassing Google Flow's false-positive prominent-person filter), drive `ava_master_9x16_clean.png` locally with `render_natural_ava.py` inside `KwaiVGI/LivePortrait` (`C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\LivePortrait`). It **locks head scale constant** (0% ballooning), **removes crooked baseline tilt**, **smooths pitch/yaw/roll** with Savitzky-Golay filtering, and uses a wider `scale=2.65` crop so her messy blonde bun and neck move cohesively with her face:
 
 ```powershell
-# 1. Re-render any talking-head driving video (e.g., ava 2.mp4 or a fresh draft) onto ava_master_9x16_clean.png
+# 1. Re-render any talking-head driving .pkl onto ava_master_9x16_clean.png (natural pose + constant head scale)
 $env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:PATH"
 Set-Location "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\LivePortrait"
-.\.venv\Scripts\python.exe inference.py `
+.\.venv\Scripts\python.exe render_natural_ava.py `
   -s "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\refs\ava_master_9x16_clean.png" `
-  -d "C:\Users\vettv\Downloads\ava 2.mp4" `
-  -o "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\liveportrait" `
-  --flag-use-half-precision `
-  --flag-crop-driving-video `
-  --flag-relative-motion `
-  --flag-pasteback `
-  --flag-stitching
+  -d "C:\Users\vettv\Downloads\ava 2.pkl" `
+  -o "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_liveportrait_natural_raw.mp4"
+
+# (First time with a brand-new driving .mp4, generate its .pkl template via inference.py once first.)
 
 # 2. Compose the exact VetTV disclosure header + synced captions + audio
 Set-Location "C:\Users\vettv\.gemini\antigravity\scratch\cloudflare-migration\vettv-news"
 npm run ava:compose -- `
-  --video "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\liveportrait\ava_master_9x16_clean--ava 2.mp4" `
+  --video "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\clips\ava2_liveportrait_natural_raw.mp4" `
   --audio "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\audio\ava2_voice.wav" `
   --srt "PROMPTS/ava/ava2.srt" `
   --out "C:\Users\vettv\.gemini\antigravity\scratch\ava-studio\renders\ava2_exact_ava1_final.mp4"
 ```
 
-> **Tip:** Runs in **~2–3 minutes** for 600 frames (`25s @ 24 fps`) in `FP16` well inside the MSI laptop's **RTX 3050 4 GB VRAM** budget. LivePortrait also dumps a reusable `.pkl` motion template next to the driving video so re-runs skip face cropping.
+> **Tip:** Runs in **~2 minutes** for 600 frames (`25s @ 24 fps`) in `FP16` well inside the MSI laptop's **RTX 3050 4 GB VRAM** budget.
