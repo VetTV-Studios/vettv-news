@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { asset } from '../site';
+import comics from '../data/sunday-comics.json';
+
+const now = new Date();
+const ctWeekday = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short' }).format(now);
+const isSunday = ctWeekday === 'Sun';
+
+function nextSundayLabel(d: Date) {
+  const ctDayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const idx = ctDayNames.indexOf(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short' }).format(d));
+  const add = idx === 0 ? 0 : 7 - idx;
+  const target = new Date(d.getTime() + add * 86400000);
+  return target.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
+}
+const nextSun = nextSundayLabel(now);
+---
+<Base
+  title="Sunday Comics"
+  description="The VetTV News Sunday-Only Funnies edition featuring restored classic public-domain Sunday newspaper comic strips."
+  active="sunday-comics"
+  image={comics[0]?.image}
+>
+  <header class="page-head comics-head">
+    <p class="kicker">Sunday-Only Edition · Classic Public-Domain Funnies</p>
+    <h1 class="page-h">The VetTV Sunday Comics</h1>
+    <p class="cat-desc">Every Sunday, VetTV News opens the Sunday Funnies page on the front page with restored, full-color public-domain newspaper strips from the golden age of print comics.</p>
+  </header>
+
+  <div class={`sunday-banner${isSunday ? ' is-open' : ''}`} id="sunday-status-banner">
+    <strong id="sunday-status-title">
+      {isSunday ? 'Sunday Funnies Edition — Now Open!' : 'Sunday-Only Feature — Next Front-Page Edition Opens Sunday'}
+    </strong>
+    <span id="sunday-status-sub">
+      {isSunday
+        ? 'Today is Sunday in Central Time, so the comics strip section is live on the homepage.'
+        : `The front-page comics section appears automatically every Sunday (${nextSun}). Browse the public-domain archive below anytime.`}
+    </span>
+  </div>
+
+  <section class="comics-edition" aria-label="Classic public-domain Sunday comic strips">
+    {comics.map((strip) => (
+      <article class="comic-card">
+        <div class="comic-card-head">
+          <div>
+            <p class="kicker">{strip.series} · {strip.originalDate}</p>
+            <h2>{strip.title}</h2>
+            <p class="comic-byline">By <strong>{strip.creator}</strong> · Originally published in <em>{strip.newspaper}</em></p>
+          </div>
+          <a class="rail-btn-ghost comic-full" href={asset(strip.image)} target="_blank" rel="noopener">View full size ↗</a>
+        </div>
+        <a href={asset(strip.image)} target="_blank" rel="noopener" class="comic-frame">
+          <img
+            src={asset(strip.image)}
+            alt={`${strip.title} — ${strip.series} by ${strip.creator}`}
+            loading="lazy"
+          />
+        </a>
+        <div class="comic-card-foot">
+          <p>{strip.caption}</p>
+          <p class="history-card-src">
+            {strip.credit} · <a href={strip.sourceUrl} target="_blank" rel="noopener noreferrer">Archive record →</a>
+          </p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <script is:inline>
+    (function () {
+      try {
+        var wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short' }).format(new Date());
+        var banner = document.getElementById('sunday-status-banner');
+        if (!banner) return;
+        if (wd === 'Sun') {
+          banner.classList.add('is-open');
+          document.getElementById('sunday-status-title').textContent = 'Sunday Funnies Edition — Now Open!';
+          document.getElementById('sunday-status-sub').textContent = 'Today is Sunday in Central Time, so the comics strip section is live on the homepage.';
+        }
+      } catch (e) {}
+    })();
+  </script>
+</Base>

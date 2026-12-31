@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import { asset } from '../site';
+import entries from '../data/this-day-in-history.json';
+
+const ctParts = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago',
+  month: '2-digit',
+  day: '2-digit',
+}).formatToParts(new Date());
+const todayMmdd = `${ctParts.find((p) => p.type === 'month')?.value}-${ctParts.find((p) => p.type === 'day')?.value}`;
+const featured = entries.find((e) => e.mmdd === todayMmdd) ?? entries[0];
+const others = entries.filter((e) => e.mmdd !== featured.mmdd);
+const serialized = JSON.stringify(entries);
+---
+<Base
+  title="This Day in History"
+  description="Daily historical milestones across technology, space, science, culture, and American history — updated every morning at 5:00 AM CT."
+  active="this-day-in-history"
+  image={featured.image}
+>
+  <header class="page-head">
+    <p class="kicker">Daily Feature · Updated 5 AM CT</p>
+    <h1 class="page-h">This Day in History</h1>
+    <p class="cat-desc">One verified historical milestone each day across American history, computing, spaceflight, communications, and pop culture — illustrated with archival photography.</p>
+  </header>
+
+  <section class="history-featured" id="history-today" aria-label="Today's historical milestone">
+    <div class="history-featured-media">
+      <img
+        id="hist-img"
+        src={asset(featured.image)}
+        alt={`${featured.title} (${featured.year})`}
+        width="1200"
+        height="675"
+        loading="eager"
+      />
+      <span class="history-year-badge" id="hist-year">{featured.year}</span>
+    </div>
+    <div class="history-featured-copy">
+      <p class="kicker" id="hist-date">{featured.dateLabel} · {featured.category}</p>
+      <h2 id="hist-title">{featured.title}</h2>
+      <p class="history-summary" id="hist-summary">{featured.summary}</p>
+      <p class="history-meta">
+        <span id="hist-credit">{featured.credit}</span>
+      </p>
+      <p class="history-source">
+        Source: <a id="hist-source" href={featured.sourceUrl} target="_blank" rel="noopener noreferrer">{featured.sourceTitle}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec-block" aria-label="Recent and upcoming daily milestones">
+    <h2 class="sec"><span>Daily History Calendar</span><span class="sec-cta">{entries.length} days loaded</span></h2>
+    <div class="history-grid">
+      {others.map((entry) => (
+        <article class="history-card" data-mmdd={entry.mmdd}>
+          <div class="history-card-media">
+            <img src={asset(entry.image)} alt={`${entry.title} (${entry.year})`} width="1200" height="675" loading="lazy" />
+            <span class="history-year-badge history-year-badge--sm">{entry.year}</span>
+          </div>
+          <div class="history-card-body">
+            <p class="kicker">{entry.dateLabel} · {entry.category}</p>
+            <h3>{entry.title}</h3>
+            <p>{entry.summary}</p>
+            <p class="history-card-src">
+              <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceTitle} →</a>
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ serialized, baseUrl: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
+    (function () {
+      try {
+        var list = JSON.parse(serialized);
+        var parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(new Date());
+        var mm = (parts.find(function (p) { return p.type === 'month'; }) || {}).value;
+        var dd = (parts.find(function (p) { return p.type === 'day'; }) || {}).value;
+        var entry = list.find(function (item) { return item.mmdd === mm + '-' + dd; });
+        if (!entry) return;
+        document.getElementById('hist-img').src = baseUrl + '/' + entry.image;
+        document.getElementById('hist-img').alt = entry.title + ' (' + entry.year + ')';
+        document.getElementById('hist-year').textContent = String(entry.year);
+        document.getElementById('hist-date').textContent = entry.dateLabel + ' · ' + entry.category;
+        document.getElementById('hist-title').textContent = entry.title;
+        document.getElementById('hist-summary').textContent = entry.summary;
+        document.getElementById('hist-credit').textContent = entry.credit;
+        var src = document.getElementById('hist-source');
+        src.href = entry.sourceUrl;
+        src.textContent = entry.sourceTitle;
+      } catch (e) {}
+    })();
+  </script>
+</Base>

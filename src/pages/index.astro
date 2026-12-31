@@ -24,6 +24,22 @@ import {
 } from '../site';
 import { TRACKERS, activeRows, sortRows } from '../tracker';
 import { dealPriceView } from '../deals';
+import historyEntries from '../data/this-day-in-history.json';
+import sundayComics from '../data/sunday-comics.json';
+
+const ctNow = new Date();
+const ctParts = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago',
+  weekday: 'short',
+  month: '2-digit',
+  day: '2-digit',
+}).formatToParts(ctNow);
+const ctWeekday = ctParts.find((p) => p.type === 'weekday')?.value;
+const todayMmdd = `${ctParts.find((p) => p.type === 'month')?.value}-${ctParts.find((p) => p.type === 'day')?.value}`;
+const todayHistory = historyEntries.find((e) => e.mmdd === todayMmdd) ?? historyEntries[0];
+const isSundayCT = ctWeekday === 'Sun';
+const featuredComic = sundayComics[0];
+const historyJson = JSON.stringify(historyEntries);
 
 const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1'));
 const lead = pickFeaturedPost(posts) ?? posts[0];
@@ -284,6 +300,56 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
     );
   })}
 
+  <section class="sec-block" aria-label="This Day in History">
+    <h2 class="sec" style="--desk:#b45309"><span>This Day in History</span><a class="sec-cta" href={url('this-day-in-history')}>Full history calendar →</a></h2>
+    <div class="history-spotlight" id="home-history-spotlight">
+      <a class="history-spotlight-media" href={url('this-day-in-history')}>
+        <img
+          id="home-hist-img"
+          src={asset(todayHistory.image)}
+          alt={`${todayHistory.title} (${todayHistory.year})`}
+          width="1200"
+          height="675"
+          loading="lazy"
+        />
+        <span class="history-year-badge" id="home-hist-year">{todayHistory.year}</span>
+      </a>
+      <div class="history-spotlight-copy">
+        <p class="kicker" id="home-hist-date">{todayHistory.dateLabel} · {todayHistory.category}</p>
+        <h3><a id="home-hist-title" href={url('this-day-in-history')}>{todayHistory.title}</a></h3>
+        <p id="home-hist-summary">{todayHistory.summary}</p>
+        <p class="history-card-src">
+          <span id="home-hist-credit">{todayHistory.credit}</span> · <a href={url('this-day-in-history')}>Explore daily archive →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {featuredComic && (
+    <section
+      class="sec-block sunday-comics-home"
+      id="sunday-comics-home"
+      hidden={!isSundayCT}
+      aria-label="Sunday-Only Comics"
+    >
+      <h2 class="sec" style="--desk:#a21caf"><span>Sunday Comics · Sunday-Only Edition</span><a class="sec-cta" href={url('sunday-comics')}>Open all Sunday Funnies →</a></h2>
+      <p class="sec-desc">Classic public-domain Sunday newspaper comic strips — featured on the front page every Sunday.</p>
+      <article class="comic-card comic-card--home">
+        <a href={url('sunday-comics')} class="comic-frame">
+          <img
+            src={asset(featuredComic.image)}
+            alt={`${featuredComic.title} by ${featuredComic.creator}`}
+            loading="lazy"
+          />
+        </a>
+        <div class="comic-card-foot">
+          <p><strong>{featuredComic.series}: {featuredComic.title}</strong> by {featuredComic.creator} ({featuredComic.originalDate}).</p>
+          <p class="history-card-src">{featuredComic.credit} · <a href={url('sunday-comics')}>View full Sunday Funnies →</a></p>
+        </div>
+      </article>
+    </section>
+  )}
+
   <section class="trackers sec-block">
     <h2 class="sec"><span>Gaming &amp; Release Trackers</span></h2>
     <p class="sec-desc">Active release windows, regional soft launches, and upcoming store shutdowns — verified against primary sources.</p>
@@ -298,4 +364,34 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
       ))}
     </div>
   </section>
+
+  <script is:inline define:vars={{ historyJson, baseUrl: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
+    (function () {
+      try {
+        var now = new Date();
+        var parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          weekday: 'short',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(now);
+        var wd = (parts.find(function (p) { return p.type === 'weekday'; }) || {}).value;
+        var mm = (parts.find(function (p) { return p.type === 'month'; }) || {}).value;
+        var dd = (parts.find(function (p) { return p.type === 'day'; }) || {}).value;
+        var comicsEl = document.getElementById('sunday-comics-home');
+        if (comicsEl) comicsEl.hidden = wd !== 'Sun';
+        var list = JSON.parse(historyJson);
+        var entry = list.find(function (item) { return item.mmdd === mm + '-' + dd; });
+        if (entry) {
+          document.getElementById('home-hist-img').src = baseUrl + '/' + entry.image;
+          document.getElementById('home-hist-img').alt = entry.title + ' (' + entry.year + ')';
+          document.getElementById('home-hist-year').textContent = String(entry.year);
+          document.getElementById('home-hist-date').textContent = entry.dateLabel + ' · ' + entry.category;
+          document.getElementById('home-hist-title').textContent = entry.title;
+          document.getElementById('home-hist-summary').textContent = entry.summary;
+          document.getElementById('home-hist-credit').textContent = entry.credit;
+        }
+      } catch (e) {}
+    })();
+  </script>
 </Base>

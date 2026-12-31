@@ -1,0 +1,50 @@
+[
+  {
+    "id": "little-nemo-buildings",
+    "title": "Walking City",
+    "series": "Little Nemo in Slumberland",
+    "creator": "Winsor McCay",
+    "originalDate": "1908 (Public Domain)",
+    "newspaper": "New York Herald",
+    "caption": "Winsor McCay's groundbreaking Sunday color pages combined architectural surrealism, bold pacing, and vivid dreamscapes that influenced generations of animators and comic artists.",
+    "image": "images/comics/little-nemo-1905.jpg",
+    "credit": "Public domain comic via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Little_Nemo_buildings.jpg"
+  },
+  {
+    "id": "krazy-kat-ignatz",
+    "title": "Krazy Kat & Ignatz",
+    "series": "Krazy Kat",
+    "creator": "George Herriman",
+    "originalDate": "Classic Strip (Public Domain)",
+    "newspaper": "King Features / Hearst Papers",
+    "caption": "Set in the shifting desert landscapes of Coconino County, George Herriman's poetic slapstick between Krazy Kat, Ignatz Mouse, and Offissa Pupp remains one of the most acclaimed strips in newspaper history.",
+    "image": "images/comics/krazy-kat-1922.jpg",
+    "credit": "Public domain comic via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krazy_Kat_and_Ignatz_1.png"
+  },
+  {
+    "id": "katzenjammer-kids-1897",
+    "title": "The Katzenjammer Kids (1897)",
+    "series": "The Katzenjammer Kids",
+    "creator": "Rudolph Dirks",
+    "originalDate": "December 12, 1897",
+    "newspaper": "New York Journal",
+    "caption": "One of the earliest continuous comic strips in American newspapers, Rudolph Dirks' inaugural 1897 episode helped popularize speech balloons, multi-panel storytelling, and recurring comic mischief.",
+    "image": "images/comics/katzenjammer-kids.jpg",
+    "credit": "Public domain comic via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Katzenjammer_Kids_(1897-12-12).jpg"
+  },
+  {
+    "id": "buster-brown-tige",
+    "title": "Buster Brown & Tige",
+    "series": "Buster Brown",
+    "creator": "Richard F. Outcault",
+    "originalDate": "Early 1900s (Public Domain)",
+    "newspaper": "New York Herald",
+    "caption": "Created by comic pioneer Richard F. Outcault, Buster Brown and his loyal pit bull Tige became a Sunday staple and one of the earliest comic characters to cross over into American pop culture.",
+    "image": "images/comics/buster-brown-outcault.jpg",
+    "credit": "Public domain comic via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buster_Brown_et_Tige.png"
+  }
+]

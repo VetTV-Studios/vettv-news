@@ -1423,6 +1423,131 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 .foot-disclaimer { color: #b5accb; font-size: 0.78rem; }
 
 /* ==========================================================================
+   This Day in History & Sunday-Only Comics
+   ========================================================================== */
+.history-spotlight,
+.history-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  background: var(--paper-alt);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-lg);
+  padding: 18px;
+}
+.history-spotlight-media,
+.history-featured-media,
+.history-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--rad);
+  aspect-ratio: 16 / 9;
+  background: var(--brand);
+}
+.history-spotlight-media img,
+.history-featured-media img,
+.history-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.history-year-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(15, 5, 26, 0.9);
+  color: var(--neon);
+  border: 1px solid rgba(34, 230, 255, 0.4);
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: var(--rad);
+}
+.history-year-badge--sm { font-size: 0.85rem; padding: 3px 9px; left: 10px; bottom: 10px; }
+.history-spotlight-copy h3,
+.history-featured-copy h2 {
+  margin: 6px 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+}
+.history-summary,
+.history-spotlight-copy p { color: var(--ink-soft); margin: 0 0 10px; }
+.history-meta,
+.history-source,
+.history-card-src { font-size: 0.82rem; color: var(--muted); margin: 6px 0 0; }
+.history-source a,
+.history-card-src a { color: var(--accent); font-weight: 700; }
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.history-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-lg);
+  overflow: hidden;
+}
+.history-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.history-card-body h3 { margin: 0; font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.25; }
+.history-card-body p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+.history-card-body .history-card-src { margin-top: auto; padding-top: 8px; }
+
+.sunday-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  border-radius: var(--rad-lg);
+  border: 1px solid var(--rule);
+  border-left: 5px solid #a21caf;
+  background: var(--paper-alt);
+}
+.sunday-banner.is-open {
+  border-left-color: #15803d;
+  background: color-mix(in srgb, #15803d 9%, var(--paper-alt));
+}
+.sunday-banner strong { font-size: 1rem; color: var(--ink); }
+.sunday-banner span { font-size: 0.9rem; color: var(--ink-soft); }
+
+.comics-edition { display: flex; flex-direction: column; gap: 28px; }
+.comic-card {
+  background: var(--paper-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-lg);
+  padding: 18px;
+}
+.comic-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.comic-card-head h2 { margin: 4px 0; font-family: var(--font-serif); font-size: 1.45rem; }
+.comic-byline { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.comic-full { white-space: nowrap; }
+.comic-frame {
+  display: block;
+  background: #fdfaf2;
+  border: 1px solid var(--rule);
+  border-radius: var(--rad);
+  overflow: hidden;
+}
+.comic-frame img { width: 100%; height: auto; margin: 0 auto; }
+.comic-card-foot { margin-top: 12px; font-size: 0.92rem; color: var(--ink-soft); }
+.comic-card-foot p { margin: 0 0 6px; }
+.sunday-comics-home[hidden] { display: none !important; }
+
+/* ==========================================================================
    Mobile & Tablet Responsive Rules
    ========================================================================== */
 .m-only { display: none; }
@@ -1455,6 +1580,9 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 @media (max-width: 900px) {
   .top-stories { grid-template-columns: 1fr; gap: 22px; }
   .latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .history-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .history-spotlight,
+  .history-featured { grid-template-columns: 1fr; }
   .blk-grid { grid-template-columns: 1fr; }
   .util-tag, .util-sep { display: none; }
   .subscribe { grid-template-columns: 1fr; }
@@ -1490,6 +1618,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   .more-wrap { display: none; }
   .latest-grid,
   .latest-grid--2,
+  .history-grid,
   .deals-grid { grid-template-columns: 1fr; }
   .top-sec { grid-template-columns: 1fr 120px; }
   .top-sec .thumb { width: 120px; }

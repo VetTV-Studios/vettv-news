@@ -103,6 +103,8 @@ export const NAV_MORE: [string, string][] = [
   ['guides', 'Guides'],
   ['reviews', 'Reviews'],
   ['upcoming', 'Release Trackers'],
+  ['this-day-in-history', 'This Day in History'],
+  ['sunday-comics', 'Sunday Comics'],
   ['videos', 'Videos'],
   ['tags', 'Topics'],
   ['archive', 'Full Archive'],
