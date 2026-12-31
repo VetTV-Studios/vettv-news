@@ -6,5 +6,5 @@ for (const p of await getCollection('posts', ({ data }) => !data.draft || proces
   for (const s of seen) counts[s] = (counts[s] || 0) + 1;
 }
 ---
-<Base title="Tags" active="tags"><h1 class="page-h">Tags</h1>
+<Base title="Tags" active="tags" ads={false}><h1 class="page-h">Tags</h1>
 <p class="tags big">{Object.entries(counts).sort().map(([t, n]) => <a class="tag" href={url(`tags/${t}`)}>#{t} <small>{n}</small></a>)}</p></Base>

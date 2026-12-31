@@ -54,6 +54,7 @@ const ldImages = d.cover
     )]
   : undefined;
 const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const showAds = wordCount >= 150;
 const logoUrl = new URL(asset('favicon-512.png'), Astro.site).href;
 const byline = formatByline(d.author);
 const deskColor = CAT_COLOR[d.category] || '#7c1d9e';
@@ -90,7 +91,7 @@ const ld = {
   citation: d.sources.length ? d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) : undefined,
 };
 ---
-<Base title={d.title} seoTitle={d.seoTitle} description={d.description} image={d.cover} type="article" active={d.category}>
+<Base title={d.title} seoTitle={d.seoTitle} description={d.description} image={d.cover} type="article" active={d.category} ads={showAds}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   {d.cover && (
     <link
@@ -158,7 +159,7 @@ const ld = {
 
       <div class={`prose${dropCap ? ' dropcap' : ''}`}><Content /></div>
 
-      <AdSlot placement="inArticle" />
+      {showAds && <AdSlot placement="inArticle" />}
 
       {d.sources.length > 0 && (
         <section class="sources" aria-labelledby="sources-h" data-pagefind-ignore>
@@ -192,7 +193,7 @@ const ld = {
     </article>
 
     <aside class="rail post-rail" aria-label="Related stories" data-pagefind-ignore>
-      <AdSlot placement="sidebar" />
+      {showAds && <AdSlot placement="sidebar" />}
 
       {moreFromSection.length > 0 && (
         <div class="rail-block">
@@ -226,7 +227,7 @@ const ld = {
     </aside>
   </div>
 
-  <AdSlot placement="multiplex" />
+  {showAds && <AdSlot placement="multiplex" />}
 
   <div class="post-sub"><Subscribe id="post-sub" heading="Follow VetTV News for daily updates" /></div>
 

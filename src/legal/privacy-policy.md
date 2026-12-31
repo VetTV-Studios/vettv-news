@@ -3,7 +3,7 @@ title: Privacy Policy
 ---
 # Privacy Policy
 
-*Last updated December 15, 2026*
+*Last updated December 31, 2026*
 
 VetTV News ("we," "us") is published by VetTV Studios. This policy explains what information is collected when you visit [news.vettvstudios.com](https://news.vettvstudios.com/) and what choices you have. For the company-wide policy covering VetTV Studios' other sites and products, see [vettvstudios.com/privacy](https://www.vettvstudios.com/privacy).
 
@@ -32,7 +32,7 @@ If you email tips, corrections, or inquiries to [vet@vettvstudios.com](mailto:ve
 
 ## Hosting & On-Site Search
 
-VetTV News is hosted on Vercel, which processes standard server logs (such as IP address and user agent) to operate and secure delivery under [Vercel's privacy policy](https://vercel.com/legal/privacy-policy). On-site search uses static Pagefind index files hosted directly on our domain.
+VetTV News is hosted on Cloudflare Workers, which processes standard network and security logs (such as IP address, browser type, and requested URL) to deliver and protect the site under [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/). On-site search uses static Pagefind index files hosted directly on our domain.
 
 ## Your Rights & Choices
 
