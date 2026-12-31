@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:04,200
+I'm Ava, VetTV's AI co-host —
+here's your retro news.
+
+2
+00:00:04,200 --> 00:00:09,500
+Fallout 2 just got a brand-new campaign:
+Mutants Rising is out after 23 years,
+
+3
+00:00:09,500 --> 00:00:14,200
+free, and it runs on PC, Mac,
+Linux, and mobile.
+
+4
+00:00:14,200 --> 00:00:19,500
+Dolphin 2612 fixes that Adreno
+color bug on handhelds —
+
+5
+00:00:19,500 --> 00:00:25,000
+and if you use their forum,
+reset your password.

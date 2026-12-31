@@ -12,7 +12,11 @@
     "import": "node scripts/import-articles.mjs",
     "publish-url": "node scripts/publish-from-url.mjs",
     "find-images": "node scripts/find-real-images.mjs",
-    "make-cover": "node scripts/make-cover.mjs"
+    "make-cover": "node scripts/make-cover.mjs",
+    "ava:extract": "node scripts/ava-studio.mjs extract-refs",
+    "ava:flow-pack": "node scripts/ava-studio.mjs flow-pack",
+    "ava:render-veo": "node scripts/ava-studio.mjs render-veo",
+    "ava:compose": "node scripts/ava-studio.mjs compose"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
