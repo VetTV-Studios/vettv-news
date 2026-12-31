@@ -97,7 +97,7 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
     <article class="lead-story">
       <a class="lead-media" href={url(`posts/${lead.id}`)} aria-label={lead.data.title}>
         <img
-          src={coverSrc(lead.data.cover || 'art/banner_2560x1440.png', 960)}
+          src={coverSrc(lead.data.cover || 'brand/og-default-1200x630.png', 960)}
           srcset={lead.data.cover ? coverSrcset(lead.data.cover) : undefined}
           sizes="(max-width:900px) 100vw, 820px"
           alt=""
@@ -130,7 +130,7 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
           <article class="top-sec">
             <a class="thumb" href={url(`posts/${p.id}`)} aria-label={p.data.title}>
               <img
-                src={coverSrc(p.data.cover || 'art/banner_2560x1440.png', 640)}
+                src={coverSrc(p.data.cover || 'brand/og-default-1200x630.png', 640)}
                 srcset={p.data.cover ? coverSrcset(p.data.cover, [320, 640]) : undefined}
                 sizes="(max-width:700px) 128px, 144px"
                 alt=""
@@ -254,7 +254,7 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
           <article class="blk-lead">
             <a class="blk-media" href={url(`posts/${blockLead.id}`)} aria-label={blockLead.data.title}>
               <img
-                src={coverSrc(blockLead.data.cover || 'art/banner_2560x1440.png', 960)}
+                src={coverSrc(blockLead.data.cover || 'brand/og-default-1200x630.png', 960)}
                 srcset={blockLead.data.cover ? coverSrcset(blockLead.data.cover) : undefined}
                 sizes="(max-width:900px) 100vw, 640px"
                 alt=""

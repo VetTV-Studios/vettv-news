@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-// Hosted on Vercel at https://news.vettvstudios.com (old GitHub Pages URL redirects here).
+// Hosted on Cloudflare Workers at https://news.vettvstudios.com (old GitHub Pages URL redirects here).
 export default defineConfig({
   site: 'https://news.vettvstudios.com',
   base: '/',

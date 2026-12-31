@@ -1,7 +1,20 @@
 ---
-import { getCollection } from 'astro:content'; import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import { sortPosts, url } from '../../site';
-export async function getStaticPaths() { const all = await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1'); const tags = [...new Set(all.flatMap(p => p.data.tags))];
-  return tags.map(tag => ({ params: { tag }, props: { posts: sortPosts(all.filter(p => p.data.tags.includes(tag))) } })); }
+import { getCollection } from 'astro:content'; import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import { slugifyTag, sortPosts, url } from '../../site';
+export async function getStaticPaths() {
+  const all = await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1');
+  const bySlug = new Map<string, typeof all>();
+  for (const p of all) {
+    const seen = new Set<string>();
+    for (const t of p.data.tags) {
+      const slug = slugifyTag(t);
+      if (seen.has(slug)) continue;
+      seen.add(slug);
+      if (!bySlug.has(slug)) bySlug.set(slug, []);
+      bySlug.get(slug)!.push(p);
+    }
+  }
+  return [...bySlug.entries()].map(([tag, posts]) => ({ params: { tag }, props: { posts: sortPosts(posts) } }));
+}
 const { tag } = Astro.params; const { posts } = Astro.props;
 ---
 <Base title={`#${tag}`} description={`Stories tagged #${tag} on VetTV News.`} active="tags">

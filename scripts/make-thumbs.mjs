@@ -43,6 +43,30 @@ for (const f of files) {
     ogMade++;
   }
 }
+
+// Render top-level SVG editorial covers in public/images/ to 1200x675 JPEG OG cards
+// so social networks (X, Facebook, Discord, Threads, Bluesky, Google News) accept them.
+const imagesDir = path.join(root, 'public/images');
+let svgMade = 0, svgSkipped = 0;
+if (existsSync(imagesDir)) {
+  const svgFiles = (await readdir(imagesDir)).filter((f) => /\.svg$/i.test(f));
+  for (const f of svgFiles) {
+    const src = path.join(imagesDir, f);
+    const base = f.replace(/\.svg$/i, '');
+    const srcTime = (await stat(src)).mtimeMs;
+    const ogOut = path.join(ogDir, `svg-${base}.jpg`);
+    if (existsSync(ogOut) && (await stat(ogOut)).mtimeMs >= srcTime) {
+      svgSkipped++;
+      continue;
+    }
+    await sharp(src)
+      .resize(1200, 675, { fit: 'cover', position: 'center' })
+      .jpeg({ quality: 84, mozjpeg: true, progressive: true })
+      .toFile(ogOut);
+    svgMade++;
+  }
+}
+
 console.log(
-  `thumbs: ${made} written, ${skipped} up-to-date | og-jpg: ${ogMade} written, ${ogSkipped} up-to-date (${files.length} covers, ${((Date.now() - t0) / 1000).toFixed(1)}s)`
+  `thumbs: ${made} written, ${skipped} up-to-date | og-jpg: ${ogMade} written, ${ogSkipped} up-to-date (${files.length} covers) | svg-og-jpg: ${svgMade} written, ${svgSkipped} up-to-date (${((Date.now() - t0) / 1000).toFixed(1)}s)`
 );

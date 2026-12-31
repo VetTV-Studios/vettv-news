@@ -130,11 +130,18 @@ export const coverSrcset = (cover: string, widths: number[] = COVER_WIDTHS) =>
     ? widths.map((w) => `${coverSrc(cover, w)} ${w}w`).join(', ')
     : undefined;
 
+export const slugifyTag = (tag: string) =>
+  tag.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || tag.trim().toLowerCase();
+
 // Lightweight 1200x675 JPEG Open Graph / Twitter Card image generated at build time.
 export const ogImageMeta = (image?: string) => {
   if (image && image.startsWith('covers/')) {
     const base = image.slice(7).replace(/\.(png|jpe?g|webp)$/i, '');
     return { path: asset(`covers/og/${base}.jpg`), width: 1200, height: 675, type: 'image/jpeg' };
+  }
+  const svgMatch = image?.match(/^images\/([^/]+)\.svg$/i);
+  if (svgMatch) {
+    return { path: asset(`covers/og/svg-${svgMatch[1]}.jpg`), width: 1200, height: 675, type: 'image/jpeg' };
   }
   if (image) {
     const type = /\.jpe?g$/i.test(image) ? 'image/jpeg' : /\.webp$/i.test(image) ? 'image/webp' : 'image/png';
@@ -169,13 +176,15 @@ export const sortPosts = <T extends P>(p: T[]) =>
 export const publishedOn = (d: { publishedAt?: Date; pubDate: Date }) => d.publishedAt ?? d.pubDate;
 export const readMins = (body = '') => Math.max(1, Math.round(body.split(/\s+/).length / 230));
 
-export const ago = (d: Date) => {
+export const relativeAgo = (d: Date): string | null => {
   const mins = Math.max(0, Math.round((Date.now() - +d) / 60000));
   if (mins < 60) return mins <= 1 ? 'Just now' : `${mins}m ago`;
   const hrs = Math.round(mins / 60);
   if (hrs < 48) return hrs === 1 ? '1h ago' : `${hrs}h ago`;
-  return fmt(d);
+  return null;
 };
+
+export const ago = (d: Date) => relativeAgo(d) ?? fmt(d);
 
 export const mostRead = <T extends { id: string; data: { trending?: boolean; sample?: boolean } }>(
   posts: T[],

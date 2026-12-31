@@ -18,7 +18,7 @@ source: "Article Desk: vettv-channel-guide-status-oct-2026.md"
 ---
 Time for a status report on one of my VetTV Studios side projects: the VetTV Channel Guide. As of October 19, 2026, at about 1:13 PM CT, it's live and public. It's free, and there's no sign-up.
 
-**Try it:** https://vettv-channel-guide.vercel.app
+**Try it:** https://vettvretro.com
 
 ## What it is
 

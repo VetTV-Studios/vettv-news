@@ -1427,6 +1427,18 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
    ========================================================================== */
 .m-only { display: none; }
 
+@media (max-width: 1180px) and (min-width: 769px) {
+  .cats-scroll {
+    -webkit-mask-image: linear-gradient(to right, #000 92%, transparent);
+    mask-image: linear-gradient(to right, #000 92%, transparent);
+    padding-right: 18px;
+  }
+  .cats-scroll > a {
+    padding: 12px 9px;
+    font-size: 0.76rem;
+  }
+}
+
 @media (max-width: 1120px) {
   .home-desk,
   .article-layout { grid-template-columns: 1fr; }

@@ -1,6 +1,10 @@
 ---
-import { getCollection } from 'astro:content'; import Base from '../../layouts/Base.astro'; import { url } from '../../site';
-const counts: Record<string, number> = {}; (await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1')).forEach(p => p.data.tags.forEach(t => counts[t] = (counts[t] || 0) + 1));
+import { getCollection } from 'astro:content'; import Base from '../../layouts/Base.astro'; import { slugifyTag, url } from '../../site';
+const counts: Record<string, number> = {};
+for (const p of await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1')) {
+  const seen = new Set(p.data.tags.map((t) => slugifyTag(t)));
+  for (const s of seen) counts[s] = (counts[s] || 0) + 1;
+}
 ---
 <Base title="Tags" active="tags"><h1 class="page-h">Tags</h1>
 <p class="tags big">{Object.entries(counts).sort().map(([t, n]) => <a class="tag" href={url(`tags/${t}`)}>#{t} <small>{n}</small></a>)}</p></Base>

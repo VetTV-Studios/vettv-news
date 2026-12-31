@@ -15,6 +15,8 @@ import {
   coverSrcset,
   ogImageMeta,
   ago,
+  relativeAgo,
+  slugifyTag,
   sortPosts,
   readMins,
   publishedOn,
@@ -42,6 +44,15 @@ const canon = new URL(Astro.url.pathname, Astro.site).href;
 const enc = encodeURIComponent;
 const t = showTypeBadge(d.category, d.type);
 const published = publishedOn(d);
+const relAge = relativeAgo(published);
+const tagSlugs = [...new Set(d.tags.map((tag) => slugifyTag(tag)))];
+const ldImages = d.cover
+  ? [...new Set(
+      /\.svg$/i.test(d.cover)
+        ? [new URL(ogImageMeta(d.cover).path, Astro.site).href]
+        : [new URL(ogImageMeta(d.cover).path, Astro.site).href, new URL(coverSrc(d.cover, 1280), Astro.site).href]
+    )]
+  : undefined;
 const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const logoUrl = new URL(asset('favicon-512.png'), Astro.site).href;
 const byline = formatByline(d.author);
@@ -75,7 +86,7 @@ const ld = {
     url: String(Astro.site),
     logo: { '@type': 'ImageObject', url: logoUrl, width: 512, height: 512 },
   },
-  image: d.cover ? [new URL(ogImageMeta(d.cover).path, Astro.site).href, new URL(asset(d.cover), Astro.site).href] : undefined,
+  image: ldImages,
   citation: d.sources.length ? d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) : undefined,
 };
 ---
@@ -119,7 +130,7 @@ const ld = {
         <img src={asset('art/profile-96.webp')} alt="" width="44" height="44" />
         <div class="byline-info">
           <b>By {byline}</b>
-          <span><time datetime={published.toISOString()}>{fullDate(published)}</time> · {ago(published)} · {readMins(post.body)} min read</span>
+          <span><time datetime={published.toISOString()}>{fullDate(published)}</time>{relAge && <> · {relAge}</>} · {readMins(post.body)} min read</span>
         </div>
         <div class="share" aria-label="Share this story">
           <a href={`https://x.com/intent/post?url=${enc(canon)}&text=${enc(d.title)}`} target="_blank" rel="noopener">X</a>
@@ -163,9 +174,9 @@ const ld = {
         </section>
       )}
 
-      {d.tags.length > 0 && (
+      {tagSlugs.length > 0 && (
         <p class="tags" data-pagefind-ignore>
-          {d.tags.map((tag) => <a class="tag" href={url(`tags/${tag}`)}>#{tag}</a>)}
+          {tagSlugs.map((slug) => <a class="tag" href={url(`tags/${slug}`)}>#{slug}</a>)}
         </p>
       )}
 
