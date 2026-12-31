@@ -1,0 +1,60 @@
+{
+  "id": "ava2-fallout2-dolphin2612",
+  "title": "VetTV Retro News — Fallout 2: Mutants Rising & Dolphin 2612",
+  "character": {
+    "name": "Ava Sterling",
+    "role": "VetTV AI Co-Host",
+    "disclosure": "AI-generated persona",
+    "masterFrame": "PROMPTS/ava/ava_master_9x16_clean.png",
+    "characterSheet": "PROMPTS/ava/ava_character_sheet.png",
+    "identityLock": "Mid-20s woman, natural sun-kissed skin with light freckles across nose bridge and cheeks, vivid blue-green eyes, soft dark eyebrows, natural light-pink lips. Blonde hair with darker warm-blonde roots in a messy voluminous high top bun with loose curled wispy face-framing tendrils. Tailored black single-breasted blazer worn open over a fitted white scoop-neck top, delicate thin gold chain necklace, small gold huggie hoop earrings. Seated/standing chest-up in a dark purple-indigo retro gaming studio with glowing cyan LED-lit shelves holding 4 colorful Game Boys (white/gray, mint-teal, red, lime-green) and a pixel Pac-Man ghost lamp on the right, retro boxed cartridges below, a glowing beige 1990s CRT monitor showing a 16-bit pixel-art platformer with magenta/purple backlight on the left, framed pixel art above it, and a small warm amber orb lamp on the far left edge. Soft warm-neutral key light on face, cool purple/cyan neon ambient rim light, crisp 9:16 vertical vlog medium close-up, shallow 35mm depth of field.",
+    "negativeConstraints": "NO text, NO captions, NO watermarks, NO lower-thirds, NO logos, NO hair worn down or loose, NO sunset window or warm wooden home office, NO outfit change, NO camera cuts or zoom whiplash, NO harsh lighting."
+  },
+  "overlay": {
+    "title": "Ava Sterling | VetTV AI Co-Host",
+    "subtitle": "AI-generated persona"
+  },
+  "audio": "C:/Users/vettv/.gemini/antigravity/scratch/ava-studio/audio/ava2_voice.wav",
+  "subtitles": "PROMPTS/ava/ava2.srt",
+  "aspectRatio": "9:16",
+  "totalDurationSeconds": 25,
+  "voiceDirection": "Warm, bright, friendly, clearly feminine conversational young-adult broadcast tone (matching the redone ava 1.mp4 voice). Natural cadence, crisp diction, zero robotic monotony.",
+  "beats": [
+    {
+      "id": "beat-01-intro-hook",
+      "label": "Beat 1 — Intro & Fallout 2 Hook (0:00–0:08)",
+      "durationSeconds": 8,
+      "timeRange": "00:00 - 00:08",
+      "script": "I'm Ava, VetTV's AI co-host — here's your retro news. Fallout 2 just got a brand-new campaign: Mutants Rising is out after twenty-three years,",
+      "gestureCue": "Starts with a warm confident smile and slight nod straight to lens, naturally raises one hand briefly while introducing the headline, eyes bright and engaged.",
+      "prompt": "Vertical 9:16 single-shot vlog video continuing seamlessly from the exact start frame. Same woman (Ava Sterling): messy blonde high bun with loose curled face-framing tendrils, light freckles, vivid blue-green eyes, black blazer open over white scoop-neck top, thin gold chain necklace, small gold huggie hoops. Same dark purple-indigo retro Game Boy studio with cyan LED shelves, 4 colorful Game Boys, glowing pixel ghost lamp, retro cartridges on the right, glowing CRT monitor running a 16-bit pixel platformer on the left, warm amber orb lamp on far left edge. She speaks warmly and naturally straight to camera with expressive micro-movements, blinking, a friendly welcoming smile, a subtle nod, and one light natural hand gesture at chest height. Fixed eye-level tripod camera with only minimal organic handheld breathing. Warm, bright, friendly conversational feminine voice saying: \"I'm Ava, VetTV's AI co-host — here's your retro news. Fallout 2 just got a brand-new campaign: Mutants Rising is out after twenty-three years,\" — No on-screen text, no captions, no overlays, no watermarks, no hair down, no background change."
+    },
+    {
+      "id": "beat-02-fallout-platforms",
+      "label": "Beat 2 — Free Release & Platforms (0:08–0:16)",
+      "durationSeconds": 8,
+      "timeRange": "00:08 - 00:16",
+      "script": "free, and it runs on PC, Mac, Linux, and mobile. Dolphin 2612 fixes that Adreno color bug on handhelds —",
+      "gestureCue": "Slightly leans in with genuine enthusiasm, subtle counting/open-palm gesture for PC, Mac, Linux, and mobile, then transitions smoothly into a crisp news-anchor beat for Dolphin 2612.",
+      "prompt": "Vertical 9:16 single-shot vlog video continuing seamlessly from the exact start frame. Same woman (Ava Sterling): messy blonde high bun with loose curled face-framing tendrils, light freckles, vivid blue-green eyes, black blazer open over white scoop-neck top, thin gold chain necklace, small gold huggie hoops. Same dark purple-indigo retro Game Boy studio with cyan LED shelves, 4 colorful Game Boys, glowing pixel ghost lamp, retro cartridges on the right, glowing CRT monitor running a 16-bit pixel platformer on the left, warm amber orb lamp on far left edge. Subtle animated pixel glow flickering gently on the CRT screen behind her. She speaks clearly and conversationally straight to camera with upbeat retro-gamer energy, natural eyebrow movement, light head tilt, and restrained expressive hand gestures listing platforms. Fixed eye-level tripod camera with subtle organic breathing. Warm, bright, friendly conversational feminine voice saying: \"free, and it runs on PC, Mac, Linux, and mobile. Dolphin 2612 fixes that Adreno color bug on handhelds —\" — No on-screen text, no captions, no overlays, no watermarks, no hair down, no background change."
+    },
+    {
+      "id": "beat-03-dolphin-warning",
+      "label": "Beat 3 — Security Reminder & Outro (0:16–0:24)",
+      "durationSeconds": 8,
+      "timeRange": "00:16 - 00:24",
+      "script": "and if you use their forum, reset your password.",
+      "gestureCue": "Slightly more earnest, helpful eye contact as she delivers the password-reset reminder, finishing with a composed warm half-smile holding gaze on the lens for 1.5s for a clean outro trim.",
+      "prompt": "Vertical 9:16 single-shot vlog video continuing seamlessly from the exact start frame. Same woman (Ava Sterling): messy blonde high bun with loose curled face-framing tendrils, light freckles, vivid blue-green eyes, black blazer open over white scoop-neck top, thin gold chain necklace, small gold huggie hoops. Same dark purple-indigo retro Game Boy studio with cyan LED shelves, 4 colorful Game Boys, glowing pixel ghost lamp, retro cartridges on the right, glowing CRT monitor running a 16-bit pixel platformer on the left, warm amber orb lamp on far left edge. She delivers a helpful, earnest heads-up straight to camera, eyebrows lifting slightly for emphasis, then softens into a warm poised closing smile looking directly into the lens for the final moment. Fixed eye-level tripod camera with subtle organic breathing. Warm, bright, friendly conversational feminine voice saying: \"and if you use their forum, reset your password.\" — No on-screen text, no captions, no overlays, no watermarks, no hair down, no background change."
+    },
+    {
+      "id": "beat-04-closing-hold",
+      "label": "Beat 4 — Optional Clean Outro Buffer (0:24–0:28, trimmed to 25.0s)",
+      "durationSeconds": 4,
+      "timeRange": "00:24 - 00:28",
+      "script": "(Natural breath, soft knowing smile and gentle nod to camera — covers the final second cleanly when trimmed to exact 25.0s.)",
+      "gestureCue": "Poised quiet closing smile and gentle nod holding eye contact so audio never cuts abruptly.",
+      "prompt": "Vertical 9:16 single-shot vlog video continuing seamlessly from the exact start frame. Same woman (Ava Sterling) with messy blonde high bun, loose face-framing tendrils, black blazer over white scoop-neck top, thin gold necklace, in the identical dark purple-indigo retro Game Boy and glowing CRT studio. She holds warm friendly eye contact with the camera, gives a subtle knowing smile and soft nod while breathing naturally. No speech, no on-screen text, no captions, no watermarks, no camera cuts."
+    }
+  ]
+}
