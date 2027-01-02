@@ -18,6 +18,13 @@ export const CATEGORIES = [
   'open-nt',
   'deals',
   'projects',
+  'movies',
+  'streaming',
+  'consoles',
+  'wrestling',
+  'android',
+  'weather',
+  'creators',
 ] as const;
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),

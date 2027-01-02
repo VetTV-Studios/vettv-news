@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import { WIRE_API_BASE, url } from '../site';
+
+const OFFICIAL_LINKS = [
+  { name: 'South Tama County Community School District', region: 'Tama & Toledo, IA', url: 'https://www.s-tama.k12.ia.us/' },
+  { name: 'KCCI 8 School Closings', region: 'Des Moines & Central Iowa', url: 'https://www.kcci.com/weather/closings' },
+  { name: 'WHO 13 Closings & Delays', region: 'Statewide / Central Iowa', url: 'https://who13.com/weather/closings/' },
+  { name: 'KCRG TV9 Closings', region: 'Cedar Rapids & Eastern Iowa', url: 'https://www.kcrg.com/weather/closings/' },
+  { name: 'NWS Des Moines Weather Forecast Office', region: 'Official Advisories & Warnings', url: 'https://www.weather.gov/dmx/' },
+];
+---
+<Base
+  title="Local School Closings & Delays"
+  description="Live Iowa school closings, two-hour delays, and early dismissals board for Tama County, Central Iowa, and Eastern Iowa — paired with official district verification links."
+  active="closings"
+  ads={false}
+>
+  <header class="page-head" style="--desk:#b45309">
+    <p class="kicker" style="--desk:#b45309">Public Safety Utility · Tama &amp; Iowa</p>
+    <h1 class="page-h">School Closings &amp; Delays</h1>
+    <p class="cat-desc">Automated watch for local Iowa school closings, delays, and early dismissals pulled every 15 minutes from regional news wires, paired with official school district and broadcast lists.</p>
+    <div class="wx-head-actions">
+      <a class="rail-btn" href={url('weather')}>Live Weather Desk →</a>
+      <a class="rail-btn-ghost" href="https://www.s-tama.k12.ia.us/" target="_blank" rel="noopener">South Tama CSD</a>
+    </div>
+  </header>
+
+  <section class="wx-board" aria-label="Live school closing alerts">
+    <div class="wx-status-row">
+      <span class="wx-location">Central &amp; Eastern Iowa Wire Watch</span>
+      <span class="wx-updated" id="closings-updated">Checking wire monitor for active alerts…</span>
+    </div>
+    <div id="closings-list" class="wx-alert-list" aria-live="polite">
+      <div class="wx-alert wx-alert--clear">
+        <strong>Checking Wire Status</strong>
+        <p>Fetching latest Iowa school closing and delay alerts from the VetTV News Wire Monitor…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-block" aria-label="Official Iowa school closing sources">
+    <h2 class="sec" style="--desk:#0284c7"><span>Official Verification Directory</span></h2>
+    <p class="sec-desc">Always confirm bus schedules, late starts, and cancellations directly with your district or local Iowa broadcast outlet.</p>
+    <div class="closings-dir">
+      {OFFICIAL_LINKS.map((item) => (
+        <a class="closing-dir-card" href={item.url} target="_blank" rel="noopener noreferrer">
+          <span class="closing-dir-region">{item.region}</span>
+          <strong>{item.name}</strong>
+          <span class="closing-dir-go">Open official board →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ wireApi: WIRE_API_BASE }}>
+    (function () {
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function fmtTime(iso) {
+        if (!iso) return '';
+        try {
+          return new Date(iso).toLocaleString('en-US', {
+            timeZone: 'America/Chicago',
+            month: 'short',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+          }) + ' CT';
+        } catch (e) { return iso; }
+      }
+      fetch(wireApi + '/api/closings')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          var upd = document.getElementById('closings-updated');
+          if (upd && data.updatedAt) upd.textContent = 'Updated ' + fmtTime(data.updatedAt);
+          var el = document.getElementById('closings-list');
+          if (!el) return;
+          var alerts = Array.isArray(data.alerts) ? data.alerts : [];
+          if (!alerts.length) {
+            el.innerHTML = '<div class="wx-alert wx-alert--clear"><strong>No Active Closings Reported on the Wire</strong><p>No Tama or regional Iowa school closing, delay, or early dismissal bulletins were detected in the last 72 hours. Confirm district announcements directly below.</p></div>';
+            return;
+          }
+          el.innerHTML = alerts.map(function (a) {
+            return '<article class="wx-alert wx-alert--warn">'
+              + '<div class="wx-alert-top"><span class="wx-sev">ALERT</span><strong><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.title) + '</a></strong></div>'
+              + (a.summary ? '<p>' + esc(a.summary) + '</p>' : '')
+              + '<small>' + esc(a.source) + (a.publishedAt ? ' · ' + fmtTime(a.publishedAt) : '') + '</small>'
+              + '</article>';
+          }).join('');
+        })
+        .catch(function () {
+          var upd = document.getElementById('closings-updated');
+          if (upd) upd.textContent = 'Wire check temporarily unavailable — use official links below.';
+        });
+    })();
+  </script>
+</Base>

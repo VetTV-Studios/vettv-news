@@ -1,0 +1,210 @@
+{
+  "updatedAt": "2027-01-01",
+  "reviews": [
+    {
+      "slug": "spider-man-brand-new-day",
+      "title": "Spider-Man: Brand New Day",
+      "releaseDate": "2026-07-31",
+      "platform": "Theaters",
+      "studio": "Columbia Pictures / Marvel Studios",
+      "director": "Destin Daniel Cretton",
+      "rating": 4.5,
+      "verdict": "Grounded, emotionally resonant, and one of the sharpest solo entries in Tom Holland's run.",
+      "summary": "Following the reality-altering fallout of No Way Home, Spider-Man: Brand New Day refocuses on New York City street-level stakes with stronger character work and a standout supporting turn from Jon Bernthal's Punisher.",
+      "pros": [
+        "Confident, street-level New York pacing and kinetic action",
+        "Genuine emotional weight anchored by Tom Holland",
+        "Memorable friction between Peter Parker and Frank Castle"
+      ],
+      "cons": [
+        "Occasional setup detours toward broader MCU crossover arcs"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day",
+      "sourceName": "Production & Release Record"
+    },
+    {
+      "slug": "dune-part-three",
+      "title": "Dune: Part Three",
+      "releaseDate": "2026-12-18",
+      "platform": "Theaters",
+      "studio": "Legendary / Warner Bros. Pictures",
+      "director": "Denis Villeneuve",
+      "rating": 4.5,
+      "verdict": "A monumental, brooding finale that closes Villeneuve's Arrakis trilogy on an unforgettable scale.",
+      "summary": "Drawing loosely from Dune Messiah, Denis Villeneuve pairs Linus Sandgren's stark large-format cinematography with Hans Zimmer's thunderous score for a tragic meditation on mythmaking and power.",
+      "pros": [
+        "Breathtaking large-format visuals and sound design",
+        "Haunting, uncompromising dramatic arc true to Herbert's themes",
+        "Commanding ensemble performances across the cast"
+      ],
+      "cons": [
+        "Time-jump and compressed political threads feel brisker than Part Two"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dune:_Part_Three",
+      "sourceName": "Production & Release Record"
+    },
+    {
+      "slug": "avengers-doomsday",
+      "title": "Avengers: Doomsday",
+      "releaseDate": "2026-12-18",
+      "platform": "Theaters",
+      "studio": "Marvel Studios / Disney",
+      "director": "Anthony & Joe Russo",
+      "rating": 3.0,
+      "verdict": "A massive holiday box-office event anchored by a commanding Doctor Doom, even when the plot strains under its cast size.",
+      "summary": "The Russos unite the Avengers, X-Men, and Fantastic Four against Robert Downey Jr.'s Victor von Doom. It delivers crowd-pleasing spectacle and strong villain presence, though an exposition-heavy opening hour slows momentum.",
+      "pros": [
+        "Robert Downey Jr. brings genuine menace as Doctor Doom",
+        "Massive crossover energy built for packed theatrical screens"
+      ],
+      "cons": [
+        "Overcrowded first hour leans heavily on multiverse exposition",
+        "Final incursion battles occasionally lose visual clarity in CGI clutter"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+      "sourceName": "Production & Release Record"
+    },
+    {
+      "slug": "jumanji-open-world",
+      "title": "Jumanji: Open World",
+      "releaseDate": "2026-12-25",
+      "platform": "Theaters",
+      "studio": "Columbia Pictures / Sony Pictures",
+      "director": "Jake Kasdan",
+      "rating": 3.0,
+      "verdict": "Familiar video-game comedy beats, lifted by effortless chemistry among its returning holiday cast.",
+      "summary": "Dwayne Johnson, Jack Black, Kevin Hart, and Karen Gillan re-enter the game for a lively Christmas crowd-pleaser. Even where the body-swap premise feels well-worn, the quartet's comedic timing keeps families entertained.",
+      "pros": [
+        "Breezy cast chemistry keeps the laughs moving",
+        "Clean, energetic holiday counter-programming for families"
+      ],
+      "cons": [
+        "Predictable plot beats with fewer surprises than earlier chapters"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jumanji:_Open_World",
+      "sourceName": "Production & Release Record"
+    }
+  ],
+  "upcoming": [
+    {
+      "title": "Pendulum",
+      "releaseDate": "2027-01-01",
+      "platform": "Theaters",
+      "studio": "Vertical",
+      "genre": "Horror / Thriller",
+      "synopsis": "Psychological horror-thriller starring Joseph Gordon-Levitt and Phoebe Dynevor.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pendulum_(2027_film)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Children of Blood and Bone",
+      "releaseDate": "2027-01-15",
+      "platform": "Theaters",
+      "studio": "Paramount Pictures",
+      "genre": "Fantasy / Adventure",
+      "synopsis": "Gina Prince-Bythewood directs the adaptation of Tomi Adeyemi's bestselling fantasy novel starring Thuso Mbedu, Viola Davis, and Idris Elba.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Children_of_Blood_and_Bone_(film)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The Beekeeper 2",
+      "releaseDate": "2027-01-15",
+      "platform": "Theaters",
+      "studio": "Amazon MGM Studios",
+      "genre": "Action / Thriller",
+      "synopsis": "Jason Statham returns as Adam Clay in the action sequel directed by Timo Tjahjanto, later heading to Prime Video.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Beekeeper_2",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The Take",
+      "releaseDate": "2027-01-15",
+      "platform": "Netflix",
+      "studio": "Netflix",
+      "genre": "Crime / Thriller",
+      "synopsis": "Fernando Meirelles directs Robert Pattinson, Denzel Washington, and Daisy Edgar-Jones in a Manhattan bank-heist thriller.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Take_(2027_film)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Ice Age: Boiling Point",
+      "releaseDate": "2027-02-05",
+      "platform": "Theaters",
+      "studio": "20th Century Studios / Disney",
+      "genre": "Animation / Family",
+      "synopsis": "The sixth mainline Ice Age feature arrives in theaters ahead of its Disney+ streaming window.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ice_Age:_Boiling_Point",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Narnia: The Magician's Nephew",
+      "releaseDate": "2027-02-12",
+      "platform": "Netflix",
+      "studio": "Netflix",
+      "genre": "Fantasy / Adventure",
+      "synopsis": "Origins chapter of The Chronicles of Narnia launching Netflix's new film series with a theatrical-to-streaming rollout.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Narnia:_The_Magician%27s_Nephew",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The Exorcist: Martyrs",
+      "releaseDate": "2027-03-12",
+      "platform": "Peacock",
+      "studio": "Universal Pictures / Blumhouse",
+      "genre": "Horror / Crime",
+      "synopsis": "Mike Flanagan writes and directs a standalone Exorcist-universe horror thriller starring Scarlett Johansson; theatrical release followed by Peacock.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Exorcist:_Martyrs",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Sonic the Hedgehog 4",
+      "releaseDate": "2027-03-19",
+      "platform": "Paramount+",
+      "studio": "Paramount Pictures",
+      "genre": "Action / Family",
+      "synopsis": "Paramount's blockbuster video-game franchise returns for a fourth theatrical chapter before streaming on Paramount+.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_4_(film)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Godzilla x Kong: Supernova",
+      "releaseDate": "2027-03-26",
+      "platform": "Max",
+      "studio": "Legendary / Warner Bros.",
+      "genre": "Sci-Fi / Action",
+      "synopsis": "The MonsterVerse expands in theaters worldwide ahead of its subsequent Max streaming window.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Godzilla_x_Kong:_Supernova",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Spider-Man: Beyond the Spider-Verse",
+      "releaseDate": "2027-06-18",
+      "platform": "Theaters",
+      "studio": "Sony Pictures Animation",
+      "genre": "Animation / Superhero",
+      "synopsis": "The trilogy conclusion to Miles Morales's animated multiverse saga arrives in theaters, crafted specifically for IMAX.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Spider-Man:_Beyond_the_Spider-Verse",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Shrek 5",
+      "releaseDate": "2027-06-30",
+      "platform": "Peacock",
+      "studio": "Universal / DreamWorks Animation",
+      "genre": "Animation / Comedy",
+      "synopsis": "DreamWorks returns to Far Far Away for a fifth theatrical installment, streaming later on Peacock.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shrek_5",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Avengers: Secret Wars",
+      "releaseDate": "2027-12-17",
+      "platform": "Disney+",
+      "studio": "Marvel Studios / Disney",
+      "genre": "Superhero / Event",
+      "synopsis": "Marvel Studios' capstone Multiverse Saga theatrical event closes 2027 ahead of its Disney+ release.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Avengers:_Secret_Wars",
+      "sourceName": "Wikipedia"
+    }
+  ]
+}
