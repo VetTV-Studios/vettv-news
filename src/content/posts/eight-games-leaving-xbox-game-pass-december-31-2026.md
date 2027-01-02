@@ -9,6 +9,7 @@ type: news
 tags: ["Xbox Game Pass", "Xbox", "Square Enix", "Mana", "Final Fantasy", "Arkheron"]
 draft: false
 cover: "images/game-pass-leaving-dec-31.svg"
+updatedNotice: "Update (Jan. 2, 2027): All eight titles — including Arkheron (whose servers also closed), Final Fantasy, and the three Mana RPGs — have now rotated out of the Xbox Game Pass catalog as of Dec. 31, 2026."
 sources:
   - title: "GameRant, Dec 20, 2026: Xbox Game Pass Is Losing 8 Games on December 31"
     url: "https://gamerant.com/xbox-game-pass-losing-8-games-december-31/"

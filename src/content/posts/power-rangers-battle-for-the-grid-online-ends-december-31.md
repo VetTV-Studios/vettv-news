@@ -9,6 +9,7 @@ type: news
 tags: ['Power Rangers', 'fighting games', 'preservation']
 draft: false
 cover: "images/power-rangers-battle-for-the-grid-online-ends-december-31.svg"
+updatedNotice: "Update (Jan. 2, 2027): Online matchmaking, lobbies, crossplay, and leaderboards have now officially shut down as of Dec. 31, 2026. Existing owners retain offline Story, Arcade, Training, local Versus, and previously purchased DLC."
 sources:
   - title: "Nintendo Life: Power Rangers: Battle for the Grid developer nWay shuts down"
     url: "https://www.nintendolife.com/news/2026/12/power-rangers-battle-for-the-grid-developer-nway-shuts-down"
