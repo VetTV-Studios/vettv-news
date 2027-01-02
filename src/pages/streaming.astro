@@ -1,0 +1,191 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CAT_COLOR, SITE, sortPosts, url } from '../site';
+import tvData from '../data/tv-streaming.json';
+import moviesData from '../data/movies.json';
+
+const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1'));
+const streamingPosts = all.filter(
+  (p) =>
+    p.data.category === 'streaming' ||
+    p.data.category === 'entertainment' ||
+    p.data.tags.some((t) => /streaming|netflix|paramount|prime video|apple tv|peacock|max|disney\+|hulu|youtube tv|directv/i.test(t))
+).slice(0, 9);
+
+const streamingMovies = moviesData.upcoming.filter((m) => m.platform !== 'Theaters');
+const platforms = ['All', 'Netflix', 'Paramount+', 'Prime Video', 'Apple TV+', 'Peacock', 'Max', 'Disney+', 'Hulu'];
+
+const formatMovieDate = (m: { releaseDate: string; dateLabel?: string }) => {
+  if (m.dateLabel) return m.dateLabel;
+  const [y, mo, d] = m.releaseDate.split('-').map(Number);
+  return new Date(Date.UTC(y, mo - 1, d)).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+};
+
+const showLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${SITE.name} — 2027 Streaming TV Premieres & Returning Shows`,
+  itemListElement: tvData.shows.map((s, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'TVSeries',
+      name: s.title,
+      genre: s.genre,
+      description: s.synopsis,
+      url: s.sourceUrl,
+    },
+  })),
+};
+---
+<Base
+  title="Streaming TV, 2027 Premieres & Live TV Guide"
+  description="Track 2027 new and returning TV shows, streaming movie premieres, and live TV packages across Netflix, Paramount+, Prime Video, Apple TV+, Peacock, Max, Disney+, Hulu, YouTube TV, and DIRECTV Stream."
+  active="streaming"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(showLd)} />
+
+  <header class="page-head" style={`--desk:${CAT_COLOR.streaming}`}>
+    <p class="kicker" style={`--desk:${CAT_COLOR.streaming}`}>Streaming &amp; Live TV Desk · Updated {tvData.updatedAt}</p>
+    <h1 class="page-h">Streaming TV &amp; Live TV Guide</h1>
+    <p class="cat-desc">2027 premieres, returning seasons, and live-TV bundle news across Netflix, Paramount+, Prime Video, Apple TV+, Peacock, Max, Disney+, Hulu, YouTube TV, and DIRECTV Stream.</p>
+    <div class="wx-head-actions">
+      <a class="rail-btn" href="#tv-calendar">2027 TV Slate</a>
+      <a class="rail-btn-ghost" href="#live-tv-guide">YouTube TV &amp; DIRECTV</a>
+      <a class="rail-btn-ghost" href={url('movies')}>Movies Hub →</a>
+    </div>
+  </header>
+
+  <section class="sec-block" id="tv-calendar" aria-label="2027 New and Returning TV Shows">
+    <h2 class="sec" style={`--desk:${CAT_COLOR.streaming}`}><span>New &amp; Returning 2027 TV Shows</span><span class="sec-cta">{tvData.shows.length} tracked series</span></h2>
+    <p class="sec-desc">Filter premieres and returning seasons by streaming service. Release dates reflect studio announcements and may shift.</p>
+    <div class="filter-chips" data-tv-filters role="group" aria-label="Filter 2027 TV shows by streaming platform">
+      {platforms.map((pl, i) => (
+        <button type="button" class={`chip${i === 0 ? ' on' : ''}`} data-platform={pl}>{pl}</button>
+      ))}
+    </div>
+    <div class="movie-cal-wrap">
+      <table class="movie-cal-table">
+        <thead>
+          <tr>
+            <th>Premiere</th>
+            <th>Series</th>
+            <th>Platform</th>
+            <th>Status</th>
+            <th>Genre</th>
+            <th>Overview</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tvData.shows.map((s) => (
+            <tr data-tv-platform={s.platform}>
+              <td class="movie-cal-date">{s.premiere}</td>
+              <td class="movie-cal-title">
+                <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer"><strong>{s.title}</strong></a>
+              </td>
+              <td><span class="movie-plat">{s.platform}</span></td>
+              <td><span class={`tv-status ${s.status === 'New Series' ? 'tv-status--new' : 'tv-status--ret'}`}>{s.status}</span></td>
+              <td>{s.genre}</td>
+              <td>{s.synopsis}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <AdSlot placement="leaderboard" />
+
+  <section class="sec-block" id="live-tv-guide" aria-label="2027 Live TV Streaming Comparison">
+    <h2 class="sec" style="--desk:#0284c7"><span>Live TV Streaming Guide · YouTube TV &amp; DIRECTV Stream (2027)</span></h2>
+    <p class="sec-desc">Current pricing and news-focused skinny bundles across the two leading live-TV cable replacements. Verify promo rates directly with each provider.</p>
+    <div class="live-tv-grid">
+      {tvData.liveTv.map((prov) => (
+        <article class="live-tv-card">
+          <div class="live-tv-head">
+            <div>
+              <h3>{prov.provider}</h3>
+              <p class="movie-meta">{prov.tagline}</p>
+            </div>
+            <a class="rail-btn-ghost" href={prov.url} target="_blank" rel="noopener noreferrer">Official site →</a>
+          </div>
+          <div class="live-tv-plans">
+            {prov.plans.map((pl) => (
+              <div class="live-tv-plan">
+                <div class="live-tv-plan-top">
+                  <strong>{pl.name}</strong>
+                  <span class="live-tv-price">{pl.price}</span>
+                </div>
+                <p>{pl.notes}</p>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec-block" aria-label="Streaming Movies Coming in 2027">
+    <h2 class="sec" style={`--desk:${CAT_COLOR.movies}`}><span>Streaming Movies &amp; Platform Windows (2027)</span><a class="sec-cta" href={url('movies')}>Full Movies Hub →</a></h2>
+    <p class="sec-desc">Original streaming movies and major theatrical-to-SVOD windows slated across Netflix, Prime Video, Apple TV+, Hulu, Max, Peacock, Paramount+, and Disney+.</p>
+    <div class="movie-cal-wrap">
+      <table class="movie-cal-table">
+        <thead>
+          <tr>
+            <th>Window</th>
+            <th>Title</th>
+            <th>Platform</th>
+            <th>Studio</th>
+            <th>Genre</th>
+          </tr>
+        </thead>
+        <tbody>
+          {streamingMovies.map((m) => (
+            <tr>
+              <td class="movie-cal-date">{formatMovieDate(m)}</td>
+              <td class="movie-cal-title">
+                <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer"><strong>{m.title}</strong></a>
+              </td>
+              <td><span class="movie-plat">{m.platform}</span></td>
+              <td>{m.studio}</td>
+              <td>{m.genre}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {streamingPosts.length > 0 && (
+    <section class="sec-block" aria-label="Latest Streaming and TV Coverage">
+      <h2 class="sec" style={`--desk:${CAT_COLOR.entertainment}`}><span>Latest Streaming &amp; TV News</span><a class="sec-cta" href={url('entertainment')}>Entertainment desk →</a></h2>
+      <div class="latest-grid">
+        {streamingPosts.map((p) => <Card post={p} excerpt />)}
+      </div>
+    </section>
+  )}
+
+  <script is:inline>
+    (function () {
+      var bar = document.querySelector('[data-tv-filters]');
+      if (!bar) return;
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-platform]');
+        if (!b) return;
+        bar.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
+        var pf = b.getAttribute('data-platform');
+        document.querySelectorAll('[data-tv-platform]').forEach(function (row) {
+          row.hidden = pf !== 'All' && row.getAttribute('data-tv-platform') !== pf;
+        });
+      });
+    })();
+  </script>
+</Base>

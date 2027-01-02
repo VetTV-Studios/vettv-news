@@ -83,6 +83,46 @@
       ],
       "sourceUrl": "https://en.wikipedia.org/wiki/Jumanji:_Open_World",
       "sourceName": "Production & Release Record"
+    },
+    {
+      "slug": "the-take-2027-spotlight",
+      "title": "The Take",
+      "releaseDate": "2027-01-15",
+      "platform": "Netflix",
+      "studio": "Netflix",
+      "director": "Fernando Meirelles",
+      "rating": 4.0,
+      "verdict": "January 2027's marquee streaming thriller pairs City of God grit with an electric Manhattan heist ensemble.",
+      "summary": "Premiering January 15, 2027 on Netflix and in select theaters, Fernando Meirelles directs Robert Pattinson, Denzel Washington, and Daisy Edgar-Jones in a high-stakes crime thriller shaping up as the winter streaming spotlight. Score reflects pre-release critical preview & editorial anticipation — updated post-premiere.",
+      "pros": [
+        "Standout lead trio: Robert Pattinson, Denzel Washington, and Daisy Edgar-Jones",
+        "Kinetic heist framing under Fernando Meirelles' direction"
+      ],
+      "cons": [
+        "Full post-premiere verdict updates after Jan 15 global streaming drop"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Take_(2027_film)",
+      "sourceName": "Production & Release Record"
+    },
+    {
+      "slug": "pendulum-2027-spotlight",
+      "title": "Pendulum",
+      "releaseDate": "2027-01-01",
+      "platform": "Theaters",
+      "studio": "Vertical",
+      "director": "Mark Heyman",
+      "rating": 3.5,
+      "verdict": "An unsettling New Year's Day psychological thriller anchored by tense lead performances.",
+      "summary": "Kicking off the 2027 theatrical calendar on January 1, Vertical's horror-thriller pairs Joseph Gordon-Levitt and Phoebe Dynevor in an intimate, slow-burn mystery built for genre fans seeking dark January counter-programming.",
+      "pros": [
+        "Strong tension and mood-driven cinematography",
+        "Focused cast keeps the mystery tight"
+      ],
+      "cons": [
+        "Deliberate slow-burn pacing may test impatient thriller viewers"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pendulum_(2027_film)",
+      "sourceName": "Production & Release Record"
     }
   ],
   "upcoming": [
@@ -95,6 +135,16 @@
       "synopsis": "Psychological horror-thriller starring Joseph Gordon-Levitt and Phoebe Dynevor.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Pendulum_(2027_film)",
       "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The Wanted Man",
+      "releaseDate": "2027-01-06",
+      "platform": "Apple TV+",
+      "studio": "Apple Original Films",
+      "genre": "Crime / Thriller",
+      "synopsis": "Hugh Laurie headlines a taut crime-thriller debuting on Apple TV+ in early January.",
+      "sourceUrl": "https://tv.apple.com/",
+      "sourceName": "Apple TV+"
     },
     {
       "title": "Children of Blood and Bone",
@@ -127,6 +177,70 @@
       "sourceName": "Wikipedia"
     },
     {
+      "title": "Hope",
+      "releaseDate": "2027-01-22",
+      "platform": "Hulu",
+      "studio": "Searchlight / Hulu",
+      "genre": "Sci-Fi / Action",
+      "synopsis": "International sci-fi action feature co-starring Michael Fassbender and Alicia Vikander arriving on Hulu.",
+      "sourceUrl": "https://www.hulu.com/",
+      "sourceName": "Hulu"
+    },
+    {
+      "title": "It Ends",
+      "releaseDate": "2027-01-29",
+      "platform": "Hulu",
+      "studio": "Hulu Originals",
+      "genre": "Psychological Thriller",
+      "synopsis": "Mind-bending time-loop thriller following friends trapped on a never-ending highway.",
+      "sourceUrl": "https://www.hulu.com/",
+      "sourceName": "Hulu"
+    },
+    {
+      "title": "Just Picture It",
+      "releaseDate": "2027-01-29",
+      "dateLabel": "Late Jan 2027",
+      "platform": "Netflix",
+      "studio": "Netflix",
+      "genre": "Romantic Comedy",
+      "synopsis": "Netflix's headline late-January original romantic comedy joining the platform's Q1 movie slate.",
+      "sourceUrl": "https://www.netflix.com/",
+      "sourceName": "Netflix"
+    },
+    {
+      "title": "Our Fault: London",
+      "releaseDate": "2027-01-31",
+      "dateLabel": "Jan 2027",
+      "platform": "Prime Video",
+      "studio": "Amazon MGM Studios",
+      "genre": "Romance / Drama",
+      "synopsis": "Prime Video expands its popular young-adult romance franchise with a London-set installment.",
+      "sourceUrl": "https://www.primevideo.com/",
+      "sourceName": "Prime Video"
+    },
+    {
+      "title": "Primetime",
+      "releaseDate": "2027-01-31",
+      "dateLabel": "Jan 2027",
+      "platform": "Max",
+      "studio": "A24 / Max",
+      "genre": "Drama / Thriller",
+      "synopsis": "A24's buzzy Robert Pattinson feature arrives on Max following its theatrical run.",
+      "sourceUrl": "https://www.max.com/",
+      "sourceName": "Max"
+    },
+    {
+      "title": "Fleetwood Mac: The Chain",
+      "releaseDate": "2027-01-31",
+      "dateLabel": "Late Jan 2027",
+      "platform": "Apple TV+",
+      "studio": "Apple Original Films",
+      "genre": "Music Documentary",
+      "synopsis": "Feature documentary chronicling the history, rivalries, and recordings of Fleetwood Mac.",
+      "sourceUrl": "https://tv.apple.com/",
+      "sourceName": "Apple TV+"
+    },
+    {
       "title": "Ice Age: Boiling Point",
       "releaseDate": "2027-02-05",
       "platform": "Theaters",
@@ -144,6 +258,17 @@
       "genre": "Fantasy / Adventure",
       "synopsis": "Origins chapter of The Chronicles of Narnia launching Netflix's new film series with a theatrical-to-streaming rollout.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Narnia:_The_Magician%27s_Nephew",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Subversion",
+      "releaseDate": "2027-02-28",
+      "dateLabel": "Early Feb 2027",
+      "platform": "Prime Video",
+      "studio": "Amazon MGM Studios",
+      "genre": "Action / Thriller",
+      "synopsis": "Chris Hemsworth and Lily James star in a submarine thriller about a former Navy commander forced into dangerous waters.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Subversion_(film)",
       "sourceName": "Wikipedia"
     },
     {

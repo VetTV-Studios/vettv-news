@@ -15,7 +15,8 @@ const moviePosts = all.filter(
 ).slice(0, 9);
 
 const platforms = ['All', ...new Set(moviesData.upcoming.map((m) => m.platform))];
-const formatDate = (iso: string) => {
+const formatDate = (iso: string, dateLabel?: string) => {
+  if (dateLabel) return dateLabel;
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
     month: 'short',
@@ -25,7 +26,12 @@ const formatDate = (iso: string) => {
   });
 };
 
-const stars = (r: number) => '★'.repeat(Math.round(r)) + '☆'.repeat(Math.max(0, 5 - Math.round(r)));
+const stars = (r: number) => {
+  const full = Math.floor(r);
+  const half = r - full >= 0.5 ? 1 : 0;
+  const empty = Math.max(0, 5 - full - half);
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+};
 
 const reviewLd = {
   '@context': 'https://schema.org',
@@ -132,7 +138,7 @@ const reviewLd = {
         <tbody>
           {moviesData.upcoming.map((m) => (
             <tr data-movie-platform={m.platform}>
-              <td class="movie-cal-date">{formatDate(m.releaseDate)}</td>
+              <td class="movie-cal-date">{formatDate(m.releaseDate, m.dateLabel)}</td>
               <td class="movie-cal-title">
                 <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer"><strong>{m.title}</strong></a>
               </td>

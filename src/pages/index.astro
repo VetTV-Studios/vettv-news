@@ -28,6 +28,7 @@ import { dealPriceView } from '../deals';
 import historyEntries from '../data/this-day-in-history.json';
 import sundayComics from '../data/sunday-comics.json';
 import moviesData from '../data/movies.json';
+import tvData from '../data/tv-streaming.json';
 
 const ctNow = new Date();
 const ctParts = new Intl.DateTimeFormat('en-US', {
@@ -80,15 +81,22 @@ const SPOTLIGHT_ORDER = [
 ];
 const homeReviews = moviesData.reviews.slice(0, 3);
 const homeUpcomingMovies = moviesData.upcoming.slice(0, 4);
-const formatMovieDate = (iso: string) => {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+const homeUpcomingShows = tvData.shows.slice(0, 4);
+const formatMovieDate = (m: { releaseDate: string; dateLabel?: string }) => {
+  if (m.dateLabel) return m.dateLabel;
+  const [y, mo, d] = m.releaseDate.split('-').map(Number);
+  return new Date(Date.UTC(y, mo - 1, d)).toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
     timeZone: 'UTC',
   });
 };
-const movieStars = (r: number) => '★'.repeat(Math.round(r)) + '☆'.repeat(Math.max(0, 5 - Math.round(r)));
+const movieStars = (r: number) => {
+  const full = Math.floor(r);
+  const half = r - full >= 0.5 ? 1 : 0;
+  const empty = Math.max(0, 5 - full - half);
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+};
 const rails = SPOTLIGHT_ORDER
   .map((k) => [k, posts.filter((p) => p.data.category === k).slice(0, 5)] as const)
   .filter(([, ps]) => ps.length >= 2);
@@ -278,10 +286,10 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
         ))}
       </div>
       <div class="home-movies-cal">
-        <p class="side-heading">Next Up in 2027</p>
+        <p class="side-heading">Next Up Movies (2027)</p>
         {homeUpcomingMovies.map((m) => (
           <a class="home-movie-row" href={url('movies') + '#upcoming-calendar'}>
-            <span class="home-movie-date">{formatMovieDate(m.releaseDate)}</span>
+            <span class="home-movie-date">{formatMovieDate(m)}</span>
             <span class="home-movie-info">
               <strong>{m.title}</strong>
               <small>{m.platform} · {m.studio}</small>
@@ -290,8 +298,23 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
         ))}
         <div class="home-movie-links">
           <a href={url('movies')}>Full 2027 calendar →</a>
-          <a href={url('streaming')}>Streaming desk →</a>
+          <a href={url('streaming')}>Streaming Hub →</a>
         </div>
+      </div>
+    </div>
+    <div class="home-tv-strip" aria-label="2027 Streaming TV Premieres">
+      <div class="home-tv-strip-head">
+        <strong>Streaming TV Premieres (2027)</strong>
+        <a href={url('streaming')}>All {tvData.shows.length} shows + Live TV →</a>
+      </div>
+      <div class="home-tv-strip-grid">
+        {homeUpcomingShows.map((s) => (
+          <a class="home-tv-card" href={url('streaming') + '#tv-calendar'}>
+            <span class="movie-plat">{s.platform}</span>
+            <strong>{s.title}</strong>
+            <small>{s.premiere} · {s.status}</small>
+          </a>
+        ))}
       </div>
     </div>
   </section>

@@ -1,0 +1,287 @@
+{
+  "updatedAt": "2027-01-01",
+  "shows": [
+    {
+      "title": "The Twin",
+      "platform": "Netflix",
+      "status": "New Series",
+      "premiere": "Jan 1, 2027",
+      "genre": "Drama / Thriller",
+      "synopsis": "Netflix launches 2027 with a tense original drama mystery.",
+      "sourceUrl": "https://www.netflix.com/",
+      "sourceName": "Netflix"
+    },
+    {
+      "title": "The Wanted Man",
+      "platform": "Apple TV+",
+      "status": "New Series",
+      "premiere": "Jan 6, 2027",
+      "genre": "Crime / Thriller",
+      "synopsis": "Hugh Laurie leads Apple TV+'s winter crime thriller debut.",
+      "sourceUrl": "https://tv.apple.com/",
+      "sourceName": "Apple TV+"
+    },
+    {
+      "title": "The War Between the Land and the Sea",
+      "platform": "Disney+",
+      "status": "New Series",
+      "premiere": "Jan 6, 2027",
+      "genre": "Sci-Fi / Adventure",
+      "synopsis": "The Doctor Who spin-off brings UNIT and the Sea Devils to center stage on Disney+.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_War_Between_the_Land_and_the_Sea",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The Pitt (Season 3)",
+      "platform": "Max",
+      "status": "Returning",
+      "premiere": "Jan 7, 2027",
+      "genre": "Medical Drama",
+      "synopsis": "Real-time Pittsburgh emergency room drama returns for a third shift on Max.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Pitt",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Kaleb Off the Farm",
+      "platform": "Prime Video",
+      "status": "New Series",
+      "premiere": "Jan 8, 2027",
+      "genre": "Unscripted / Reality",
+      "synopsis": "Prime Video rolls out a new unscripted series starting January 8.",
+      "sourceUrl": "https://www.primevideo.com/",
+      "sourceName": "Prime Video"
+    },
+    {
+      "title": "3 Body Problem (Season 2)",
+      "platform": "Netflix",
+      "status": "Returning",
+      "premiere": "Jan 14, 2027",
+      "genre": "Sci-Fi / Epic",
+      "synopsis": "The ambitious global sci-fi adaptation deepens humanity's looming cosmic crisis.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/3_Body_Problem_(TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The Traitors US (Season 5)",
+      "platform": "Peacock",
+      "status": "Returning",
+      "premiere": "Jan 14, 2027",
+      "genre": "Reality Competition",
+      "synopsis": "Peacock's Emmy-winning Scottish castle deception competition returns with a fresh cast.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Traitors_(American_TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Blue Eye Samurai (Season 2)",
+      "platform": "Netflix",
+      "status": "Returning",
+      "premiere": "Jan 19, 2027",
+      "genre": "Animation / Action",
+      "synopsis": "Mizu's vengeance saga resumes in London with acclaimed animated swordplay.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blue_Eye_Samurai",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Mayor of Kingstown (Final Season)",
+      "platform": "Paramount+",
+      "status": "Returning",
+      "premiere": "Jan 2027",
+      "genre": "Crime Drama",
+      "synopsis": "Paramount+'s flagship Taylor Sheridan prison-town thriller wraps its final chapter.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mayor_of_Kingstown",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The One Piece",
+      "platform": "Netflix",
+      "status": "New Series",
+      "premiere": "Feb 4, 2027",
+      "genre": "Anime / Adventure",
+      "synopsis": "Netflix launches a fresh anime adaptation reimagining the opening saga of One Piece.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/One_Piece_(2023_TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Barbershop",
+      "platform": "Prime Video",
+      "status": "New Series",
+      "premiere": "Feb 10, 2027",
+      "genre": "Comedy",
+      "synopsis": "Series adaptation revisiting the beloved Chicago neighborhood barbershop.",
+      "sourceUrl": "https://www.primevideo.com/",
+      "sourceName": "Prime Video"
+    },
+    {
+      "title": "The Age of Innocence",
+      "platform": "Netflix",
+      "status": "New Series",
+      "premiere": "Feb 18, 2027",
+      "genre": "Period Drama",
+      "synopsis": "Prestige limited adaptation of Edith Wharton's Gilded Age classic.",
+      "sourceUrl": "https://www.netflix.com/",
+      "sourceName": "Netflix"
+    },
+    {
+      "title": "A Knight of the Seven Kingdoms",
+      "platform": "Max",
+      "status": "New Series",
+      "premiere": "Feb 2027",
+      "genre": "Fantasy / Drama",
+      "synopsis": "George R. R. Martin's Dunk and Egg tales expand the Game of Thrones universe on Max.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/A_Knight_of_the_Seven_Kingdoms_(TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Bridgerton (Season 4)",
+      "platform": "Netflix",
+      "status": "Returning",
+      "premiere": "May 2027",
+      "genre": "Romance / Period",
+      "synopsis": "Shondaland's hit Regency romance returns to Netflix in May 2027.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bridgerton",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The White Lotus (Season 4)",
+      "platform": "Max",
+      "status": "Returning",
+      "premiere": "Summer 2027",
+      "genre": "Satire / Drama",
+      "synopsis": "Mike White's anthology checks into the French Riviera for Summer 2027.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_White_Lotus",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Star Wars: Ahsoka (Season 2)",
+      "platform": "Disney+",
+      "status": "Returning",
+      "premiere": "2027 TBA",
+      "genre": "Sci-Fi / Adventure",
+      "synopsis": "Ahsoka Tano and Sabine Wren continue their arc against Grand Admiral Thrawn.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ahsoka_(TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Alien: Earth (Season 2)",
+      "platform": "Hulu",
+      "status": "Returning",
+      "premiere": "2027 TBA",
+      "genre": "Sci-Fi / Horror",
+      "synopsis": "Noah Hawley's FX/Hulu Xenomorph thriller returns for a second season.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alien:_Earth",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Invincible (New Season)",
+      "platform": "Prime Video",
+      "status": "Returning",
+      "premiere": "2027 TBA",
+      "genre": "Animation / Superhero",
+      "synopsis": "Mark Grayson faces escalating galactic threats in the next chapter on Prime Video.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Invincible_(TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Neuromancer",
+      "platform": "Prime Video",
+      "status": "New Series",
+      "premiere": "2027 TBA",
+      "genre": "Cyberpunk / Sci-Fi",
+      "synopsis": "Series adaptation of William Gibson's landmark cyberpunk novel.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Neuromancer_(TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Vought Rising",
+      "platform": "Prime Video",
+      "status": "New Series",
+      "premiere": "2027 TBA",
+      "genre": "Superhero / Satire",
+      "synopsis": "New prequel spinoff expanding The Boys universe into Vought's early history.",
+      "sourceUrl": "https://www.primevideo.com/",
+      "sourceName": "Prime Video"
+    },
+    {
+      "title": "The Lincoln Lawyer (New Season)",
+      "platform": "Netflix",
+      "status": "Returning",
+      "premiere": "2027 TBA",
+      "genre": "Legal Drama",
+      "synopsis": "Mickey Haller returns to Los Angeles courtrooms on Netflix in 2027.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Lincoln_Lawyer_(TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The Studio (New Season)",
+      "platform": "Apple TV+",
+      "status": "Returning",
+      "premiere": "2027 TBA",
+      "genre": "Comedy",
+      "synopsis": "Hollywood satire returns to Apple TV+ for another behind-the-scenes season.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Studio_(TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "The Morning Show (New Season)",
+      "platform": "Apple TV+",
+      "status": "Returning",
+      "premiere": "2027 TBA",
+      "genre": "Drama",
+      "synopsis": "Apple TV+'s flagship newsroom drama returns with new UBA power struggles.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Morning_Show",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Paradise (New Season)",
+      "platform": "Apple TV+",
+      "status": "Returning",
+      "premiere": "2027 TBA",
+      "genre": "Thriller / Drama",
+      "synopsis": "Conspiracy thriller resumes in 2027 following its breakout debut season.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Paradise_(2025_TV_series)",
+      "sourceName": "Wikipedia"
+    },
+    {
+      "title": "Superfakes",
+      "platform": "Peacock",
+      "status": "New Series",
+      "premiere": "2027 TBA",
+      "genre": "Crime / Drama",
+      "synopsis": "Luxury-counterfeit crime drama starring Lucy Liu heading to Peacock.",
+      "sourceUrl": "https://www.peacocktv.com/",
+      "sourceName": "Peacock"
+    },
+    {
+      "title": "Task (Season 2)",
+      "platform": "Max",
+      "status": "Returning",
+      "premiere": "2027 TBA",
+      "genre": "Crime Drama",
+      "synopsis": "Critically acclaimed crime drama returns for a second season on Max.",
+      "sourceUrl": "https://www.max.com/",
+      "sourceName": "Max"
+    }
+  ],
+  "liveTv": [
+    {
+      "provider": "YouTube TV",
+      "tagline": "Unlimited Cloud DVR · Base & Genre Mixes",
+      "url": "https://tv.youtube.com/",
+      "plans": [
+        { "name": "Base Plan", "price": "$89.99/mo", "notes": "100+ live channels including ABC, CBS, NBC, FOX, CNN, Fox News, MSNBC, CNBC, and BBC World News + unlimited DVR." },
+        { "name": "Sports + News Mix", "price": "$71.99/mo", "notes": "Targeted genre bundle focused on live sports networks and 24/7 news without full entertainment fluff." },
+        { "name": "News + Entertainment Mix", "price": "$62.99/mo", "notes": "Lower-cost tier pairing major cable news desks and local affiliates with lifestyle and drama channels." }
+      ]
+    },
+    {
+      "provider": "DIRECTV Stream",
+      "tagline": "Genre Packs & Traditional Cable-Style Guide",
+      "url": "https://www.directv.com/stream/",
+      "plans": [
+        { "name": "MyNews Pack", "price": "~$44.99/mo", "notes": "Skinny standalone news bundle covering breaking news, politics, local channels, and weather desks." },
+        { "name": "Duo: MyEntertainment + MyNews", "price": "~$74.99/mo", "notes": "Pairs top news networks (Fox News, MSNBC, and more) with core entertainment channels before promo discounts." },
+        { "name": "Entertainment (Signature)", "price": "~$94.99/mo", "notes": "Full base lineup with cable-style channel numbers and optional Gemini remote hardware." }
+      ]
+    }
+  ]
+}

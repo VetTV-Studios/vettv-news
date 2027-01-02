@@ -1804,6 +1804,92 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 .home-movie-links { display: flex; justify-content: space-between; gap: 10px; padding-top: 12px; font-size: 0.82rem; font-weight: 700; }
 .home-movie-links a { color: var(--accent); }
 
+/* Streaming TV Hub, Live TV Guide & Homepage TV Strip */
+.tv-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.tv-status--new { background: color-mix(in srgb, #7c3aed 16%, transparent); color: #7c3aed; border: 1px solid color-mix(in srgb, #7c3aed 35%, transparent); }
+.tv-status--ret { background: color-mix(in srgb, #0284c7 15%, transparent); color: #0284c7; border: 1px solid color-mix(in srgb, #0284c7 35%, transparent); }
+[data-theme="dark"] .tv-status--new { color: #c4b5fd; }
+[data-theme="dark"] .tv-status--ret { color: #7dd3fc; }
+
+.live-tv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.live-tv-card {
+  background: var(--paper-elev);
+  border: 1px solid var(--rule);
+  border-top: 3px solid #0284c7;
+  border-radius: var(--rad-lg);
+  padding: 20px;
+}
+.live-tv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.live-tv-head h3 { margin: 0 0 2px; font-size: 1.25rem; }
+.live-tv-plans { display: flex; flex-direction: column; gap: 12px; }
+.live-tv-plan {
+  background: var(--paper-alt);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad);
+  padding: 12px 14px;
+}
+.live-tv-plan-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.live-tv-price { font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.live-tv-plan p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+
+.home-tv-strip {
+  margin-top: 18px;
+  background: var(--paper-alt);
+  border: 1px solid var(--rule);
+  border-top: 3px solid #7c3aed;
+  border-radius: var(--rad-lg);
+  padding: 14px 16px 16px;
+}
+.home-tv-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.86rem;
+}
+.home-tv-strip-head strong { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; color: var(--ink); }
+.home-tv-strip-head a { color: var(--accent); font-weight: 700; }
+.home-tv-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-tv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--paper-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad);
+  padding: 12px;
+  color: var(--ink);
+}
+.home-tv-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.home-tv-card strong { font-size: 0.92rem; line-height: 1.25; }
+.home-tv-card small { font-size: 0.76rem; color: var(--muted); }
+
 /* ==========================================================================
    Mobile & Tablet Responsive Rules
    ========================================================================== */
@@ -1825,10 +1911,12 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   .home-desk,
   .article-layout,
   .home-movies-grid,
-  .wx-alerts-layout { grid-template-columns: 1fr; }
+  .wx-alerts-layout,
+  .live-tv-grid { grid-template-columns: 1fr; }
   .home-movies-revs,
   .wx-grid,
-  .closings-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .closings-dir,
+  .home-tv-strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rail { position: static; }
   .post { max-width: 100%; }
   .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1861,7 +1949,8 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
   .closings-dir,
   .movie-reviews-grid,
   .movie-pc,
-  .home-movies-revs { grid-template-columns: 1fr; }
+  .home-movies-revs,
+  .home-tv-strip-grid { grid-template-columns: 1fr; }
   .bar { min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .brand-logo { width: 54px; height: 32px; }
   .brand-title { font-size: 1.2rem; }
