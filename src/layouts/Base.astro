@@ -1,5 +1,5 @@
 ---
-import { SITE, ADSENSE, SOCIALS, CATS, CAT_DESC, SECTION_NAV, NAV_MORE, url, asset, ogImageMeta } from '../site';
+import { SITE, ADSENSE, SOCIALS, CATS, CAT_DESC, SECTION_NAV, NAV_MORE, WIRE_API_BASE, url, asset, ogImageMeta } from '../site';
 import '../styles/global.css';
 import Subscribe from '../components/Subscribe.astro';
 
@@ -37,7 +37,7 @@ const isMoreActive = moreKeys.has(active);
 
 const FOOT: [string, [string, string][]][] = [
   [
-    'News Desks',
+    'News & Weather',
     [
       ['Latest News', 'news'],
       ['National', 'national'],
@@ -45,25 +45,31 @@ const FOOT: [string, [string, string][]][] = [
       ['World', 'world'],
       ['Business', 'business'],
       ['Sports', 'sports'],
-      ['Entertainment', 'entertainment'],
-      ['Food & Recipes', 'food'],
+      ['WWE & AEW', 'wrestling'],
+      ['Weather (Live)', 'weather'],
+      ['School Closings', 'closings'],
       ['Full Archive', 'archive'],
       ['This Day in History', 'this-day-in-history'],
       ['Sunday Comics', 'sunday-comics'],
     ],
   ],
   [
-    'Tech & Gaming',
+    'Movies, Tech & Gaming',
     [
+      ['Movies & Reviews', 'movies'],
+      ['Streaming', 'streaming'],
+      ['Entertainment', 'entertainment'],
+      ['Creators & Social', 'creators'],
       ['Tech', 'tech'],
       ['Gaming', 'gaming'],
+      ['Consoles & Retro', 'consoles'],
       ['Handhelds', 'handhelds'],
       ['Windows', 'windows'],
       ['Linux & SteamOS', 'linux-steamos'],
       ['macOS', 'macos'],
+      ['Android & ChromeOS', 'android'],
       ['Open NT', 'open-nt'],
       ['Deals', 'deals'],
-      ['Guides & Reviews', 'guides'],
       ['Release Trackers', 'upcoming'],
     ],
   ],
@@ -184,6 +190,11 @@ const orgLd = isHome
       <span class="util-tag">Independent News Network · Verified &amp; Sourced</span>
     </span>
     <span class="util-r">
+      <a class="util-wx" id="util-wx" href={url('weather')}>
+        <span class="util-wx-dot" id="util-wx-dot" aria-hidden="true" hidden></span>
+        <span id="util-wx-text">Tama, IA · Weather</span>
+      </a>
+      <a href={url('closings')}>Closings</a>
       <a href={url('editorial-standards')}>Standards</a>
       <a href={url('about')}>About</a>
       <a href={asset('rss.xml')}>RSS</a>
@@ -205,7 +216,7 @@ const orgLd = isHome
       <img class="brand-logo" src={asset('brand/vettv-studios-logo-transparent.svg')} alt="VetTV Studios" width="76" height="43" />
       <span class="brand-wordmark">
         <span class="brand-title">VetTV <b>NEWS</b></span>
-        <span class="brand-sub">National · Politics · Tech · Gaming · Sports</span>
+        <span class="brand-sub">National · Politics · Movies · Tech · Gaming · Weather</span>
       </span>
     </a>
     <div class="bar-right">
@@ -249,16 +260,17 @@ const orgLd = isHome
 </nav>
 
 <div class="m-only m-drawer" id="m-drawer" aria-label="All sections">
-  <p class="m-drawer-h">News Desks</p>
-  {['news', 'national', 'politics', 'world', 'business', 'sports', 'entertainment', 'food'].map((k) => (
+  <p class="m-drawer-h">News, Weather &amp; Culture</p>
+  {['news', 'national', 'politics', 'world', 'business', 'movies', 'streaming', 'entertainment', 'sports', 'wrestling', 'creators', 'weather', 'food'].map((k) => (
     <a class={`m-sec ${active === k ? 'on' : ''}`} href={url(k)}><b>{CATS[k]}</b><small>{CAT_DESC[k]}</small></a>
   ))}
   <p class="m-drawer-h">Tech, Gaming &amp; Platforms</p>
-  {['tech', 'gaming', 'handhelds', 'windows', 'linux-steamos', 'macos', 'open-nt', 'deals', 'projects'].map((k) => (
+  {['tech', 'gaming', 'consoles', 'handhelds', 'windows', 'linux-steamos', 'macos', 'android', 'open-nt', 'deals', 'projects'].map((k) => (
     <a class={`m-sec ${active === k ? 'on' : ''}`} href={url(k)}><b>{CATS[k]}</b><small>{CAT_DESC[k]}</small></a>
   ))}
-  <p class="m-drawer-h">Newsroom &amp; Trackers</p>
+  <p class="m-drawer-h">Utilities, Trackers &amp; Newsroom</p>
   <div class="m-drawer-links">
+    <a href={url('closings')}>School Closings</a>
     <a href={url('guides')}>Guides</a>
     <a href={url('reviews')}>Reviews</a>
     <a href={url('upcoming')}>Upcoming</a>
@@ -269,6 +281,7 @@ const orgLd = isHome
     <a href={url('videos')}>Videos</a>
     <a href={url('tags')}>Topics</a>
     <a href={url('archive')}>Archive</a>
+    <a href={url('press')}>Press Kit</a>
     <a href={url('editorial-standards')}>Editorial Standards</a>
     <a href={url('about')}>About</a>
     <a href={asset('rss.xml')}>RSS</a>
@@ -352,6 +365,32 @@ const orgLd = isHome
       if(b)b.setAttribute('aria-expanded','false');
     }
   });
+</script>
+<script is:inline define:vars={{ wireApi: WIRE_API_BASE }}>
+  (function(){
+    var KEY='vettv-wx-v1';
+    function apply(d){
+      if(!d||!Array.isArray(d.periods)||!d.periods.length)return;
+      var p=d.periods[0];
+      var txt=document.getElementById('util-wx-text');
+      if(txt)txt.textContent='Tama, IA · '+p.temp+' · '+p.short;
+      var dot=document.getElementById('util-wx-dot');
+      if(dot&&Array.isArray(d.localAlerts)&&d.localAlerts.length)dot.hidden=false;
+      try{window.dispatchEvent(new CustomEvent('vettv:weather',{detail:d}));}catch(e){}
+    }
+    try{
+      var cached=JSON.parse(sessionStorage.getItem(KEY)||'null');
+      if(cached&&Date.now()-cached.ts<600000){apply(cached.data);return;}
+    }catch(e){}
+    fetch(wireApi+'/api/weather')
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(!d)return;
+        try{sessionStorage.setItem(KEY,JSON.stringify({ts:Date.now(),data:d}));}catch(e){}
+        apply(d);
+      })
+      .catch(function(){});
+  })();
 </script>
 <script is:inline>
   (function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.src='https://news.google.com/swg/js/v1/publisher.js';document.head.appendChild(s);}

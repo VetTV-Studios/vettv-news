@@ -4,44 +4,57 @@ import Base from '../layouts/Base.astro';
 import { SITE, url } from '../site';
 const storyCount = (await getCollection('posts', ({ data }) => !data.draft)).length;
 ---
-<Base title="Press & Media" description="Press and media information for VetTV News: masthead, coverage areas, brand reach, and media accreditation and credential verification contacts." ads={false}>
+<Base
+  title="Press & Media Accreditation Kit"
+  description="Official press, media accreditation, studio screener, review unit, and licensed wire/footage contact kit for VetTV News Network."
+  active="press"
+  ads={false}
+>
   <article class="post page-doc">
-    <p class="kicker">Press</p><h1>Press &amp; Media</h1>
+    <p class="kicker">Press &amp; Accreditation</p>
+    <h1>Press &amp; Media Kit</h1>
     <div class="prose">
-      <p>VetTV News is the independent news network of <b>VetTV Studios</b>, a veteran-owned, online-only studio based in Tama, Iowa. This page is for event organizers, publicists, and partners: who we are, what we cover, and how to verify our credentials.</p>
+      <p>VetTV News is the independent news network of <b>VetTV Studios</b>, a veteran-owned, online-only media studio based in Tama, Iowa. This kit is for movie studios, streaming platforms, game publishers, PR teams, wire agencies, and event organizers verifying our credentials or onboarding VetTV News to official press portals.</p>
 
-      <h2>Masthead</h2>
+      <h2>Masthead &amp; verification</h2>
       <p><b>Publisher:</b> VetTV Studios (veteran-owned, online-only), Tama, Iowa</p>
-      <p><b>Founder &amp; Editor:</b> <a href={url('authors/vet')}>Aaron "Vet" Bernstein</a></p>
-      <p><b>Press contact:</b> <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a></p>
-      <p><b>Website:</b> <a href="https://news.vettvstudios.com">news.vettvstudios.com</a></p>
+      <p><b>Founder &amp; Managing Editor:</b> <a href={url('authors/vet')}>Aaron "Vet" Bernstein</a></p>
+      <p><b>Press, PR &amp; accreditation desk:</b> <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a></p>
+      <p><b>Website:</b> <a href="https://news.vettvstudios.com">news.vettvstudios.com</a> · <b>Parent Studio:</b> <a href="https://www.vettvstudios.com">vettvstudios.com</a></p>
 
-      <h2>About the outlet</h2>
-      <p>VetTV News publishes daily across national, political, technology, gaming, sports, business, and entertainment desks. To date the newsroom has published <b>{storyCount} verified stories</b>. Every story links its primary sources, opinion pieces are clearly labeled, and our newsroom operates under our published <a href={url('editorial-standards')}>Editorial Standards &amp; Corrections Policy</a>.</p>
+      <h2>Outlet overview</h2>
+      <p>VetTV News publishes daily across national, politics, world, movies, streaming, tech, AI, gaming, consoles, retro, operating systems, sports, wrestling, creator/social platforms, weather, and local Iowa reporting. To date the newsroom has published <b>{storyCount} verified stories</b>. Every article cites primary sources, opinion and review pieces are clearly labeled, and all reporting adheres to our published <a href={url('editorial-standards')}>Editorial Standards &amp; Corrections Policy</a>.</p>
 
-      <h2>What we cover</h2>
+      <h2>Coverage desks</h2>
       <ul>
-        <li><b>National &amp; Politics</b> — U.S. national news, Congress, federal policy, courts, elections, and public-interest reporting.</li>
-        <li><b>Gaming &amp; Technology</b> — industry news and releases across Xbox, PlayStation, Nintendo, and PC, plus AI, retro gaming, emulation, handhelds, Windows, Linux &amp; SteamOS, and macOS.</li>
-        <li><b>Business &amp; Entertainment</b> — corporate earnings, IPOs, mergers, film, streaming, music, and creator economy news.</li>
-        <li><b>Sports</b> — live leagues, motorsport, combat sports, wrestling, and sports media rights.</li>
-        <li><b>Events &amp; Local News</b> — conventions, expos, product launches, and Tama / Iowa community reporting.</li>
+        <li><b>Breaking, National, World &amp; Politics</b> — U.S. national news, Congress, federal policy, courts, defense, elections, and global developments.</li>
+        <li><b>Movies, Streaming &amp; Entertainment</b> — Hollywood theatrical releases, box office, upcoming calendars, new release reviews, and platform coverage across Netflix, Paramount+, DirecTV Stream, Peacock, Prime Video, Apple TV+, YouTube TV, Hulu, and Max.</li>
+        <li><b>Gaming, Consoles &amp; Retro</b> — Xbox, Nintendo, PlayStation, SEGA, PC, handhelds, retro preservation, and open-source emulation releases.</li>
+        <li><b>Tech, AI &amp; Operating Systems</b> — Windows, macOS, Linux (Ubuntu, Mint, Fedora, CachyOS, Bazzite, SteamOS), Android, GoogleBook / ChromeOS, iOS, AI, and GitHub.</li>
+        <li><b>Sports &amp; Pro Wrestling</b> — NFL, college sports, MLB, NHL, WWE, AEW, NXT, ROH, and sports media rights.</li>
+        <li><b>Creators &amp; Social Media</b> — YouTube, Twitch, Kick, Rumble, X, Threads, Facebook, Instagram, Bluesky, and Mastodon.</li>
+        <li><b>Weather &amp; Community Utility</b> — Live NWS forecasts and severe alerts for Tama, Iowa &amp; the U.S., plus local Iowa school closings &amp; delays.</li>
       </ul>
 
+      <h2>Studio, film &amp; streaming press portals</h2>
+      <p>We cover theatrical and streaming premieres year-round through our dedicated <a href={url('movies')}>Movies Hub</a> and <a href={url('streaming')}>Streaming Desk</a>. Film distributors, theatrical studios, and streaming publicity teams can send press-portal invitations, embargoed press releases, official high-resolution stills, trailer links, and digital screener access directly to <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a>.</p>
+
+      <h2>Game publisher &amp; hardware review units</h2>
+      <p>Game publishers, indie studios, and hardware makers wishing to share press kits, review codes, or loaner hardware for coverage on VetTV News and VetTV Studios channels may contact <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a>. All disclosures, embargoes, loaner terms, and scoring methodology follow our <a href={url('review-policy')}>Review Policy</a>.</p>
+
+      <h2>Licensed photography, wire &amp; broadcast footage</h2>
+      <p>VetTV News strictly publishes verified public-domain photography, official studio/government press-kit assets, or properly licensed media — never unverified third-party hotlinks or fabricated news imagery. Wire services, photo agencies, and broadcast partners offering editorial licensing or press-pool access can reach the desk at <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a>.</p>
+
       <h2>Brand reach</h2>
-      <p>VetTV News is part of the wider VetTV Studios brand. Brand reach across the studio's channels:</p>
+      <p>VetTV News is part of the wider VetTV Studios network across YouTube and social channels:</p>
       <ul>
-        <li><b>YouTube</b> (<a href="https://www.youtube.com/@VetTVRetro" target="_blank" rel="noopener">@VetTVRetro</a>) — 49,775 subscribers and about 2.7 million views in a 28-day window (Dec 16, 2026).</li>
+        <li><b>YouTube</b> (<a href="https://www.youtube.com/@VetTVRetro" target="_blank" rel="noopener">@VetTVRetro</a>) — 49,775 subscribers and ~2.7 million views in a 28-day window (Dec 16, 2026).</li>
         <li><b>Threads</b> (@the_vetx) — ~9,500 followers.</li>
         <li><b>X</b> (<a href="https://x.com/The_VetX" target="_blank" rel="noopener">@The_VetX</a>) and <b>Facebook</b> (VetGamingTV) — active daily.</li>
       </ul>
 
-      <h2>Media accreditation</h2>
-      <p>VetTV News seeks media accreditation for the conventions, expos, launches, and events it covers, and our coverage runs on this site and across the VetTV Studios channels above. Event organizers can reach the desk any time at <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a> — accreditation requests, press releases, review materials, and interview requests are all welcome there. How review copies, samples, scores, and disclosures are handled is set out in our <a href={url('review-policy')}>Review Policy</a>.</p>
-      <p><b>Credential verification:</b> to verify a VetTV News press credential or confirm that someone is on assignment for us, email <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a>. Verification requests are answered via that email.</p>
-
-      <h2>Corrections &amp; contact</h2>
-      <p>Material corrections carry a visible <b>Updated</b> notice on the article. Tips, corrections, and questions are welcome at <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a>, or see our <a href={url('contact')}>contact page</a>, <a href={url('editorial-standards')}>editorial standards</a>, and <a href={url('official-links')}>official links</a>.</p>
+      <h2>Event accreditation &amp; credential verification</h2>
+      <p>Event organizers can verify any VetTV News press credential or confirm an active assignment by emailing <a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a>. Requests are answered directly by the managing desk. See also our <a href={url('contact')}>Contact page</a>, <a href={url('editorial-standards')}>Editorial Standards</a>, and <a href={url('official-links')}>Official Links</a>.</p>
     </div>
   </article>
 </Base>

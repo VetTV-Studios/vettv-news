@@ -7,9 +7,11 @@ import AdSlot from '../../components/AdSlot.astro';
 import { CATS, CAT_DESC, CAT_COLOR, TYPE_LABEL, sortPosts, url, CATEGORY_PAGE_SIZE } from '../../site';
 
 export async function getStaticPaths({ paginate }) {
+  const CUSTOM_HUB_CATEGORIES = new Set(['movies', 'weather', 'streaming']);
   const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1'));
   const paths = [];
   for (const category of Object.keys(CATS)) {
+    if (CUSTOM_HUB_CATEGORIES.has(category)) continue;
     const list = category === 'news' ? [...all] : all.filter((p) => p.data.category === category);
     if (list.length === 0) {
       paths.push({

@@ -7,6 +7,8 @@ export const SITE = {
   location: 'Tama, Iowa',
 };
 
+export const WIRE_API_BASE = 'https://vettv-news-wire-monitor.vetgaming1982.workers.dev';
+
 export const ADSENSE = {
   client: 'ca-pub-4379783347692696',
   slots: {
@@ -45,6 +47,13 @@ export const CATS: Record<string, string> = {
   'open-nt': 'Open NT',
   deals: 'Deals',
   projects: 'Projects',
+  movies: 'Movies',
+  streaming: 'Streaming',
+  consoles: 'Consoles & Retro',
+  wrestling: 'WWE & AEW',
+  android: 'Android & ChromeOS',
+  weather: 'Weather',
+  creators: 'Creators & Social',
 };
 
 // Desk-specific accent colors for crisp editorial hierarchy.
@@ -66,6 +75,13 @@ export const CAT_COLOR: Record<string, string> = {
   'open-nt': '#4f46e5',
   deals: '#047857',
   projects: '#7e22ce',
+  movies: '#9f1239',
+  streaming: '#7c3aed',
+  consoles: '#e11d48',
+  wrestling: '#d97706',
+  android: '#16a34a',
+  weather: '#0284c7',
+  creators: '#db2777',
 };
 
 export const TYPE_LABEL: Record<string, string> = {
@@ -82,23 +98,31 @@ export const SECTION_NAV: [string, string][] = [
   ['news', 'Latest'],
   ['national', 'National'],
   ['politics', 'Politics'],
+  ['movies', 'Movies'],
+  ['streaming', 'Streaming'],
   ['tech', 'Tech'],
   ['gaming', 'Gaming'],
+  ['consoles', 'Consoles'],
   ['sports', 'Sports'],
-  ['business', 'Business'],
-  ['entertainment', 'Entertainment'],
-  ['food', 'Food'],
-  ['handhelds', 'Handhelds'],
+  ['weather', 'Weather'],
   ['deals', 'Deals'],
 ];
 
 // Secondary desks & specialty beats in the "More" dropdown and mobile drawer.
 export const NAV_MORE: [string, string][] = [
   ['world', 'World'],
+  ['business', 'Business'],
+  ['entertainment', 'Entertainment'],
+  ['wrestling', 'WWE & AEW'],
+  ['creators', 'Creators & Social'],
+  ['handhelds', 'Handhelds'],
   ['windows', 'Windows'],
   ['linux-steamos', 'Linux & SteamOS'],
   ['macos', 'macOS'],
+  ['android', 'Android & ChromeOS'],
   ['open-nt', 'Open NT'],
+  ['food', 'Food & Recipes'],
+  ['closings', 'School Closings'],
   ['projects', 'Projects'],
   ['guides', 'Guides'],
   ['reviews', 'Reviews'],
@@ -217,6 +241,13 @@ export const CAT_DESC: Record<string, string> = {
   'open-nt': 'Open-source Windows-compatible operating systems: ReactOS, NT forks, and compatibility projects.',
   deals: 'Verified game, hardware, and freebie deals with real prices, discounts, and expiration deadlines.',
   projects: "Dev logs, builds, and progress reports from VetTV Studios' own software and engineering experiments.",
+  movies: 'Hollywood theatrical releases, box office, trailers, upcoming release calendar, and new movie release reviews.',
+  streaming: 'Netflix, Paramount+, DirecTV Stream, Peacock, Prime Video, Apple TV+, YouTube TV, Hulu, and Max updates and originals.',
+  consoles: 'Xbox, Nintendo, PlayStation, SEGA, retro console hardware, game preservation, and emulation releases.',
+  wrestling: 'WWE, AEW, NXT, ROH, pay-per-view results, contract news, and pro-wrestling analysis.',
+  android: 'Android, GoogleBook / ChromeOS, Pixel hardware, mobile OS updates, and app ecosystem reporting.',
+  weather: 'Tama, Iowa local forecasts, active county advisories, and U.S. national severe weather coverage.',
+  creators: 'Twitch, YouTube, Kick, Rumble, X, Threads, Facebook, Instagram, Bluesky, and Mastodon platform news.',
 };
 
 export const HOME_FEED_SIZE = 18;

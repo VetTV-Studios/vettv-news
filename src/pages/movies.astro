@@ -1,0 +1,180 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CAT_COLOR, SITE, sortPosts, url } from '../site';
+import moviesData from '../data/movies.json';
+
+const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1'));
+const moviePosts = all.filter(
+  (p) =>
+    p.data.category === 'movies' ||
+    p.data.category === 'entertainment' ||
+    p.data.tags.some((t) => /movie|film|cinema|hollywood|box office|netflix|paramount|streaming|disney|marvel/i.test(t))
+).slice(0, 9);
+
+const platforms = ['All', ...new Set(moviesData.upcoming.map((m) => m.platform))];
+const formatDate = (iso: string, dateLabel?: string) => {
+  if (dateLabel) return dateLabel;
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+};
+
+const stars = (r: number) => {
+  const full = Math.floor(r);
+  const half = r - full >= 0.5 ? 1 : 0;
+  const empty = Math.max(0, 5 - full - half);
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+};
+
+const reviewLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${SITE.name} — New Movie Release Reviews`,
+  itemListElement: moviesData.reviews.map((rev, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'Review',
+      name: `${rev.title} Review`,
+      reviewBody: rev.summary,
+      datePublished: rev.releaseDate,
+      author: { '@type': 'Organization', name: SITE.name },
+      itemReviewed: {
+        '@type': 'Movie',
+        name: rev.title,
+        director: { '@type': 'Person', name: rev.director },
+        dateCreated: rev.releaseDate,
+        productionCompany: { '@type': 'Organization', name: rev.studio },
+      },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: rev.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    },
+  })),
+};
+---
+<Base
+  title="Movies, Upcoming Releases & Reviews"
+  description="Latest Hollywood theatrical releases, streaming debuts across Netflix, Paramount+, Prime Video, Apple TV+, Peacock, Max, and Disney+, plus new movie release reviews."
+  active="movies"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(reviewLd)} />
+
+  <header class="page-head" style={`--desk:${CAT_COLOR.movies}`}>
+    <p class="kicker" style={`--desk:${CAT_COLOR.movies}`}>Film &amp; Streaming Desk · Updated {moviesData.updatedAt}</p>
+    <h1 class="page-h">Movies &amp; Release Calendar</h1>
+    <p class="cat-desc">The latest Hollywood theatrical releases, streaming debuts, upcoming 2027 slate, and editorial reviews — covering theaters, Netflix, Paramount+, Prime Video, Apple TV+, Peacock, Max, and Disney+.</p>
+    <div class="wx-head-actions">
+      <a class="rail-btn" href="#movie-reviews">New Release Reviews</a>
+      <a class="rail-btn-ghost" href="#upcoming-calendar">2027 Calendar</a>
+      <a class="rail-btn-ghost" href={url('streaming')}>Streaming News →</a>
+    </div>
+  </header>
+
+  <section class="sec-block" id="movie-reviews" aria-label="New Movie Release Reviews">
+    <h2 class="sec" style={`--desk:${CAT_COLOR.movies}`}><span>New Movie Release Reviews</span><span class="sec-cta">{moviesData.reviews.length} reviews</span></h2>
+    <p class="sec-desc">Editorial scores and critical takeaways for major theatrical and streaming releases. How scores work: <a href={url('review-policy')}>Review Policy</a>.</p>
+    <div class="movie-reviews-grid">
+      {moviesData.reviews.map((rev) => (
+        <article class="movie-review-card" id={`review-${rev.slug}`}>
+          <div class="movie-review-top">
+            <span class="movie-plat">{rev.platform}</span>
+            <span class="movie-rating" aria-label={`Rated ${rev.rating} out of 5 stars`}>
+              <b>{stars(rev.rating)}</b> {rev.rating.toFixed(1)}/5
+            </span>
+          </div>
+          <h3>{rev.title}</h3>
+          <p class="movie-meta">{rev.studio} · Dir. {rev.director} · Released {formatDate(rev.releaseDate)}</p>
+          <p class="movie-verdict">“{rev.verdict}”</p>
+          <p class="movie-summary">{rev.summary}</p>
+          <div class="movie-pc">
+            <div>
+              <strong>What works</strong>
+              <ul>{rev.pros.map((p) => <li>{p}</li>)}</ul>
+            </div>
+            <div>
+              <strong>Drawbacks</strong>
+              <ul>{rev.cons.map((c) => <li>{c}</li>)}</ul>
+            </div>
+          </div>
+          <p class="history-card-src"><a href={rev.sourceUrl} target="_blank" rel="noopener noreferrer">{rev.sourceName} →</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <AdSlot placement="leaderboard" />
+
+  <section class="sec-block" id="upcoming-calendar" aria-label="Upcoming 2027 Movie Release Calendar">
+    <h2 class="sec" style={`--desk:${CAT_COLOR.streaming}`}><span>Upcoming 2027 Releases Calendar</span><span class="sec-cta">{moviesData.upcoming.length} confirmed dates</span></h2>
+    <p class="sec-desc">Filter confirmed theatrical and streaming release windows by platform. Dates reflect studio schedules and may shift.</p>
+    <div class="filter-chips" data-movie-filters role="group" aria-label="Filter upcoming movies by platform">
+      {platforms.map((pl, i) => (
+        <button type="button" class={`chip${i === 0 ? ' on' : ''}`} data-platform={pl}>{pl}</button>
+      ))}
+    </div>
+    <div class="movie-cal-wrap">
+      <table class="movie-cal-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Title</th>
+            <th>Platform</th>
+            <th>Studio</th>
+            <th>Genre</th>
+            <th>Overview</th>
+          </tr>
+        </thead>
+        <tbody>
+          {moviesData.upcoming.map((m) => (
+            <tr data-movie-platform={m.platform}>
+              <td class="movie-cal-date">{formatDate(m.releaseDate, m.dateLabel)}</td>
+              <td class="movie-cal-title">
+                <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer"><strong>{m.title}</strong></a>
+              </td>
+              <td><span class="movie-plat">{m.platform}</span></td>
+              <td>{m.studio}</td>
+              <td>{m.genre}</td>
+              <td>{m.synopsis}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {moviePosts.length > 0 && (
+    <section class="sec-block" aria-label="Latest Movie and Entertainment Coverage">
+      <h2 class="sec" style={`--desk:${CAT_COLOR.entertainment}`}><span>Latest Film &amp; Entertainment Coverage</span><a class="sec-cta" href={url('entertainment')}>Entertainment desk →</a></h2>
+      <div class="latest-grid">
+        {moviePosts.map((p) => <Card post={p} excerpt />)}
+      </div>
+    </section>
+  )}
+
+  <script is:inline>
+    (function () {
+      var bar = document.querySelector('[data-movie-filters]');
+      if (!bar) return;
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-platform]');
+        if (!b) return;
+        bar.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
+        var pf = b.getAttribute('data-platform');
+        document.querySelectorAll('[data-movie-platform]').forEach(function (row) {
+          row.hidden = pf !== 'All' && row.getAttribute('data-movie-platform') !== pf;
+        });
+      });
+    })();
+  </script>
+</Base>

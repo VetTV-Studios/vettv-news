@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CAT_COLOR, WIRE_API_BASE, sortPosts, url } from '../site';
+
+const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft || process.env.SHOW_DRAFTS === '1'));
+const weatherPosts = all.filter(
+  (p) =>
+    p.data.category === 'weather' ||
+    p.data.tags.some((t) => /weather|storm|tornado|blizzard|hurricane|forecast/i.test(t))
+).slice(0, 9);
+---
+<Base
+  title="Local & National Weather Desk"
+  description="Live Tama, Iowa 7-day NWS forecast, active local advisories, and U.S. severe weather alerts — updated automatically every 15 minutes from the National Weather Service."
+  active="weather"
+>
+  <header class="page-head" style={`--desk:${CAT_COLOR.weather}`}>
+    <p class="kicker" style={`--desk:${CAT_COLOR.weather}`}>Live NWS Telemetry · Updated Every 15 Minutes</p>
+    <h1 class="page-h">Local &amp; National Weather</h1>
+    <p class="cat-desc">Real-time National Weather Service forecasts for Tama, Iowa alongside active local advisories and Extreme/Severe alerts across the United States.</p>
+    <div class="wx-head-actions">
+      <a class="rail-btn" href={url('closings')}>Iowa School Closings &amp; Delays →</a>
+      <a class="rail-btn-ghost" href="https://www.weather.gov/dmx/" target="_blank" rel="noopener">NWS Des Moines</a>
+      <a class="rail-btn-ghost" href="https://radar.weather.gov/" target="_blank" rel="noopener">Live National Radar</a>
+    </div>
+  </header>
+
+  <section class="wx-board" aria-label="Live Tama Iowa forecast and alerts">
+    <div class="wx-status-row">
+      <span class="wx-location">Tama, Iowa <small>(41.96°N, 92.58°W)</small></span>
+      <span class="wx-updated" id="wx-updated">Connecting to National Weather Service feed…</span>
+    </div>
+
+    <div class="wx-grid" id="wx-periods" aria-live="polite">
+      <div class="wx-period wx-period--skeleton"><strong>Forecast loading</strong><span>NWS forecast periods refresh automatically.</span></div>
+      <div class="wx-period wx-period--skeleton"><strong>Wind &amp; Sky</strong><span>Checking current Tama County conditions.</span></div>
+      <div class="wx-period wx-period--skeleton"><strong>Extended Outlook</strong><span>6-period local briefing from api.weather.gov.</span></div>
+    </div>
+  </section>
+
+  <div class="wx-alerts-layout">
+    <section class="wx-alert-panel" aria-label="Local Tama County weather alerts">
+      <h2 class="sec" style="--desk:#0284c7"><span>Tama County &amp; Local Alerts</span></h2>
+      <div id="wx-local-alerts" class="wx-alert-list">
+        <p class="wx-alert-empty">Checking active National Weather Service advisories for Tama, Iowa…</p>
+      </div>
+    </section>
+
+    <section class="wx-alert-panel" aria-label="National severe weather alerts">
+      <h2 class="sec" style="--desk:#b91c1c"><span>U.S. Extreme &amp; Severe Alerts</span></h2>
+      <div id="wx-national-alerts" class="wx-alert-list">
+        <p class="wx-alert-empty">Loading active severe and extreme weather warnings across the United States…</p>
+      </div>
+    </section>
+  </div>
+
+  <AdSlot placement="leaderboard" />
+
+  {weatherPosts.length > 0 && (
+    <section class="sec-block" aria-label="Weather reporting">
+      <h2 class="sec" style={`--desk:${CAT_COLOR.weather}`}><span>Weather Reporting</span><a class="sec-cta" href={url('national')}>National desk →</a></h2>
+      <div class="latest-grid">
+        {weatherPosts.map((p) => <Card post={p} excerpt />)}
+      </div>
+    </section>
+  )}
+
+  <script is:inline define:vars={{ wireApi: WIRE_API_BASE }}>
+    (function () {
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function fmtTime(iso) {
+        if (!iso) return '';
+        try {
+          return new Date(iso).toLocaleString('en-US', {
+            timeZone: 'America/Chicago',
+            month: 'short',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+          }) + ' CT';
+        } catch (e) { return iso; }
+      }
+      function render(data) {
+        var upd = document.getElementById('wx-updated');
+        if (upd && data.updatedAt) upd.textContent = 'Updated ' + fmtTime(data.updatedAt) + ' · Source: NWS';
+
+        var periodsEl = document.getElementById('wx-periods');
+        if (periodsEl && Array.isArray(data.periods) && data.periods.length) {
+          periodsEl.innerHTML = data.periods.map(function (p, i) {
+            return '<article class="wx-period' + (i === 0 ? ' wx-period--now' : '') + '">'
+              + '<p class="wx-period-name">' + esc(p.name) + '</p>'
+              + '<p class="wx-period-temp">' + esc(p.temp) + '</p>'
+              + '<p class="wx-period-short">' + esc(p.short) + '</p>'
+              + '<p class="wx-period-wind">Wind: ' + esc(p.wind) + '</p>'
+              + '</article>';
+          }).join('');
+        }
+
+        var localEl = document.getElementById('wx-local-alerts');
+        if (localEl) {
+          var la = Array.isArray(data.localAlerts) ? data.localAlerts : [];
+          if (!la.length) {
+            localEl.innerHTML = '<div class="wx-alert wx-alert--clear"><strong>All Clear</strong><p>No active National Weather Service watches, warnings, or advisories for Tama, Iowa right now.</p></div>';
+          } else {
+            localEl.innerHTML = la.map(function (a) {
+              return '<article class="wx-alert wx-alert--warn">'
+                + '<div class="wx-alert-top"><span class="wx-sev">' + esc(a.severity || 'Alert') + '</span><strong>' + esc(a.event) + '</strong></div>'
+                + '<p>' + esc(a.headline) + '</p>'
+                + '<small>' + esc(a.area) + (a.ends ? ' · Until ' + fmtTime(a.ends) : '') + '</small>'
+                + '</article>';
+            }).join('');
+          }
+        }
+
+        var natEl = document.getElementById('wx-national-alerts');
+        if (natEl) {
+          var na = Array.isArray(data.nationalAlerts) ? data.nationalAlerts : [];
+          if (!na.length) {
+            natEl.innerHTML = '<div class="wx-alert wx-alert--clear"><strong>No Extreme/Severe Warnings</strong><p>No active national Extreme or Severe alerts returned by NWS at this check.</p></div>';
+          } else {
+            natEl.innerHTML = na.map(function (a) {
+              var cls = String(a.severity || '').toLowerCase() === 'extreme' ? 'wx-alert--extreme' : 'wx-alert--warn';
+              return '<article class="wx-alert ' + cls + '">'
+                + '<div class="wx-alert-top"><span class="wx-sev">' + esc(a.severity || 'Severe') + '</span><strong>' + esc(a.event) + '</strong></div>'
+                + '<p>' + esc(a.headline) + '</p>'
+                + '<small>' + esc(a.area) + (a.ends ? ' · Until ' + fmtTime(a.ends) : '') + '</small>'
+                + '</article>';
+            }).join('');
+          }
+        }
+      }
+
+      fetch(wireApi + '/api/weather')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(render)
+        .catch(function () {
+          var upd = document.getElementById('wx-updated');
+          if (upd) upd.textContent = 'Live feed temporarily unavailable — use NWS Des Moines directly above.';
+        });
+    })();
+  </script>
+</Base>

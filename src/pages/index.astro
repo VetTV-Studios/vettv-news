@@ -9,6 +9,7 @@ import {
   CAT_DESC,
   CAT_COLOR,
   TYPE_LABEL,
+  WIRE_API_BASE,
   url,
   asset,
   coverSrc,
@@ -26,6 +27,8 @@ import { TRACKERS, activeRows, sortRows } from '../tracker';
 import { dealPriceView } from '../deals';
 import historyEntries from '../data/this-day-in-history.json';
 import sundayComics from '../data/sunday-comics.json';
+import moviesData from '../data/movies.json';
+import tvData from '../data/tv-streaming.json';
 
 const ctNow = new Date();
 const ctParts = new Intl.DateTimeFormat('en-US', {
@@ -57,18 +60,43 @@ const SPOTLIGHT_ORDER = [
   'national',
   'tech',
   'gaming',
+  'consoles',
+  'movies',
+  'streaming',
   'business',
   'entertainment',
+  'wrestling',
+  'creators',
   'food',
   'sports',
+  'weather',
   'handhelds',
   'windows',
   'linux-steamos',
+  'android',
   'world',
   'macos',
   'open-nt',
   'projects',
 ];
+const homeReviews = moviesData.reviews.slice(0, 3);
+const homeUpcomingMovies = moviesData.upcoming.slice(0, 4);
+const homeUpcomingShows = tvData.shows.slice(0, 4);
+const formatMovieDate = (m: { releaseDate: string; dateLabel?: string }) => {
+  if (m.dateLabel) return m.dateLabel;
+  const [y, mo, d] = m.releaseDate.split('-').map(Number);
+  return new Date(Date.UTC(y, mo - 1, d)).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+};
+const movieStars = (r: number) => {
+  const full = Math.floor(r);
+  const half = r - full >= 0.5 ? 1 : 0;
+  const empty = Math.max(0, 5 - full - half);
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+};
 const rails = SPOTLIGHT_ORDER
   .map((k) => [k, posts.filter((p) => p.data.category === k).slice(0, 5)] as const)
   .filter(([, ps]) => ps.length >= 2);
@@ -107,6 +135,17 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
         </a>
       ))}
     </div>
+  </div>
+
+  <div class="wx-bar" aria-label="Live weather and local school closings">
+    <a class="wx-bar-wx" href={url('weather')}>
+      <span class="wx-bar-badge">Weather</span>
+      <span id="home-wx-summary">Tama, Iowa · Live NWS Forecast &amp; U.S. Severe Alerts</span>
+    </a>
+    <a class="wx-bar-close" href={url('closings')}>
+      <span class="wx-bar-badge wx-bar-badge--amber">Closings</span>
+      <span id="home-closings-summary">Iowa School Closings &amp; Delays</span>
+    </a>
   </div>
 
   <section class="top-stories" aria-label="Top stories">
@@ -228,6 +267,57 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
       </div>
     </aside>
   </div>
+
+  <section class="sec-block" aria-label="Movies and Streaming Spotlight">
+    <h2 class="sec" style={`--desk:${CAT_COLOR.movies}`}><span>Movies &amp; Streaming</span><a class="sec-cta" href={url('movies')}>Open Movies Hub →</a></h2>
+    <p class="sec-desc">New release reviews and upcoming 2027 theatrical &amp; streaming debuts across Netflix, Paramount+, Prime Video, Peacock, Max, and Disney+.</p>
+    <div class="home-movies-grid">
+      <div class="home-movies-revs">
+        {homeReviews.map((rev) => (
+          <article class="home-movie-card">
+            <div class="movie-review-top">
+              <span class="movie-plat">{rev.platform}</span>
+              <span class="movie-rating"><b>{movieStars(rev.rating)}</b> {rev.rating.toFixed(1)}/5</span>
+            </div>
+            <h3><a href={`${url('movies')}#review-${rev.slug}`}>{rev.title}</a></h3>
+            <p class="movie-meta">{rev.studio} · Dir. {rev.director}</p>
+            <p class="movie-summary">{rev.verdict}</p>
+          </article>
+        ))}
+      </div>
+      <div class="home-movies-cal">
+        <p class="side-heading">Next Up Movies (2027)</p>
+        {homeUpcomingMovies.map((m) => (
+          <a class="home-movie-row" href={url('movies') + '#upcoming-calendar'}>
+            <span class="home-movie-date">{formatMovieDate(m)}</span>
+            <span class="home-movie-info">
+              <strong>{m.title}</strong>
+              <small>{m.platform} · {m.studio}</small>
+            </span>
+          </a>
+        ))}
+        <div class="home-movie-links">
+          <a href={url('movies')}>Full 2027 calendar →</a>
+          <a href={url('streaming')}>Streaming Hub →</a>
+        </div>
+      </div>
+    </div>
+    <div class="home-tv-strip" aria-label="2027 Streaming TV Premieres">
+      <div class="home-tv-strip-head">
+        <strong>Streaming TV Premieres (2027)</strong>
+        <a href={url('streaming')}>All {tvData.shows.length} shows + Live TV →</a>
+      </div>
+      <div class="home-tv-strip-grid">
+        {homeUpcomingShows.map((s) => (
+          <a class="home-tv-card" href={url('streaming') + '#tv-calendar'}>
+            <span class="movie-plat">{s.platform}</span>
+            <strong>{s.title}</strong>
+            <small>{s.premiere} · {s.status}</small>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 
   {deals.length > 0 && (
     <section class="sec-block deals-block">
@@ -365,8 +455,29 @@ const leadColor = CAT_COLOR[lead.data.category] || '#7c1d9e';
     </div>
   </section>
 
-  <script is:inline define:vars={{ historyJson, baseUrl: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
+  <script is:inline define:vars={{ historyJson, wireApi: WIRE_API_BASE, baseUrl: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
     (function () {
+      function showWx(d) {
+        var el = document.getElementById('home-wx-summary');
+        if (!el || !d || !Array.isArray(d.periods) || !d.periods.length) return;
+        var p = d.periods[0];
+        var nat = Array.isArray(d.nationalAlerts) ? d.nationalAlerts.length : 0;
+        el.textContent = 'Tama, IA: ' + p.temp + ' · ' + p.short + (nat ? ' · ' + nat + ' severe U.S. alerts' : '');
+      }
+      window.addEventListener('vettv:weather', function (e) { showWx(e.detail); });
+      try {
+        var cached = JSON.parse(sessionStorage.getItem('vettv-wx-v1') || 'null');
+        if (cached && cached.data) showWx(cached.data);
+      } catch (e) {}
+      fetch(wireApi + '/api/closings')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var el = document.getElementById('home-closings-summary');
+          if (!el || !d) return;
+          var n = Array.isArray(d.alerts) ? d.alerts.length : 0;
+          el.textContent = n ? n + ' active Iowa closing/delay alert(s)' : 'No active Iowa school closings reported';
+        })
+        .catch(function () {});
       try {
         var now = new Date();
         var parts = new Intl.DateTimeFormat('en-US', {
