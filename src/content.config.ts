@@ -24,7 +24,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(), description: z.string(), pubDate: z.coerce.date(), publishedAt: z.coerce.date().optional(), order: z.number().optional(),
     author: z.string().default('Vet'), category: z.enum(CATEGORIES), tags: z.array(z.string()).default([]),
-    cover: z.string().optional(), featured: z.boolean().default(false), sample: z.boolean().default(false),
+    cover: z.string().optional(), featured: z.boolean().default(false), sample: z.boolean().default(false), noAds: z.boolean().default(false),
     source: z.string().optional(), summary: z.string().optional(), seoTitle: z.string().optional(), offTopic: z.boolean().default(false),
     type: z.enum(['news','opinion','guide','review','deal','recipe']).default('news'), trending: z.boolean().default(false), draft: z.boolean().default(false), platforms: z.array(z.string()).default([]),
     // Deal posts (optional): structured prices in USD and an optional end time.

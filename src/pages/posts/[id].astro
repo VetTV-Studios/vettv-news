@@ -54,7 +54,7 @@ const ldImages = d.cover
     )]
   : undefined;
 const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
-const showAds = wordCount >= 150;
+const showAds = !d.noAds && wordCount >= 150;
 const logoUrl = new URL(asset('favicon-512.png'), Astro.site).href;
 const byline = formatByline(d.author);
 const deskColor = CAT_COLOR[d.category] || '#7c1d9e';
